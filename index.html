@@ -2393,7 +2393,7 @@ function renderHeader() {
   const fe = isFeud(), sw = document.querySelector('.app .sign .sign-word'), lg = document.querySelector('.app .sign .logo-p3');
   if (sw) sw.innerHTML = fe ? 'Vibe <small>and</small> Feud' : 'Trivia';
   if (lg) { lg.textContent = fe ? 'VF' : 'P3'; lg.classList.toggle('vf', fe); }
-  $('#boardTitle').textContent = fe ? (S.fg.round ? 'Round ' + S.fg.round + ' of ' + S.feud.rounds : S.feud.rounds + ' rounds \u00b7 ' + (S.feud.mode === 'teams' ? 'Teams' : 'Free for all')) : (S.board.title || '');
+  $('#boardTitle').textContent = fe ? ((S.fg.cur && S.fg.cur.sudden) || (Array.isArray(S.fg.sudden) && S.fg.sudden.length > 1 && S.fg.phase === 'idle') ? 'Sudden death' : S.fg.round ? 'Round ' + S.fg.round + ' of ' + S.feud.rounds : S.feud.rounds + ' rounds \u00b7 ' + (S.feud.mode === 'teams' ? 'Teams' : 'Free for all')) : (S.board.title || '');
   const ed = S.ui.editing;
   const nb = pendingBribes().length;
   $('#tools').innerHTML = '<button class="btn menu-btn" data-act="toTitle" title="Back to the title screen">Menu</button>' + sndBtn(false) + musBtn() +
@@ -2458,6 +2458,7 @@ function arrowPath(a, b, bend) {
 }
 function renderMap() {
   if (isFeud()) { renderFeudMap(); return; }
+  $('#mapPanel').hidden = false;
   const g = S.game;
   const mover = g.phase === 'move' && g.pending ? player(g.pending.p) : null;
   const targets = mover ? moveOptions(mover) : [];
@@ -2602,6 +2603,8 @@ function renderOverlay() {
   else if (ph === 'points') h = ovPoints();
   else if (ph === 'china') h = ovChina();
   if (!h && !isFeud() && ph !== 'board' && ph !== 'move') { finish(); save(); }
+  let offGame = false; try { offGame = screen !== 'game'; } catch (e) {}
+  if (h && !u && offGame) h = ''; // game overlays wait behind the title screen
   const pd = S.game.pending;
   const key = !h ? '' : u ? 'u:' + u.type + ':' + (u.cid || u.id || '') : isFeud() ? 'f:' + S.fg.phase + ':' + (S.fg.sp ? S.fg.sp.id + S.fg.sp.stage : '') : 'g:' + ph + ':' + (pd ? [pd.cid, pd.p, pd.step, pd.why].join('|') : '');
   o.innerHTML = h;
@@ -3714,6 +3717,7 @@ async function connectLive() {
    Each round: face-off (phone buzzers), play or pass, three strikes, one steal.
    The side that banks the round moves on the Vibe map and plays that spot. */
 const FEUD_MAX = 8;
+const FEUD_EXTRAS = false; // the Vibe map, side bets and the Bad Vibe. Off = regular Family Feud.
 // Draft survey questions so the game plays right away. Points = how many of 100 people said it.
 const FEUD_DRAFTS = [
   ['Name something you\u2019d find in a gamer\u2019s room.', [['Headset', 32], ['Energy drinks', 24], ['Gaming chair', 15], ['RGB lights', 11], ['Dirty dishes', 8], ['Extra monitor', 6]]],
@@ -3760,7 +3764,7 @@ const SIDE_BETS = [{ id: 'clear', label: 'They clear it', pay: 100 }, { id: 'sto
 
 function defaultFeud() {
   return {
-    mode: 'teams', rounds: 6,
+    mode: 'teams', rounds: 4, v: 2,
     teams: [{ id: 'A', name: 'Team Vibe', color: '#ff3df0' }, { id: 'B', name: 'Team Feud', color: '#38a8ff' }],
     teamOf: {},
     questions: FEUD_DRAFTS.map(([q, ans]) => ({ id: uid(), q, ans: ans.map(([a, n]) => ({ a, n })), draft: true })),
@@ -3777,9 +3781,10 @@ function normFeud(f) {
   const teams = Array.isArray(f.teams) && f.teams.length === 2 ? f.teams.map((t, i) => ({ id: i ? 'B' : 'A', name: String((t && t.name) || d.teams[i].name).slice(0, 30), color: safeColor((t && t.color) || d.teams[i].color) })) : d.teams;
   const teamOf = {};
   if (f.teamOf && typeof f.teamOf === 'object') Object.keys(f.teamOf).forEach(k => { if (f.teamOf[k] === 'A' || f.teamOf[k] === 'B') teamOf[k] = f.teamOf[k]; });
-  const r = Math.round(Number(f.rounds));
+  let r = Math.round(Number(f.rounds));
+  if (!f.v && r === 6) r = 4;
   return {
-    mode: f.mode === 'ffa' ? 'ffa' : 'teams', rounds: r >= 3 && r <= 10 ? r : 6, teams, teamOf,
+    v: 2, mode: f.mode === 'ffa' ? 'ffa' : 'teams', rounds: r >= 3 && r <= 10 ? r : 4, teams, teamOf,
     questions: qs.length ? qs : d.questions,
     prompts: Array.isArray(f.prompts) && f.prompts.some(x => String(x).trim()) ? f.prompts.map(String).filter(x => x.trim()).slice(0, 80) : d.prompts
   };
@@ -3790,6 +3795,10 @@ function normFg(g) {
   const f = Object.assign(freshFeudGame(), g);
   ['score', 'spot', 'fx', 'used', 'votes'].forEach(k => { if (!f[k] || typeof f[k] !== 'object' || Array.isArray(f[k])) f[k] = {}; });
   if (!Array.isArray(f.log)) f.log = [];
+  if (!FEUD_EXTRAS) {
+    f.vibe = null; f.bomb = null; f.reverseNext = false; f.fx = {};
+    if (f.phase === 'move' || f.phase === 'spot') { f.phase = 'idle'; f.cur = null; f.sp = null; f.ask = null; f.votes = {}; f.mover = null; }
+  }
   return f;
 }
 const isFeud = () => !!(S && S.settings.gameType === 'feud');
@@ -3823,6 +3832,10 @@ function fBoardOf(q, reverse) {
   if (reverse) { const pts = ans.map(x => x.n); ans = ans.slice().reverse().map((x, i) => ({ a: x.a, n: pts[i], real: x.n })); }
   return ans;
 }
+function suddenPair(ids, r) {
+  if (S.feud.mode !== 'teams') return ids.slice(0, 2);
+  return ids.slice(0, 2).map(id => { const sd = fSide(id); return sd && sd.pids.length ? sd.pids[(r - 1) % sd.pids.length] : null; });
+}
 function foDefault(r) {
   const sides = fSides();
   if (S.feud.mode === 'teams') return sides.slice(0, 2).map(s => s.pids.length ? s.pids[(r - 1) % s.pids.length] : null);
@@ -3839,13 +3852,14 @@ function otherSide(c, sid) {
 }
 function fNote() {
   const g = S.fg, c = g.cur;
+  if (g.phase === 'idle' && Array.isArray(g.sudden) && g.sudden.length > 1) return 'Tie game! Sudden death is next.';
   if (g.phase === 'idle') return g.round ? 'Round ' + (g.round + 1) + ' is coming up.' : 'The game is about to start.';
   if (g.phase === 'move') return fName(g.mover) + ' is moving on the map.';
   if (g.phase === 'spot' && g.sp) return fName(g.sp.side) + ' landed on ' + FSPOTS[g.sp.k].name + '.';
   if (g.phase === 'over') return 'Game over!';
   if (!c) return '';
   const nm = id => (player(id) || {}).name || '?';
-  if (c.stage === 'faceoff') return c.fo.pids.map(nm).join(' vs ') + ' face off!';
+  if (c.stage === 'faceoff') return c.fo.pids.map(nm).join(' vs ') + (c.sudden ? ': sudden death!' : ' face off!');
   if (c.stage === 'pass') return fName(c.passSide) + ' won the face-off. Play or pass?';
   if (c.stage === 'play') return fName(c.control) + ' is playing the board.';
   if (c.stage === 'steal') return c.stealer ? fName(c.stealer) + ' gets one guess to steal!' : 'Steal! Buzz in to steal the bank.';
@@ -3875,14 +3889,16 @@ A.fStart = () => {
   const q = fNextQ();
   if (!q) { S.ui.overlay = { type: 'notice', title: 'No survey questions yet', text: 'Add at least one survey question with two or more answers, then start the round.', btn: 'Edit surveys', btnAct: 'fEdit' }; render(); return; }
   if (fSides().filter(s => s.pids.length).length < 2) { S.ui.overlay = { type: 'notice', title: 'Need two sides', text: 'Put at least one player on each team in Setup, or switch to Free for all.', btn: 'Open Setup', btnAct: 'openSetup' }; render(); return; }
-  const r = g.round + 1, mult = fMult(r), rev = !!g.reverseNext, bomb = g.bomb && fSide(g.bomb.target) ? g.bomb : null;
+  const sudden = Array.isArray(g.sudden) && g.sudden.length > 1 ? g.sudden : null;
+  if (!sudden && g.round >= S.feud.rounds) return;
+  const r = g.round + 1, mult = sudden ? 3 : fMult(r), rev = !sudden && !!g.reverseNext, bomb = !sudden && g.bomb && fSide(g.bomb.target) ? g.bomb : null;
   fChange();
   act(() => {
     g.round = r; g.phase = 'round'; g.used[q.id] = true; g.reverseNext = false;
-    g.cur = { qid: q.id, q: q.q.trim(), mult, reverse: rev, ans: fBoardOf(q, rev), shown: {}, bank: 0, strikes: 0, stage: bomb ? 'play' : 'faceoff',
-      fo: { pids: foDefault(r), up: null, tries: [] }, passSide: null, control: bomb ? bomb.target : null, stealer: null, winner: null, won: 0, how: '', bomb, bets: null, struck: false, pick: g.pickFo || null, xs: [] };
+    g.cur = { qid: q.id, q: q.q.trim(), mult, reverse: rev, ans: sudden ? fBoardOf(q, false).slice(0, 1) : fBoardOf(q, rev), shown: {}, bank: 0, strikes: 0, stage: bomb ? 'play' : 'faceoff', sudden: !!sudden,
+      fo: { pids: sudden ? suddenPair(sudden, r) : foDefault(r), up: null, tries: [] }, passSide: null, control: bomb ? bomb.target : null, stealer: null, winner: null, won: 0, how: '', bomb, bets: null, struck: false, pick: g.pickFo || null, xs: [] };
     g.bomb = null; g.pickFo = null;
-    flog('Round ' + r + (mult > 1 ? ' (' + multName(mult) + ')' : '') + (rev ? ', reversed' : '') + ': ' + q.q.trim());
+    flog((sudden ? 'Sudden death' : 'Round ' + r + (mult > 1 ? ' (' + multName(mult) + ')' : '') + (rev ? ', reversed' : '')) + ': ' + q.q.trim());
     if (bomb) { flog(fName(bomb.by) + ' passed the bomb: ' + fName(bomb.target) + ' plays alone', bomb.by); fBeginPlay(g.cur); }
   });
   SFX.board(); setTimeout(() => SFX.reveal(), 500);
@@ -3896,7 +3912,7 @@ function fBeginPlay(c) {
   if (t.tax > 0) { c.strikes = Math.min(2, t.tax); c.xs = c.xs || []; t.tax = 0; flog('Strike Tax: ' + fName(c.control) + ' starts with ' + c.strikes + ' strike' + (c.strikes > 1 ? 's' : ''), c.control); }
   const ctl = fSide(c.control), pids = S.players.map(p => p.id).filter(id => !(ctl && ctl.pids.includes(id)));
   c.bets = null;
-  if (pids.length) { g.ask = { type: 'vote', kind: 'bet', id: uid(), title: 'Side bet', prompt: fName(c.control) + ' has the board. What happens?', options: SIDE_BETS.map(b => ({ id: b.id, label: b.label + ' \u00b7 ' + pc(b.pay) })), pids }; g.votes = {}; }
+  if (FEUD_EXTRAS && pids.length) { g.ask = { type: 'vote', kind: 'bet', id: uid(), title: 'Side bet', prompt: fName(c.control) + ' has the board. What happens?', options: SIDE_BETS.map(b => ({ id: b.id, label: b.label + ' \u00b7 ' + pc(b.pay) })), pids }; g.votes = {}; }
 }
 function fLockBets(c) {
   const g = S.fg;
@@ -3917,11 +3933,16 @@ function foEval(c) {
     return;
   }
   const x = t[t.length - 2], y = t[t.length - 1];
-  if (x.i < 0 && y.i < 0) { c.fo.tries = []; c.fo.up = null; flog('Both missed the face-off. Face off again!'); return 'again'; }
+  if (x.i < 0 && y.i < 0) {
+    c.fo.tries = []; c.fo.up = null;
+    if (S.feud.mode === 'teams') { c.foTurn = (c.foTurn || 0) + 1; c.fo.pids = fSides().slice(0, 2).map((sd, k) => sd.pids.length ? sd.pids[(S.fg.round - 1 + c.foTurn) % sd.pids.length] : c.fo.pids[k]); }
+    flog('Both missed the face-off. ' + (S.feud.mode === 'teams' ? 'Next pair steps up!' : 'Face off again!')); return 'again';
+  }
   const w = x.i < 0 ? y : y.i < 0 ? x : (y.i < x.i ? y : x);
   foWin(c, w.pid);
 }
 function foWin(c, pid) {
+  if (c.sudden) { c.fo.win = pid; fEndRound(c, sideOfPid(pid), 'sudden'); return; }
   c.fo.win = pid; c.passSide = sideOfPid(pid); c.stage = 'pass';
   flog((player(pid) || {}).name + ' wins the face-off for ' + fName(c.passSide), c.passSide);
 }
@@ -3937,6 +3958,7 @@ A.fTile = d => {
     if (!c.fo.up) { stamp('WHO\u2019S ANSWERING?', 'gold'); return; }
     act(() => { c.shown[i] = 'p'; c.bank += pts; c.fo.tries.push({ pid: c.fo.up, i }); foEval(c); });
     fDing(i); if (c.stage === 'pass') setTimeout(() => { SFX.yay(); flash('gold'); }, 450);
+    if (c.sudden && c.stage === 'done') fCelebrate(c);
     fChange(); return;
   }
   if (c.stage === 'play') {
@@ -3959,7 +3981,7 @@ A.fMiss = () => {
     let again = false;
     act(() => { c.fo.tries.push({ pid: c.fo.up, i: -1 }); again = foEval(c) === 'again'; });
     fStrikeFx(1); if (c.stage === 'pass') setTimeout(() => { SFX.yay(); flash('gold'); }, 600);
-    fChange(); if (again) setTimeout(() => stamp('FACE OFF AGAIN!', 'gold'), 900);
+    fChange(); if (again) setTimeout(() => stamp(S.feud.mode === 'teams' ? 'NEXT PAIR UP!' : 'FACE OFF AGAIN!', 'gold'), 900);
     return;
   }
   if (c.stage === 'play') {
@@ -4010,7 +4032,7 @@ function fEndRound(c, winner, how) {
     if (p && b && b.id === how) { p.pcash = (p.pcash || 0) + b.pay; c.betWins.push(pid); }
   });
   if (c.betWins.length) flog('Side bets paid: ' + c.betWins.map(id => player(id).name).join(', '));
-  flog(fName(winner) + (how === 'stolen' ? ' steals ' : ' banks ') + fmt(won) + (notes.length ? ' (' + notes.join(', ') + ')' : ''), winner);
+  flog(fName(winner) + (how === 'stolen' ? ' steals ' : how === 'sudden' ? ' wins sudden death: ' : ' banks ') + fmt(won) + (notes.length ? ' (' + notes.join(', ') + ')' : ''), winner);
   g.mover = winner;
 }
 function fCelebrate(c) {
@@ -4060,10 +4082,22 @@ A.fMove = d => {
 A.fSkipMove = () => { const g = S.fg; if (g.phase !== 'move') return; act(() => { flog(fName(g.mover) + ' skipped the move (host)', g.mover); fAfterSpot(); }); };
 function fAfterSpot() {
   const g = S.fg;
-  g.sp = null; g.ask = null; g.votes = {}; g.mover = null; g.cur = null;
-  if (g.round >= S.feud.rounds) { g.phase = 'over'; g.over = fStandings().map(s => s.id); flog('That\u2019s the game!'); }
+  g.sp = null; g.ask = null; g.votes = {}; g.mover = null; g.cur = null; g.sudden = null;
+  if (g.round >= S.feud.rounds) {
+    const st = fStandings().filter(s => s.id !== g.vibe && s.pids.length), top = st.length ? fScore(st[0].id) : 0, tied = st.filter(s => fScore(s.id) === top);
+    if (tied.length > 1) { g.phase = 'idle'; g.sudden = tied.map(s => s.id); flog('Tie game! Sudden death'); return; }
+    g.phase = 'over'; g.over = fStandings().map(s => s.id); flog('That\u2019s the game!');
+  }
   else g.phase = 'idle';
 }
+A.fWrap = () => { if (S.fg.phase !== 'idle' || S.fg.round < S.feud.rounds) return; act(() => fAfterSpot()); };
+A.fNext = () => {
+  const g = S.fg, c = g.cur;
+  if (!c || c.stage !== 'done') return;
+  act(() => fAfterSpot());
+  SFX.pick();
+  if (S.fg.sudden) setTimeout(() => { stamp('SUDDEN DEATH!', 'bad'); SFX.doom(); }, 300);
+};
 function fStandings() { return fSides().slice().sort((a, b) => fScore(b.id) - fScore(a.id)); }
 function fChampion() {
   const st = fStandings(), g = S.fg;
@@ -4285,19 +4319,22 @@ function renderFeudBoard() {
   const g = S.fg, c = g.cur;
   let h;
   if (g.phase === 'idle' || !c) {
-    const r = g.round + 1, m = fMult(r), q = fNextQ();
-    const next = g.over ? '' : '<p class="fb-up">' + (g.round ? 'Up next' : 'Let\u2019s play') + '</p><p class="fb-big">Round ' + r + ' <small>of ' + S.feud.rounds + '</small></p>' +
+    const r = g.round + 1, sd = Array.isArray(g.sudden) && g.sudden.length > 1, m = sd ? 3 : fMult(r), q = fNextQ();
+    const next = g.over ? '' : !sd && g.round >= S.feud.rounds ? '<p class="fb-big">All ' + S.feud.rounds + ' rounds played</p><button class="btn primary big" data-act="fWrap">Final scores</button>' : sd ? '<p class="fb-up">Tie game!</p><p class="fb-big">Sudden death</p><p class="fb-mult m3">' + g.sudden.map(id => esc(fName(id))).join(' vs ') + '</p><p class="fb-note">Only the #1 answer is on the board. First to say it wins.</p>' +
+      (q ? '<button class="btn primary big" data-act="fStart">Start sudden death</button>' : '<button class="btn primary big" data-act="fEdit">Write survey questions</button>') :
+      '<p class="fb-up">' + (g.round ? 'Up next' : 'Let\u2019s play') + '</p><p class="fb-big">Round ' + r + ' <small>of ' + S.feud.rounds + '</small></p>' +
       '<p class="fb-mult m' + m + '">' + (m > 1 ? multName(m) + ' points' : 'Single points') + '</p>' +
       (g.reverseNext ? '<p class="fb-tag rev">Reverse board: the least popular answers pay the most</p>' : '') +
       (g.bomb ? '<p class="fb-tag bomb">' + esc(fName(g.bomb.target)) + ' got the bomb from ' + esc(fName(g.bomb.by)) + ': they play alone</p>' : '') +
       (g.pickFo ? '<p class="fb-tag">' + esc(fName(g.pickFo)) + ' picks who faces off</p>' : '') +
       (q ? '<button class="btn primary big" data-act="fStart">Start round ' + r + '</button>' : '<p class="fb-note">No survey questions yet.</p><button class="btn primary big" data-act="fEdit">Write survey questions</button>');
     h = '<div class="fb fb-idle">' + (g.phase === 'over' ? '<p class="fb-big">That\u2019s the game!</p><button class="btn primary big" data-act="fCrown">Crown the champion</button>' : next) + '</div>';
+    if (sd && g.phase !== 'over') h = h.replace(/<p class="fb-tag[^]*?<\/p>/g, '');
     el.innerHTML = h;
     return;
   }
   const doneAll = fAllShown(c);
-  const top = '<div class="fb-top"><span class="fb-round">Round ' + g.round + ' of ' + S.feud.rounds + ' \u00b7 <b class="m' + c.mult + '">' + multName(c.mult) + '</b>' + (c.reverse ? ' <b class="rev">Reversed</b>' : '') + (c.bomb ? ' <b class="bombt">Bomb</b>' : '') + '</span>' +
+  const top = '<div class="fb-top"><span class="fb-round">' + (c.sudden ? 'Sudden death \u00b7 <b class="m3">Triple</b>' : 'Round ' + g.round + ' of ' + S.feud.rounds + ' \u00b7 <b class="m' + c.mult + '">' + multName(c.mult) + '</b>') + (c.reverse ? ' <b class="rev">Reversed</b>' : '') + (c.bomb ? ' <b class="bombt">Bomb</b>' : '') + '</span>' +
     '<span class="fb-bank"><small>Bank</small>' + fmt(c.bank) + '</span>' + xsHtml(c.strikes) + '</div>';
   const clickable = g.phase === 'round';
   const board = '<p class="fb-q">' + esc(c.q) + '</p>' + slotsHtml(c.ans, c.shown, c.mult, clickable, 'fTile');
@@ -4333,7 +4370,7 @@ function feudControls(c, doneAll) {
     return (c.pick ? '<p class="fb-tag">Green Room: ' + esc(fName(c.pick)) + ' picks who faces off</p>' : '') +
       '<div class="fo-row"><span class="fo-tag">Face-off</span>' + foSelect(c, 0) + '<span class="fo-vs">vs</span>' + foSelect(c, 1) + '</div>' +
       '<div id="fBuzz" class="fb-buzz"></div>' + who +
-      (c.fo.tries.length ? '<p class="fb-hint">' + c.fo.tries.map(t => nm(t.pid) + (t.i < 0 ? ': \u2715 missed' : ': #' + (t.i + 1))).join(' \u00b7 ') + '</p>' : '<p class="fb-hint">The #1 answer wins it right away. Otherwise the other player answers, and the higher answer takes it.</p>');
+      (c.fo.tries.length ? '<p class="fb-hint">' + c.fo.tries.map(t => nm(t.pid) + (t.i < 0 ? ': \u2715 missed' : ': #' + (t.i + 1))).join(' \u00b7 ') + '</p>' : '<p class="fb-hint">' + (c.sudden ? 'Only the #1 answer counts. First one to say it wins the game.' : 'The #1 answer wins it right away. Otherwise the other player answers, and the higher answer takes it.') + '</p>');
   }
   if (c.stage === 'pass') {
     const other = otherSide(c, c.passSide);
@@ -4355,18 +4392,20 @@ function feudControls(c, doneAll) {
       '<div class="row center"><button class="btn danger big" data-act="fMiss">\u2715 Steal missed</button></div>' + betStatus(c);
   }
   if (c.stage === 'done') {
-    const how = c.how === 'stolen' ? 'steals' : 'banks';
+    const how = c.how === 'stolen' ? 'steals' : c.how === 'sudden' ? 'wins sudden death:' : 'banks';
     const bw = (c.betWins || []).map(id => esc((player(id) || {}).name)).join(', ');
     return '<p class="fb-win"><b>' + esc(fName(c.winner)) + '</b> ' + how + ' <span>' + fmt(c.won) + '</span></p>' +
       ((c.notes || []).length ? '<p class="fb-tag">' + esc(c.notes.join(' \u00b7 ')) + '</p>' : '') +
       (c.vibeMoved ? '<p class="fb-tag vibe">The Bad Vibe jumps to ' + esc(fName(c.control)) + '</p>' : '') +
       (bw ? '<p class="fb-tag">Side bets paid P-Cash: ' + bw + '</p>' : '') +
-      '<div class="row center">' + (doneAll ? '' : '<button class="btn big" data-act="fRest">Show the rest</button>') + '<button class="btn primary big" data-act="fToMove">Move on the map</button></div>';
+      '<div class="row center">' + (doneAll ? '' : '<button class="btn big" data-act="fRest">Show the rest</button>') + (FEUD_EXTRAS ? '<button class="btn primary big" data-act="fToMove">Move on the map</button>' : '<button class="btn primary big" data-act="fNext">' + (c.sudden || g.round >= S.feud.rounds ? 'Final scores' : 'Next round') + '</button>') + '</div>';
   }
   return '';
 }
 function renderFeudMap() {
   if (!isFeud()) return;
+  const mp = $('#mapPanel'); if (mp) mp.hidden = !FEUD_EXTRAS;
+  if (!FEUD_EXTRAS) return;
   const g = S.fg, mover = g.phase === 'move' ? g.mover : null, from = mover ? fSpot(mover) : null, targets = from ? FARROWS[from] || [] : [];
   let svg = '<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah-fill"/></marker>' +
     '<marker id="ahhi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="15" markerHeight="15" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="ah-hi-fill"/></marker></defs>';
@@ -4431,12 +4470,12 @@ function renderFeudPodiums() {
       (t.free ? '<span class="flag shield" title="Next strike doesn\u2019t count">Free Strike</span>' : '') +
       (t.tax ? '<span class="flag curse" title="Starts the next board with a strike">Strike Tax</span>' : '') +
       (g.bomb && g.bomb.target === s.id ? '<span class="flag curse" title="Plays the next board alone">Bomb</span>' : '');
-    const members = s.team ? '<div class="pod-team">' + s.pids.map(pid => { const p = player(pid); return '<span class="pt-m" title="' + esc(p.name) + ': P-Cash ' + pc(p.pcash || 0) + '">' + avatar(p, 'sm') + '<span>' + esc(p.name) + '</span><b>' + pc(p.pcash || 0) + '</b></span>'; }).join('') + (s.pids.length ? '' : '<span class="muted">No players yet</span>') + '</div>'
-      : '<div class="pod-cash"><span>P-Cash: <b>' + pc(s.p.pcash || 0) + '</b></span><button class="mini" data-act="openBribe" data-id="' + s.p.id + '"' + ((s.p.pcash || 0) > 0 ? '' : ' disabled') + '>Bribe</button></div>';
+    const members = s.team ? '<div class="pod-team">' + s.pids.map(pid => { const p = player(pid); return '<span class="pt-m" title="' + esc(p.name) + (FEUD_EXTRAS ? ': P-Cash ' + pc(p.pcash || 0) : '') + '">' + avatar(p, 'sm') + '<span>' + esc(p.name) + '</span>' + (FEUD_EXTRAS ? '<b>' + pc(p.pcash || 0) + '</b>' : '') + '</span>'; }).join('') + (s.pids.length ? '' : '<span class="muted">No players yet</span>') + '</div>'
+      : FEUD_EXTRAS ? '<div class="pod-cash"><span>P-Cash: <b>' + pc(s.p.pcash || 0) + '</b></span><button class="mini" data-act="openBribe" data-id="' + s.p.id + '"' + ((s.p.pcash || 0) > 0 ? '' : ' disabled') + '>Bribe</button></div>' : '';
     return '<article class="podium fpod' + (playing || wonIt ? ' control' : '') + '" style="--pc:' + safeColor(s.color) + '">' +
       '<span class="av-wrap">' + sideAv(s) + (sc === top && top > 0 && g.vibe !== s.id ? '<span class="crown" title="In the lead">' + CROWN + '</span>' : '') + '</span>' +
       '<div class="pod-name">' + esc(s.name) + '</div>' +
-      '<div class="pod-spot"><i class="dot" style="--pc:' + FSPOTS[fSpot(s.id)].color + '"></i>in ' + esc(FSPOTS[fSpot(s.id)].name) + flagsH + '</div>' +
+      (FEUD_EXTRAS ? '<div class="pod-spot"><i class="dot" style="--pc:' + FSPOTS[fSpot(s.id)].color + '"></i>in ' + esc(FSPOTS[fSpot(s.id)].name) + flagsH + '</div>' : '<div class="pod-spot">' + (s.team ? s.pids.length + ' player' + (s.pids.length === 1 ? '' : 's') : 'Free for all') + '</div>') +
       '<div class="pod-score' + (disp < 0 ? ' neg' : '') + cls + '" data-pid="' + key + '">' + fmt(disp) + '</div>' + members +
       '<div class="pod-adj"><button class="mini" data-act="fAdj" data-id="' + s.id + '" data-n="-100">\u2212100</button><button class="mini" data-act="fAdj" data-id="' + s.id + '" data-n="100">+100</button></div>' +
       (playing ? '<span class="chip">' + (c.stage === 'steal' ? 'Stealing' : 'Playing') + '</span>' : wonIt ? '<span class="chip">Won the round</span>' : '') + '</article>';
@@ -4540,22 +4579,25 @@ function feudSetupHtml() {
         '<input type="color" data-ftcolor="' + t.id + '" value="' + safeColor(t.color) + '" aria-label="Team ' + t.id + ' color">' +
         '<div class="fteam-ps">' + S.players.map(p => teamOf(p.id) === t.id ? '<span class="ts-player">' + avatar(p, 'sm') + esc(p.name) + '</span>' : '').join('') + '</div></div>').join('') + '</div>' +
       '<div class="row" style="margin-top:10px">' + S.players.map(p => '<label class="fteam-pick">' + avatar(p, 'sm') + esc(p.name) + '<select class="input" data-fteam="' + p.id + '">' + F.teams.map(t => '<option value="' + t.id + '"' + (teamOf(p.id) === t.id ? ' selected' : '') + '>' + esc(t.name) + '</option>').join('') + '</select></label>').join('') + '</div>' : '<p class="help">Everyone plays for themselves. Two players face off each round, and anyone else can buzz in to steal.</p>') +
-    '<div class="grid2" style="margin-top:14px"><label class="field">Rounds per game<input class="input" id="ft-rounds" inputmode="numeric" value="' + F.rounds + '"><span class="help">The last round is triple points and the ' + (Math.ceil((F.rounds - 1) / 3) > 1 ? Math.ceil((F.rounds - 1) / 3) + ' rounds' : 'round') + ' before it double. 3 to 10.</span></label>' +
-    '<label class="field">Survey the Room questions, one per line<textarea class="input" id="ft-prompts" rows="6">' + esc(F.prompts.join('\n')) + '</textarea><span class="help">Each one finishes \u201cWho here is most likely to\u2026\u201d</span></label></div>' +
+    '<div class="grid2" style="margin-top:14px"><label class="field">Rounds per game<input class="input" id="ft-rounds" inputmode="numeric" value="' + F.rounds + '"><span class="help">The last round is triple points and the ' + (Math.ceil((F.rounds - 1) / 3) > 1 ? Math.ceil((F.rounds - 1) / 3) + ' rounds' : 'round') + ' before it double. The show uses 4. A tie goes to sudden death.</span></label>' +
+    (FEUD_EXTRAS ? '<label class="field">Survey the Room questions, one per line<textarea class="input" id="ft-prompts" rows="6">' + esc(F.prompts.join('\n')) + '</textarea><span class="help">Each one finishes \u201cWho here is most likely to\u2026\u201d</span></label>' : '') + '</div>' +
     '<div class="row" style="margin-top:10px"><button class="btn" data-act="fEdit">Edit survey questions (' + F.questions.length + ')</button><button class="btn ghost" data-act="fNewGame" data-confirm="Click again: restart the feud">Restart the feud</button></div></section>';
 }
 A.fMode = d => { const m = d.m === 'ffa' ? 'ffa' : 'teams'; if (S.feud.mode === m) return; S.feud.mode = m; resetFeud(); S.ui.overlay = { type: 'setup' }; render(); };
+function fPointsLine(n) {
+  const k = Math.ceil((n - 1) / 3), ns = n - 1 - k, rng = (a, b) => a === b ? 'Round ' + a + ' is' : 'Rounds ' + a + ' to ' + b + ' are';
+  return (ns > 0 ? rng(1, ns) + ' normal points. ' : '') + rng(ns + 1, n - 1) + ' double points. The last round is triple points.';
+}
 function ovFRules() {
+  const n = S.feud.rounds, teams = S.feud.mode === 'teams';
   return '<div class="sheet rules" role="dialog" aria-label="Rules"><h2>How Vibe and Feud works</h2>' +
-    '<section><h3>A round</h3><ul>' +
-      '<li><b>Face-off:</b> one player from each side buzzes in on their phone. The #1 answer wins it right away. Otherwise the other player answers, and the higher answer takes it.</li>' +
-      '<li><b>Play or pass:</b> the face-off winner plays the board or hands it to the other side.</li>' +
-      '<li><b>Three strikes</b> and the other side gets one guess to steal everything in the bank. In free for all, anyone else can buzz in to steal.</li>' +
-      '<li><b>Side bets:</b> when a side takes the board, everyone else bets on their phone: they clear it, it gets stolen, or the steal fails. A right call wins P-Cash for bribing the host.</li>' +
-      '<li>The last round is <b>triple</b> points and the rounds before it are <b>double</b>.</li></ul></section>' +
-    '<section><h3>The map</h3><p class="help" style="font-size:15px">Everyone starts in the Green Room. Whoever wins a round moves along an arrow and plays that spot.</p><ul class="spots">' +
-      Object.keys(FSPOTS).map(k => '<li><i class="dot" style="--pc:' + FSPOTS[k].color + '"></i><span><b>' + esc(FSPOTS[k].name) + '</b> ' + esc(FSPOT_HELP[k]) + '</span></li>').join('') + '</ul></section>' +
-    '<section><h3>The Bad Vibe</h3><ul><li>Bomb the Roast Booth or draw it from the Temptation Basket and you catch the Bad Vibe.</li><li>Whoever holds it can\u2019t win the game. It jumps to the next side that strikes out.</li></ul></section>' +
+    '<section><h3>The goal</h3><ul><li>' + (teams ? 'Two teams' : 'Everyone for themselves') + '. Score the most points in ' + n + ' rounds.</li><li>Every question was asked to 100 people. The answers are hidden on the board, most popular at #1. Points = how many people said it.</li></ul></section>' +
+    '<section><h3>A round</h3><ol class="howto">' +
+      '<li><b>Face-off:</b> one player from each ' + (teams ? 'team' : 'side') + ' buzzes in. The #1 answer wins it right away. If not, the other player answers, and the higher answer wins. Both miss: ' + (teams ? 'the next pair steps up.' : 'face off again.') + '</li>' +
+      '<li><b>Play or pass:</b> the face-off winner plays the board or passes it to the other side.</li>' +
+      '<li><b>Guess the board:</b> keep naming answers. Every answer found adds its points to the bank. Clear the board and you win the bank.</li>' +
+      '<li><b>Three strikes:</b> the other side gets one guess to steal. Right: they steal the whole bank. Wrong: the side that played keeps it.' + (teams ? '' : ' In free for all, anyone else can buzz in to steal.') + '</li></ol></section>' +
+    '<section><h3>Points</h3><ul><li>' + fPointsLine(n) + '</li><li>Tied at the end? <b>Sudden death:</b> only the #1 answer is on the board, and the first one to say it wins.</li></ul></section>' +
     '<section><h3>Host tools</h3><ul><li>Click a hidden answer to reveal it. <b>Strike</b> marks a wrong answer.</li><li><b>Undo</b> reverses the last step. <b>\u2212100 / +100</b> fixes a score.</li><li><b>Edit surveys</b> writes your own questions and answers.</li></ul></section>' +
     '<div class="row end"><button class="btn primary" data-act="closeOverlay">Got it</button></div></div>';
 }
@@ -4611,7 +4653,7 @@ function setScreen(s) {
   if (s !== 'host') { hostTimers.forEach(clearTimeout); hostTimers = []; }
   const t = $('#title'); if (t && s === 'title') t.dataset.drawn = '';
   renderTitle();
-  if (s === 'game') { render(); boardIntro(); }
+  if (s === 'game') { render(); boardIntro(); } else renderOverlay();
   lastHostPresence = ''; syncHost();
 }
 function titleHtml(still) {
