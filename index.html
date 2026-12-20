@@ -3363,7 +3363,7 @@ document.addEventListener('change', e => {
   if (t.dataset.fa || t.dataset.fn) { const [qid, i] = (t.dataset.fa || t.dataset.fn).split(':'), q = fQ(qid), x = q && q.ans[+i]; if (x) { if (t.dataset.fa) x.a = t.value; else { x.n = Math.max(0, Math.min(999, Math.round(Number(t.value.replace(/[^\d]/g, '')) || 0))); t.value = x.n; } q.draft = false; save(); const card = t.closest('.fq-card'), sm = card && card.querySelector('.fq-sum'); if (sm) { const sum = q.ans.reduce((a, y) => a + (y.a.trim() ? y.n : 0), 0); sm.textContent = sum + ' of 100 people'; sm.classList.toggle('over', sum > 100); } } return; }
   if (t.dataset.fo) { const c = S.fg.cur, k = +t.dataset.fo; if (c && (c.stage === 'faceoff' || c.stage === 'choose') && !c.fo.tries.length && player(t.value)) { act(() => { c.fo.pids[k] = t.value; if (c.fo.up && !c.fo.pids.includes(c.fo.up)) c.fo.up = null; const g = S.fg; if (c.stage === 'choose' && g.ask && g.ask.kind === 'fomode') { g.ask.pids = c.fo.pids.filter(Boolean); g.ask.id = uid(); g.votes = {}; } }); fChange(); } return; }
   if (t.dataset.fteam) { S.feud.teamOf[t.dataset.fteam] = t.value === 'B' ? 'B' : 'A'; save(); render(); return; }
-  if (t.dataset.ftname) { const tm = S.feud.teams.find(x => x.id === t.dataset.ftname); if (tm) { tm.name = t.value.trim().slice(0, 30) || 'Team ' + tm.id; t.value = tm.name; save(); render(); } return; }
+  if (t.dataset.ftname) { const tm = S.feud.teams.find(x => x.id === t.dataset.ftname); if (tm) { tm.name = t.value.trim().slice(0, 30) || (tm.id === 'A' ? 'Team 1' : 'Team 2'); t.value = tm.name; save(); render(); } return; }
   if (t.dataset.ftcolor) { const tm = S.feud.teams.find(x => x.id === t.dataset.ftcolor); if (tm) { tm.color = safeColor(t.value); save(); render(); } return; }
   if (t.id === 'ft-rounds') { const v = Math.round(Number(t.value)); S.feud.rounds = v >= 3 && v <= 10 ? v : S.feud.rounds; t.value = S.feud.rounds; save(); render(); return; }
   if (t.id === 'ft-prompts') { const v = t.value.split('\n').map(x => x.trim().replace(/^who('s| is) (most )?likely to\s*/i, '').replace(/\?$/, '')).filter(Boolean); S.feud.prompts = v.length ? v : ROOM_PROMPTS.slice(); save(); return; }
@@ -4200,7 +4200,7 @@ const SIDE_BETS = [{ id: 'clear', label: 'They clear it', pay: 100 }, { id: 'sto
 function defaultFeud() {
   return {
     mode: 'teams', rounds: 4, v: 2,
-    teams: [{ id: 'A', name: 'Team Vibe', color: '#ff3df0' }, { id: 'B', name: 'Team Feud', color: '#38a8ff' }],
+    teams: [{ id: 'A', name: 'Team 1', color: '#ff3df0' }, { id: 'B', name: 'Team 2', color: '#38a8ff' }],
     teamOf: {},
     questions: FEUD_DRAFTS.map(([q, ans]) => ({ id: uid(), q, ans: ans.map(([a, n]) => ({ a, n })), draft: true })),
     prompts: ROOM_PROMPTS.slice()
@@ -4213,7 +4213,7 @@ function normFeud(f) {
     id: String(q.id || uid()), q: String(q.q || ''), draft: !!q.draft,
     ans: (Array.isArray(q.ans) ? q.ans : []).slice(0, FEUD_MAX).map(x => ({ a: String((x && x.a) || ''), n: Math.max(0, Math.min(999, Math.round(Number(x && x.n) || 0))) }))
   })) : d.questions;
-  const teams = Array.isArray(f.teams) && f.teams.length === 2 ? f.teams.map((t, i) => ({ id: i ? 'B' : 'A', name: String((t && t.name) || d.teams[i].name).slice(0, 30), color: safeColor((t && t.color) || d.teams[i].color) })) : d.teams;
+  const teams = Array.isArray(f.teams) && f.teams.length === 2 ? f.teams.map((t, i) => { const n = String((t && t.name) || d.teams[i].name).slice(0, 30); return { id: i ? 'B' : 'A', name: n === (i ? 'Team Feud' : 'Team Vibe') ? d.teams[i].name : n, color: safeColor((t && t.color) || d.teams[i].color) }; }) : d.teams;
   const teamOf = {};
   if (f.teamOf && typeof f.teamOf === 'object') Object.keys(f.teamOf).forEach(k => { if (f.teamOf[k] === 'A' || f.teamOf[k] === 'B') teamOf[k] = f.teamOf[k]; });
   let r = Math.round(Number(f.rounds));
@@ -4245,7 +4245,7 @@ function teamOf(pid) { const t = S.feud.teamOf[pid]; if (t === 'A' || t === 'B')
 function fSides() {
   const F = S.feud, g = S.fg;
   if (g && g.final) return g.final.pids.map(id => player(id)).filter(Boolean).map(p => ({ id: p.id, name: p.name, color: p.color, team: false, pids: [p.id], p }));
-  if (F.mode === 'teams') return F.teams.map(t => ({ id: t.id, name: t.name || 'Team ' + t.id, color: t.color, team: true, pids: S.players.filter(p => teamOf(p.id) === t.id).map(p => p.id) }));
+  if (F.mode === 'teams') return F.teams.map(t => ({ id: t.id, name: t.name || (t.id === 'A' ? 'Team 1' : 'Team 2'), color: t.color, team: true, pids: S.players.filter(p => teamOf(p.id) === t.id).map(p => p.id) }));
   return S.players.map(p => ({ id: p.id, name: p.name, color: p.color, team: false, pids: [p.id], p }));
 }
 const fSide = id => fSides().find(s => s.id === id) || null;
@@ -5590,7 +5590,7 @@ function ovFTeam(u) {
     '<p class="help">The scoreboards and everyone\u2019s phones switch to the new name.</p><div class="row end">' + (list.length < 2 ? '<button class="btn" data-act="fTeamEdit">Both teams</button>' : '') + '<button class="btn" data-act="closeOverlay">Cancel</button><button class="btn primary" data-act="fTeamDone">Save</button></div></div>';
 }
 A.fTeamDone = () => {
-  document.querySelectorAll('#overlay [data-ftt]').forEach(i => { const t = S.feud.teams.find(x => x.id === i.dataset.ftt); if (t) t.name = String(i.value).trim().slice(0, 30) || 'Team ' + t.id; });
+  document.querySelectorAll('#overlay [data-ftt]').forEach(i => { const t = S.feud.teams.find(x => x.id === i.dataset.ftt); if (t) t.name = String(i.value).trim().slice(0, 30) || (t.id === 'A' ? 'Team 1' : 'Team 2'); });
   document.querySelectorAll('#overlay [data-fttc]').forEach(i => { const t = S.feud.teams.find(x => x.id === i.dataset.fttc); if (t) t.color = safeColor(i.value); });
   S.ui.overlay = null; save(); render();
   let onTitle = false; try { onTitle = screen === 'title'; } catch (e) { /* not ready yet */ }
@@ -5687,10 +5687,10 @@ function vfArrow() {
 }
 // the full, ridiculously long show name: each line in its own style, then the neon VIBE and FEUD
 const VF_TIERS = [
-  ['vt1', 'The Officially Unofficial'],
-  ['vt2', 'Extremely Loud, Mostly Legal'],
-  ['vt3', 'Friendship-Ruining'],
-  ['vt4', 'Snack-Powered'],
+  ['vt1', 'The Official Unofficial'],
+  ['vt4', 'Super Best'],
+  ['vt2', 'Totally Awesome'],
+  ['vt3', 'Extremely Amazing'],
   ['vt5', 'Ultra Mega Deluxe']
 ];
 const VF_LONG_NAME = VF_TIERS.map(t => t[1]).join(' ') + ' Vibe and Feud';
