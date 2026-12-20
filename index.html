@@ -1044,6 +1044,66 @@ body.feud .ts-inner:not(.still) .vf-arrow{animation:arrowIn .5s 2.2s cubic-bezie
 @media (max-width:760px){.vf-arrow{display:none}}
 @media (prefers-reduced-motion:reduce){.vf-w .s,.vf-rays i,.vf-rays,.vf-w,.vf-arrow .ab,body.feud .ts-inner:not(.still),body.feud .ts-inner:not(.still) .ts-sign.vf,.ts-inner.popfx,.ts-inner.popfx .ts-sign.vf,.vf-mid,.vf-arrow{animation:none!important}}
 
+/* ---------- team chat on the phones ---------- */
+.tc-fab-wrap{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:35}
+body.has-tc .bz{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+.tc-fab{display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 16px 11px 13px;font:800 15px var(--f-body,system-ui);letter-spacing:.02em;color:#fff;background:linear-gradient(180deg,#3a7bff,#1f4fd6);box-shadow:0 0 0 2px rgba(255,255,255,.18) inset,0 8px 22px rgba(0,0,0,.5);cursor:pointer}
+.tc-ico{width:18px;height:15px;border-radius:5px;background:#fff;position:relative;flex:none}
+.tc-ico::after{content:'';position:absolute;left:3px;bottom:-4px;border:4px solid transparent;border-top-color:#fff;border-left-color:#fff}
+.tc-badge{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#ff3d5a;color:#fff;font-size:13px;display:grid;place-items:center;box-shadow:0 0 0 2px #fff;animation:tcPing 1.2s ease-out infinite}
+@keyframes tcPing{0%{box-shadow:0 0 0 2px #fff,0 0 0 0 rgba(255,61,90,.7)}100%{box-shadow:0 0 0 2px #fff,0 0 0 10px rgba(255,61,90,0)}}
+.tc-toast{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:39;animation:tcDrop .3s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes tcDrop{from{transform:translateY(-120%);opacity:0}}
+.tc-toast-in{width:100%;text-align:left;border:0;border-radius:16px;padding:12px 14px;font:600 15px var(--f-body,system-ui);color:#fff;background:rgba(18,22,60,.96);box-shadow:0 0 0 2px rgba(80,140,255,.6) inset,0 10px 26px rgba(0,0,0,.55);cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tc-sheet{position:fixed;inset:auto 0 0 0;z-index:38;display:flex;justify-content:center;padding:0 8px calc(8px + env(safe-area-inset-bottom))}
+.tc-box{width:min(520px,100%);height:min(78vh,620px);display:flex;flex-direction:column;border-radius:22px 22px 18px 18px;background:linear-gradient(180deg,#141a4a,#0a0d2c);box-shadow:0 0 0 2px rgba(255,210,46,.55),0 -14px 40px rgba(0,0,0,.6);overflow:hidden;animation:tcUp .28s cubic-bezier(.3,1.2,.5,1) both}
+@keyframes tcUp{from{transform:translateY(40%);opacity:0}}
+.tc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:14px 16px 10px;border-bottom:1px solid rgba(255,255,255,.1)}
+.tc-head h2{margin:0;font:400 22px var(--f-disp,'Bungee',sans-serif)}
+.tc-head p{margin:2px 0 0;color:#b9b3d9;font-size:13px}
+.tc-x{border:0;background:rgba(255,255,255,.1);color:#fff;width:36px;height:36px;border-radius:50%;font-size:16px;cursor:pointer;flex:none}
+.tc-list{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px;-webkit-overflow-scrolling:touch}
+.tc-empty{margin:auto;color:#9a94c4;text-align:center;font-size:14px}
+.tc-msg{display:flex;flex-direction:column;align-items:flex-start;max-width:82%}
+.tc-msg.mine{align-self:flex-end;align-items:flex-end}
+.tc-who{font-size:12px;font-weight:800;color:var(--pc);margin:0 0 2px 8px}
+.tc-bub{padding:8px 12px;border-radius:16px 16px 16px 4px;background:rgba(255,255,255,.1);color:#fff;font-size:15px;line-height:1.35;overflow-wrap:anywhere;box-shadow:inset 3px 0 0 var(--pc)}
+.tc-msg.mine .tc-bub{border-radius:16px 16px 4px 16px;background:linear-gradient(180deg,#3a7bff,#2453d8);box-shadow:none}
+.tc-quick{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-top:1px solid rgba(255,255,255,.08);scrollbar-width:none}
+.tc-quick::-webkit-scrollbar{display:none}
+.tc-q{flex:none;border:0;border-radius:999px;padding:8px 12px;font:700 13px var(--f-body,system-ui);color:#1a1205;background:linear-gradient(180deg,#ffe27a,#ffc21a);cursor:pointer}
+.tc-send{display:flex;gap:8px;padding:8px 12px 12px}
+.tc-send .input{flex:1;min-width:0}
+@media (prefers-reduced-motion:reduce){.tc-badge,.tc-toast,.tc-box{animation:none}}
+.tc-fab-wrap{display:flex;gap:8px;align-items:center}
+.tc-fab.hb{background:linear-gradient(180deg,#ffe27a,#ffb300);color:#2a1600;padding:11px 15px}
+.tc-toast-in.host{box-shadow:0 0 0 2px #ffd22e inset,0 10px 26px rgba(0,0,0,.55)}
+.tc-hb{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,210,46,.06)}
+.tc-hb-btn{width:100%;border:0;border-radius:14px;padding:12px;font:400 17px var(--f-disp,'Bungee',sans-serif);letter-spacing:.02em;color:#2a1600;background:linear-gradient(180deg,#ffe27a,#ffb300);box-shadow:0 4px 0 #a86a00;cursor:pointer}
+.tc-hb-btn.armed{background:linear-gradient(180deg,#ff6b80,#e8263d);color:#fff;box-shadow:0 4px 0 #8a0f1f}
+.tc-hb-note{margin:6px 0 0;color:#b9b3d9;font-size:12.5px;line-height:1.35}
+.tc-hb-st{margin:0;color:#d8d2f5;font-size:14px;font-weight:600}
+.tc-hb-st.good{color:#ffd22e}
+.tc-msg.host{align-self:stretch;max-width:100%}
+.tc-msg.host .tc-bub{background:linear-gradient(180deg,rgba(255,210,46,.22),rgba(255,160,0,.14));box-shadow:inset 0 0 0 1.5px #ffd22e;color:#fff5cf;font-weight:600}
+/* ---------- team chats and bribes on the host phone ---------- */
+.rm-hb{box-shadow:0 0 0 2px #ffd22e,0 0 24px rgba(255,210,46,.35)!important;animation:rmHbPulse 1.6s ease-in-out infinite}
+@keyframes rmHbPulse{50%{box-shadow:0 0 0 2px #ffd22e,0 0 40px rgba(255,210,46,.6)}}
+.rm-hb h3{color:#ffd22e}
+.rm-hb p{margin:6px 0 10px}
+.rm-hb-btns{display:grid;gap:8px}
+.rm-hb-list{display:grid;gap:6px;margin:8px 0}
+.rm-hb-list .rm-btn{text-align:left}
+.rm-hb-done{margin:6px 0 0;color:#d8d2f5;font-size:14px}
+@media (prefers-reduced-motion:reduce){.rm-hb{animation:none}}
+.rm-tc-head{display:block;width:100%;border:0;background:none;color:inherit;text-align:left;padding:0;cursor:pointer}
+.rm-tc-head h3{margin:0}
+.rm-tc-new{color:#ff6b80!important}
+.rm-tc-team{margin-top:12px}
+.rm-tc-name{margin:0 0 6px;font-weight:800;color:var(--pc);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+.rm-tc-team ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rm-tc-team li{padding:7px 10px;border-radius:12px;background:rgba(255,255,255,.07);font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.rm-tc-none{margin:0;color:#9a94c4;font-size:14px}
 /* ---------- the host phone ---------- */
 body.remote{background:#0a0616;background-image:radial-gradient(800px 500px at 50% -10%,rgba(123,92,255,.3),transparent 70%)}
 body.remote .lights,body.remote .valance{display:none}
@@ -3791,6 +3851,7 @@ function renderBuzzer() {
   renderAskSheet(v);
   renderVoteSheet(v);
   renderTextSheet(v);
+  renderTeamChat(v);
   document.body.classList.toggle('danger', !!(v.feud && v.feud.danger));
   document.body.classList.toggle('feud', !!v.feud);
 }
@@ -4007,7 +4068,7 @@ A.toggleSound = () => {
   if (mode === 'buzzer') renderBuzzer(); else if (mode === 'remote') renderRemote(); else { renderHeader(); if (screen === 'title') renderTitle(); }
 };
 A.pickMe = d => { setMyPid(d.id); myBuzzRound = -1; SFX.pick(); if (room) room.presence({ role: 'player', pid: d.id, buzz: null }).catch(() => {}); renderBuzzer(); };
-A.changeMe = () => { setMyPid(''); bzBribe = { open: false, amt: 0, note: '', sent: null }; bzSab = { open: false, target: '', sent: null }; renderBribeSheet(); renderSabSheet(); if (room) room.presence({ pid: null, buzz: null, bribe: null, sabotage: null }).catch(() => {}); renderBuzzer(); };
+A.changeMe = () => { setMyPid(''); bzBribe = { open: false, amt: 0, note: '', sent: null }; bzSab = { open: false, target: '', sent: null }; renderBribeSheet(); renderSabSheet(); if (room) room.presence({ pid: null, buzz: null, bribe: null, sabotage: null, tc: null, hb: null }).catch(() => {}); renderBuzzer(); };
 A.buzz = () => {
   const v = buzzView();
   if (!room || v.state !== 'live') return;
@@ -4143,6 +4204,8 @@ function liveRender() {
   setTimeout(processRemote, 0);
   scheduleRemote();
   setTimeout(processSabotage, 0);
+  setTimeout(processHostBribes, 0);
+  setTimeout(tcHostCollect, 0);
   renderHeader(); renderPodiums(); updateBuzzPanel();
   if (S.ui.overlay && (S.ui.overlay.type === 'buzzers' || S.ui.overlay.type === 'bribes' || S.ui.overlay.type === 'remote')) renderOverlay();
   const tb = $('#tsBuzzN'); if (tb) tb.textContent = buzzerCount() + ' in';
@@ -4634,6 +4697,7 @@ function fEndRound(c, winner, how) {
   if (c.hc && c.hc.k === 'half' && winner === c.hc.target) { won = Math.floor(won / 2); notes.push('Half bank handicap'); }
   c.won = won; c.notes = notes;
   g.score[winner] = fScore(winner) + won;
+  if (c.hb) Object.keys(c.hb).forEach(t => { const h = c.hb[t]; if (h && h.cost && (h.st === 'answer' || h.st === 'hint')) g.score[t] = fScore(t) - h.cost; });
   if (c.traitor) {
     const tw = winner !== c.traitorFrom;
     c.traitorWon = tw ? won : 0;
@@ -4917,6 +4981,10 @@ function feudPresence() {
     sides: fSides().map(s => ({ id: s.id, name: String(s.name).slice(0, 40), color: safeColor(s.color), score: fScore(s.id), pids: s.pids.length ? s.pids : ['-'] })),
     board: c && !hide ? c.ans.map((x, i) => c.shown[i] ? { a: String(x.a).slice(0, 40), n: x.n * c.mult } : 0) : [0]
   };
+  if (S.feud.mode === 'teams') o.tcs = S.feud.teams.map(t => ({ id: t.id, name: String(t.name || (t.id === 'A' ? 'Team 1' : 'Team 2')).slice(0, 40), color: safeColor(t.color), pids: S.players.filter(p => teamOf(p.id) === t.id).map(p => p.id) }));
+  o.rid = c ? String(c.id || '') : '';
+  o.hbOpen = hbOpen(c) ? 1 : 0;
+  const hbp = hbPresence(c); if (hbp) o.hb = hbp;
   if (fRemix()) {
     const pp = {};
     Object.keys(g.pp || {}).forEach(k => { if (g.pp[k]) pp[k] = g.pp[k]; });
@@ -5227,6 +5295,241 @@ function fEraserBtn(c) {
   if (!((c.stage === 'play' && c.strikes > 0) || (c.stage === 'steal' && c.struck))) return '';
   return '<div class="row center"><button class="btn pw-btn" data-act="fErase">\u232B Strike eraser (' + esc(fPname(c.pw.pid)) + ')</button></div>';
 }
+
+/* ---------- team chat: teammates talk on their phones, and the other team never sees it ---------- */
+const TC_QUICK = ['Play it!', 'Pass it!', 'I know this one', 'Trust me', 'Steal it!', 'Don\u2019t buzz yet', 'Nice one!', 'Hurry up!'];
+const TC_MAX = 140, TC_KEEP = 12, TC_HIST = 80;
+let bzChat = { open: false, gid: '', me: '', mine: [], seq: 0, cache: {}, read: 0, listKey: '', toastT: 0 };
+// the team rosters come from the host (they stay the same through the free-for-all final)
+function tcMyTeam(v) {
+  const ts = v && v.me && v.feud && Array.isArray(v.feud.tcs) ? v.feud.tcs : null;
+  return ts ? ts.find(t => Array.isArray(t.pids) && t.pids.includes(v.me.id)) || null : null;
+}
+function tcLoad(gid, me) {
+  bzChat = { open: bzChat.open, gid, me, mine: [], seq: 0, cache: {}, read: 0, listKey: '', toastT: 0 };
+  try {
+    const s = JSON.parse(sessionStorage.getItem('p3tc:' + gid + ':' + me) || 'null');
+    if (s && typeof s === 'object') { bzChat.mine = Array.isArray(s.mine) ? s.mine : []; bzChat.seq = Number(s.seq) || 0; bzChat.cache = s.cache && typeof s.cache === 'object' ? s.cache : {}; bzChat.read = Number(s.read) || 0; }
+  } catch (e) { /* private mode */ }
+}
+function tcSave() {
+  try { sessionStorage.setItem('p3tc:' + bzChat.gid + ':' + bzChat.me, JSON.stringify({ mine: bzChat.mine, seq: bzChat.seq, cache: bzChat.cache, read: bzChat.read })); } catch (e) { /* full or private */ }
+}
+// pick up my teammates' messages from their phones; returns the new ones
+function tcCollect(v, team) {
+  const mates = new Set(team.pids), fresh = [];
+  roomPeers.forEach(pe => {
+    const pr = pe.presence, pid = pr && pr.pid, tc = pr && pr.tc;
+    if (!pr || pr.role !== 'player' || typeof pid !== 'string' || pid === v.me.id || !mates.has(pid)) return;
+    if (!tc || typeof tc !== 'object' || tc.g !== bzChat.gid || !Array.isArray(tc.m)) return;
+    tc.m.slice(-TC_KEEP).forEach(m => {
+      if (!m || typeof m.t !== 'string' || !m.t.trim()) return;
+      const key = pid + ':' + (Number(m.k) || 0);
+      if (bzChat.cache[key]) return;
+      const msg = { pid, t: m.t.slice(0, TC_MAX), at: Number(m.at) || Date.now() };
+      bzChat.cache[key] = msg; fresh.push(msg);
+    });
+  });
+  if (fresh.length) {
+    const keys = Object.keys(bzChat.cache).sort((a, b) => bzChat.cache[a].at - bzChat.cache[b].at);
+    keys.slice(0, Math.max(0, keys.length - TC_HIST)).forEach(k => { delete bzChat.cache[k]; });
+    tcSave();
+  }
+  return fresh;
+}
+function tcList() { return Object.values(bzChat.cache).sort((a, b) => a.at - b.at); }
+function tcEl(id, cls) {
+  let el = document.getElementById(id);
+  if (!el) { el = document.createElement('div'); el.id = id; el.className = cls; el.hidden = true; document.body.appendChild(el); }
+  return el;
+}
+// draws the chat button, the chat sheet and the pop-up for new messages (outside the main phone screen, so typing never gets wiped)
+function renderTeamChat(v) {
+  const team = v && v.feud && v.feud.gid ? tcMyTeam(v) : null, fab = tcEl('bzChatBtn', 'tc-fab-wrap'), sh = tcEl('bzChat', 'tc-sheet'), toast = tcEl('bzChatToast', 'tc-toast');
+  document.body.classList.toggle('has-tc', !!(team && room));
+  if (!team || !room) { fab.hidden = true; sh.hidden = true; toast.hidden = true; return; }
+  if (bzChat.gid !== v.feud.gid || bzChat.me !== v.me.id) tcLoad(v.feud.gid, v.me.id);
+  const fresh = tcCollect(v, team), hb = v.feud.hb && v.feud.hb[team.id];
+  if (hb && typeof hb.t === 'string' && hb.t && !bzChat.cache['host:' + hb.id]) { const m = { pid: 'host', t: hb.t.slice(0, 200), at: Date.now() }; bzChat.cache['host:' + hb.id] = m; fresh.push(m); tcSave(); }
+  const list = tcList(), names = {};
+  (v.players || []).forEach(p => { names[p.id] = p; });
+  if (bzChat.open && list.length) { const last = list[list.length - 1].at; if (last > bzChat.read) { bzChat.read = last; tcSave(); } }
+  const unread = list.filter(m => m.pid !== v.me.id && m.at > bzChat.read).length;
+  const canBribe = v.feud.hbOpen && !hb;
+  fab.innerHTML = (canBribe ? '<button class="tc-fab hb" data-act="tcOpen">Bribe the host</button>' : '') + '<button class="tc-fab" data-act="tcOpen" aria-label="Team chat' + (unread ? ', ' + unread + ' new' : '') + '"><span class="tc-ico" aria-hidden="true"></span>Team chat' + (unread ? '<b class="tc-badge">' + unread + '</b>' : '') + '</button>';
+  fab.hidden = bzChat.open;
+  // a pop-up for messages that came in while the chat was closed
+  if (fresh.length && !bzChat.open) {
+    const m = fresh[fresh.length - 1], p = names[m.pid], host = m.pid === 'host';
+    toast.innerHTML = '<button class="tc-toast-in' + (host ? ' host' : '') + '" data-act="tcOpen"><b style="color:' + (host ? '#ffd22e' : p ? p.color : '#fff') + '">' + (host ? 'The host (secret)' : esc(p ? p.name : 'Teammate')) + '</b> ' + esc(m.t) + '</button>';
+    toast.hidden = false; clearTimeout(bzChat.toastT); bzChat.toastT = setTimeout(() => { toast.hidden = true; }, 3800);
+    SFX.click(); try { if (navigator.vibrate) navigator.vibrate(30); } catch (e) { /* not allowed here */ }
+  }
+  if (!bzChat.open) { sh.hidden = true; return; }
+  toast.hidden = true;
+  if (sh.hidden || !sh.firstChild) {
+    sh.innerHTML = '<div class="tc-box" role="dialog" aria-label="Team chat"><div class="tc-head"><div><h2 id="tcTitle"></h2><p>The other team can\u2019t see this.</p></div><button class="tc-x" data-act="tcClose" aria-label="Close the chat">\u2715</button></div>' +
+      '<div class="tc-hb" id="tcHb"></div><div class="tc-list" id="tcList"></div>' +
+      '<div class="tc-quick">' + TC_QUICK.map((q, i) => '<button class="tc-q" data-act="tcQuick" data-i="' + i + '">' + esc(q) + '</button>').join('') + '</div>' +
+      '<form class="tc-send" onsubmit="return false"><input class="input" id="tcInput" maxlength="' + TC_MAX + '" autocomplete="off" enterkeyhint="send" placeholder="Message your team\u2026" aria-label="Message your team"><button class="btn primary" data-act="tcSend">Send</button></form></div>';
+    bzChat.listKey = '';
+  }
+  sh.hidden = false;
+  const title = document.getElementById('tcTitle');
+  if (title) { title.textContent = team.name + ' chat'; title.style.color = team.color; }
+  const hbBox = document.getElementById('tcHb'), hbH = hbPhoneHtml(v, team);
+  if (hbBox && hbBox.dataset.h !== hbH) { hbBox.dataset.h = hbH; hbBox.innerHTML = hbH; }
+  const key = list.length + ':' + (list.length ? list[list.length - 1].at : 0);
+  if (key !== bzChat.listKey) {
+    bzChat.listKey = key;
+    const box = document.getElementById('tcList');
+    if (box) {
+      box.innerHTML = list.length ? list.map(m => {
+        const mine = m.pid === v.me.id, host = m.pid === 'host', p = names[m.pid];
+        return '<div class="tc-msg' + (mine ? ' mine' : '') + (host ? ' host' : '') + '" style="--pc:' + (host ? '#ffd22e' : p ? p.color : '#888') + '">' + (mine ? '' : '<span class="tc-who">' + (host ? 'The host \u00b7 secret' : esc(p ? p.name : 'Teammate')) + '</span>') + '<span class="tc-bub">' + esc(m.t) + '</span></div>';
+      }).join('') : '<p class="tc-empty">No messages yet. Say hi to your team.</p>';
+      box.scrollTop = box.scrollHeight;
+    }
+  }
+}
+function tcPush(text) {
+  const v = buzzView(), team = tcMyTeam(v), t = String(text || '').replace(/\s+/g, ' ').trim().slice(0, TC_MAX);
+  if (!t || !team || !room || !v.feud || !v.feud.gid) return false;
+  if (bzChat.gid !== v.feud.gid || bzChat.me !== v.me.id) tcLoad(v.feud.gid, v.me.id);
+  const m = { k: ++bzChat.seq, t, at: Date.now() };
+  bzChat.mine = bzChat.mine.concat(m).slice(-TC_KEEP);
+  bzChat.cache[v.me.id + ':' + m.k] = { pid: v.me.id, t, at: m.at };
+  tcSave();
+  room.presence({ tc: { g: bzChat.gid, m: bzChat.mine } }).catch(() => {});
+  SFX.click(); try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) { /* not allowed here */ }
+  renderTeamChat(v);
+  return true;
+}
+A.tcOpen = () => { bzChat.open = true; renderTeamChat(buzzView()); const i = document.getElementById('tcInput'); if (i && !matchMedia('(pointer: coarse)').matches) i.focus(); };
+A.tcClose = () => { bzChat.open = false; renderTeamChat(buzzView()); };
+A.tcQuick = d => { tcPush(TC_QUICK[+d.i] || ''); };
+A.tcSend = () => { const i = document.getElementById('tcInput'); if (i && tcPush(i.value)) { i.value = ''; i.focus(); } };
+
+/* the host: gather both teams' chats for the host phone. They never go on the TV. */
+let hostTc = { gid: null, msgs: {} };
+function tcHostCollect() {
+  if (mode !== 'host' || !S || !isFeud() || S.feud.mode !== 'teams') return;
+  const gid = S.fg.gid || '';
+  if (hostTc.gid !== gid) {
+    hostTc = { gid, msgs: {} };
+    try { const s = JSON.parse(localStorage.getItem('p3tc-host') || 'null'); if (s && s.gid === gid && s.msgs && typeof s.msgs === 'object') hostTc.msgs = s.msgs; } catch (e) { /* nothing saved */ }
+  }
+  let changed = false;
+  playerPeers().forEach(pe => {
+    const pr = pe.presence, pid = pr.pid, tc = pr.tc;
+    if (typeof pid !== 'string' || !player(pid) || !tc || typeof tc !== 'object' || tc.g !== gid || !Array.isArray(tc.m)) return;
+    tc.m.slice(-TC_KEEP).forEach(m => {
+      if (!m || typeof m.t !== 'string' || !m.t.trim()) return;
+      const key = pid + ':' + (Number(m.k) || 0);
+      if (hostTc.msgs[key]) return;
+      hostTc.msgs[key] = { pid, team: teamOf(pid), t: m.t.slice(0, TC_MAX), at: Number(m.at) || Date.now() };
+      changed = true;
+    });
+  });
+  if (changed) {
+    const keys = Object.keys(hostTc.msgs).sort((a, b) => hostTc.msgs[a].at - hostTc.msgs[b].at);
+    keys.slice(0, Math.max(0, keys.length - 160)).forEach(k => { delete hostTc.msgs[k]; });
+    try { localStorage.setItem('p3tc-host', JSON.stringify(hostTc)); } catch (e) { /* full */ }
+  }
+}
+// for the host phone only (it travels scrambled with the host phone's code)
+function tcForRemote() {
+  if (!isFeud() || S.feud.mode !== 'teams') return null;
+  tcHostCollect();
+  const list = Object.values(hostTc.msgs).sort((a, b) => a.at - b.at);
+  return S.feud.teams.map(t => ({ id: t.id, n: String(t.name || (t.id === 'A' ? 'Team 1' : 'Team 2')).slice(0, 40), c: safeColor(t.color),
+    m: list.filter(x => x.team === t.id).slice(-30).map(x => { const p = player(x.pid); return { n: p ? String(p.name).slice(0, 40) : 'Someone', c: p ? safeColor(p.color) : '#999999', t: x.t, at: x.at }; }) }));
+}
+
+/* ---------- Bribe the host: a team pays for a secret answer (200) or a hint (50), and the host decides ---------- */
+const HB_ANS = 200, HB_HINT = 50;
+const hbOpen = c => !!(c && S.fg.phase === 'round' && c.stage !== 'done' && !c.final && !c.sudden && S.feud.mode === 'teams' && FEUD_REMIX);
+// "starts with C, 7 letters" for the first word of an answer
+function hbHintText(a) {
+  const w = String(a).replace(/\(.*?\)/g, '').split('/')[0].trim(), words = w.split(/\s+/).filter(Boolean), letters = w.replace(/[^A-Za-z0-9]/g, '');
+  return 'starts with \u201c' + (letters.charAt(0).toUpperCase() || '?') + '\u201d (' + (words.length > 1 ? words.length + ' words' : letters.length + ' letters') + ')';
+}
+// the host picks up bribe requests from the phones (one per team per round)
+function processHostBribes() {
+  if (mode !== 'host' || !S || !isFeud()) return;
+  const c = S.fg.cur;
+  if (!hbOpen(c)) return;
+  let got = false;
+  playerPeers().forEach(pe => {
+    const pr = pe.presence, pid = pr.pid, b = pr.hb;
+    if (typeof pid !== 'string' || !player(pid) || !b || typeof b !== 'object' || b.r !== c.id || typeof b.id !== 'string') return;
+    const team = teamOf(pid);
+    c.hb = c.hb || {};
+    if (c.hb[team] || fScore(team) < HB_HINT) return;
+    c.hb[team] = { id: b.id.slice(0, 24), pid, st: 'wait' };
+    got = true;
+  });
+  if (got) { save(); lastHostPresence = ''; syncHost(); scheduleRemote(); }
+}
+function hbFind(d) {
+  const c = S.fg.cur;
+  if (!hbOpen(c) || !c.hb) return null;
+  const team = Object.keys(c.hb).find(t => c.hb[t].id === d.id && c.hb[t].st === 'wait');
+  return team ? { c, team, h: c.hb[team] } : null;
+}
+// these three only come from the host phone
+A.hbAnswer = d => {
+  const f = hbFind(d), i = +d.i, x = f && f.c.ans[i];
+  if (!x || f.c.shown[i] || fScore(f.team) < HB_ANS) return;
+  act(() => { Object.assign(f.h, { st: 'answer', cost: HB_ANS, text: 'Psst\u2026 one of the answers is ' + String(x.a).toUpperCase() + '. You didn\u2019t hear it from me.' }); });
+};
+A.hbHint = d => {
+  const f = hbFind(d), i = +d.i, x = f && f.c.ans[i];
+  if (!x || f.c.shown[i]) return;
+  act(() => { Object.assign(f.h, { st: 'hint', cost: HB_HINT, text: 'Psst\u2026 a hint: one answer ' + hbHintText(x.a) + '.' }); });
+};
+A.hbNo = d => { const f = hbFind(d); if (f) act(() => { Object.assign(f.h, { st: 'no', cost: 0 }); }); };
+// what the phones get: the state of each team's bribe this round (the text only matters to that team's phones)
+function hbPresence(c) {
+  if (!c || !c.hb) return null;
+  const o = {};
+  Object.keys(c.hb).forEach(t => { const h = c.hb[t]; o[t] = { id: h.id, st: h.st }; if (h.text) o[t].t = h.text; });
+  return o;
+}
+// what the host phone gets (scrambled with its code)
+function hbForRemote(c) {
+  if (!c || !c.hb) return null;
+  return Object.keys(c.hb).map(t => {
+    const h = c.hb[t], p = player(h.pid), tm = S.feud.teams.find(x => x.id === t) || {};
+    return { id: h.id, st: h.st, n: p ? String(p.name).slice(0, 40) : 'Someone', team: String(tm.name || t).slice(0, 40), c: safeColor(tm.color || '#888888'), score: fScore(t), cost: h.cost || 0, text: h.text || '' };
+  });
+}
+
+/* the phone side: the Bribe the host button in the team chat */
+let bzHb = { armed: 0, sent: '' };
+function hbPhoneHtml(v, team) {
+  const f = v.feud, st = f.hb && f.hb[team.id], me = (f.sides || []).find(s => s.id === team.id), score = me ? Number(me.score) || 0 : 0;
+  let inner;
+  if (st && st.st === 'wait') inner = '<p class="tc-hb-st">Bribe sent. Waiting on the host\u2026</p>';
+  else if (st && st.st === 'answer') inner = '<p class="tc-hb-st good">The host took the bribe and sent an answer. ' + HB_ANS + ' points come off at the end of the round.</p>';
+  else if (st && st.st === 'hint') inner = '<p class="tc-hb-st good">The host sent a hint. ' + HB_HINT + ' points come off at the end of the round.</p>';
+  else if (st && st.st === 'no') inner = '<p class="tc-hb-st">The host said no. No charge.</p>';
+  else if (!f.hbOpen) inner = '<p class="tc-hb-st">You can bribe the host during a team round.</p>';
+  else if (score < HB_HINT) inner = '<p class="tc-hb-st">Your team needs at least ' + HB_HINT + ' points to bribe the host.</p>';
+  else inner = '<button class="tc-hb-btn' + (bzHb.armed ? ' armed' : '') + '" data-act="hbSend">' + (bzHb.armed ? 'Tap again to send the bribe' : 'Bribe the host') + '</button><p class="tc-hb-note">The host picks: a real answer (' + HB_ANS + ' points) or a hint (' + HB_HINT + '). If they say no, it\u2019s free. Once per round.</p>';
+  return inner;
+}
+A.hbSend = () => {
+  const v = buzzView(), team = tcMyTeam(v);
+  if (!room || !team || !v.feud || !v.feud.hbOpen || !v.feud.rid) return;
+  if (!bzHb.armed) { bzHb.armed = 1; renderTeamChat(v); setTimeout(() => { if (bzHb.armed) { bzHb.armed = 0; renderTeamChat(buzzView()); } }, 3500); return; }
+  bzHb.armed = 0;
+  const id = uid();
+  bzHb.sent = id;
+  room.presence({ hb: { id, r: v.feud.rid } }).catch(() => {});
+  SFX.click(); try { if (navigator.vibrate) navigator.vibrate([20, 40, 20]); } catch (e) { /* not allowed here */ }
+  renderTeamChat(v);
+};
 
 /* --- betrayal: a phone button, secret until the end of the round --- */
 function processFeudBetray() {
@@ -5775,6 +6078,8 @@ function ovFRules() {
       '<li><b>Danger mode:</b> one strike from losing the board, the lights turn red and the music turns into a heartbeat.</li>' +
       (teams ? '<li><b>Handicap shop:</b> the team that wins a round can spend its points on one handicap for the other team next round: ' + HCAPS.map(h => h.name + ' (' + fmt(h.cost) + ')').join(', ') + '.</li>' : '') +
       '<li><b>Power-up wheel:</b> every 2 rounds it picks one random player: Secret peek, Strike eraser, Face-off pass, or +200 personal points. Power-ups wait out sudden death.</li>' +
+      (teams ? '<li><b>Team chat:</b> tap Team chat on your phone to talk strategy with your team. The other team can\u2019t see it.</li>' +
+        '<li><b>Bribe the host:</b> once a round, from your phone. The host picks: a real answer (\u2212' + HB_ANS + ') or a hint (\u2212' + HB_HINT + '), taken at the end of the round. If the host says no, it\u2019s free.</li>' : '') +
       (teams ? '<li><b>Betrayal:</b> once a game, any player can secretly betray their team on their phone before a team takes the board. If the other team wins that round, the traitor gets the bank as personal points. Who did it is revealed at the end of the round.</li>' +
         '<li><b>The surprise final (round ' + (n + 1) + '):</b> after ' + n + ' team rounds, the winning team splits up for one free-for-all round, triple points. Personal points are each player\u2019s head start. Highest score is the champion.</li>' : '') +
       '</ul></section>' : '') +
@@ -5872,7 +6177,7 @@ function vfSignSounds(at) {
    The host's computer (the TV) sends its phone the answers, what to say next and the secret stuff,
    locked with a code that only the host's link has. The phone sends back taps, locked the same way,
    and the TV presses the matching button. Players' phones can't read it or fake it. */
-const RM = { key: null, keyCode: '', blob: null, json: '', timer: null, seen: false, lastCt: {}, payload: null, bad: false, last: 0, sending: '' };
+const RM = { key: null, keyCode: '', blob: null, json: '', timer: null, seen: false, lastCt: {}, payload: null, bad: false, last: 0, sending: '', tcOpen: false, tcSeen: 0, hbPick: null, hbSeen: {} };
 const rmOk = () => !!(window.crypto && crypto.subtle && window.TextEncoder);
 function rmB64(buf) { const a = new Uint8Array(buf); let s = ''; for (let i = 0; i < a.length; i += 8192) s += String.fromCharCode.apply(null, a.subarray(i, i + 8192)); return btoa(s); }
 function rmUnB64(s) { const b = atob(String(s || '')), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
@@ -5944,6 +6249,7 @@ function rmPayload() {
   o.secret = (isFeud() ? fSecret() : tSecret()).slice(0, 8);
   o.scores = rmScores();
   o.ctl = rmControls();
+  const tcs = tcForRemote(); if (tcs) o.tc = tcs;
   if (screen !== 'game') return o;
   if (isFeud()) {
     const g = S.fg, c = g.phase === 'round' ? g.cur : null;
@@ -5953,6 +6259,8 @@ function rmPayload() {
       document.querySelectorAll('#board .fslot[data-act="fTile"]').forEach(el => { tiles[el.dataset.i] = 1; });
       o.ans = c.ans.map((x, i) => ({ a: x.a, n: x.n * c.mult, open: !!c.shown[i], tap: tiles[i] ? 1 : 0 }));
       o.bank = c.bank; o.strikes = c.strikes; o.lim = fStrikeLimit(c);
+      const hbl = hbForRemote(c);
+      if (hbl) { o.hb = hbl; if (hbl.some(h => h.st === 'wait')) o.hbAns = c.ans.map((x, i) => ({ i, a: String(x.a), h: hbHintText(x.a) })).filter(x => !c.shown[x.i]); }
     }
   } else {
     const g = S.game, pd = g.pending, f = g.phase === 'clue' && pd ? findClue(pd.cid) : null;
@@ -5992,6 +6300,8 @@ async function processRemote() {
 }
 function rmRun(cmd) {
   if (cmd.a === 'undo') { if (hist.length) A.undo(); return; }
+  // bribe answers never have a button on the TV, so these run straight from the host phone
+  if (cmd.a === 'hbAnswer' || cmd.a === 'hbHint' || cmd.a === 'hbNo') { A[cmd.a](cmd.d && typeof cmd.d === 'object' ? cmd.d : {}); return; }
   const d = cmd.d && typeof cmd.d === 'object' ? cmd.d : {};
   const els = [...document.querySelectorAll('[data-act]')].filter(el => el.dataset.act === cmd.a && !el.disabled && Object.keys(d).every(k => el.dataset[k] === String(d[k])));
   const el = els.find(x => x.getClientRects().length) || els[0];
@@ -6106,6 +6416,8 @@ async function remoteSync() {
   const p = await rmOpen(RM_CODE, b);
   RM.bad = !p;
   if (p) RM.payload = p;
+  // buzz the host's phone when a new bribe comes in
+  if (p && Array.isArray(p.hb)) p.hb.forEach(h => { if (h && h.st === 'wait' && !RM.hbSeen[h.id]) { RM.hbSeen[h.id] = 1; try { if (navigator.vibrate) navigator.vibrate([90, 60, 90]); } catch (e) { /* not allowed here */ } } });
   renderRemote();
 }
 async function rmSend(a, d, btn) {
@@ -6131,6 +6443,13 @@ A.rmTap = (d, el) => {
   rmArm = '';
   rmSend(c.a, c.d, el);
 };
+A.rmTc = () => { RM.tcOpen = !RM.tcOpen; renderRemote(); };
+A.rmHb = (d, el) => {
+  if (d.k === 'pickA' || d.k === 'pickH') { RM.hbPick = { id: d.id, k: d.k === 'pickA' ? 'a' : 'h' }; renderRemote(); return; }
+  if (d.k === 'back') { RM.hbPick = null; renderRemote(); return; }
+  if (d.k === 'hbNo') { RM.hbPick = null; rmSend('hbNo', { id: d.id }, el); return; }
+  if (d.k === 'hbAnswer' || d.k === 'hbHint') { RM.hbPick = null; rmSend(d.k, { id: d.id, i: Number(d.i) }, el); renderRemote(); }
+};
 function renderRemote() {
   const el = $('#remote');
   if (!el || mode !== 'remote') return;
@@ -6150,7 +6469,26 @@ function renderRemote() {
     const grid = p.grid ? '<section class="rm-card"><h3>The board</h3><div class="rm-grid" style="--c:' + p.grid.cats.length + '">' + p.grid.cats.map((c, ci) => '<div class="rm-col"><span class="rm-cat">' + esc(c) + '</span>' + p.grid.vals.map((v, ri) => { const cid = (p.grid.cells[ci] || [])[ri]; return cid ? '<button data-act="rmTap" data-k="clue" data-cid="' + esc(cid) + '">' + v + '</button>' : '<button disabled>\u2014</button>'; }).join('') + '</div>').join('') + '</div></section>' : '';
     const sec = p.secret && p.secret.length ? '<section class="rm-card rm-secret"><h3>Only you can see this</h3><ul>' + p.secret.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul></section>' : '';
     const sc = '<section class="rm-card"><h3>Scores</h3><ol class="rm-scores">' + (p.scores || []).map(s => '<li><i class="dot" style="--pc:' + safeColor(s.c) + '"></i><span>' + esc(s.n) + '</span><b>' + fmt(Number(s.s) || 0) + '</b></li>').join('') + '</ol></section>';
-    body = '<section class="rm-say"><span>Say this</span>' + esc(p.say || '') + '</section>' + q + (ctl ? '<div class="rm-ctl">' + ctl + '</div>' : '') + ans + grid + sec + sc +
+    const hbs = Array.isArray(p.hb) ? p.hb : [], hbWait = hbs.some(h => h.st === 'wait');
+    const hbCard = hbs.length ? '<section class="rm-card' + (hbWait ? ' rm-hb' : '') + '"><h3>' + (hbWait ? 'Bribe!' : 'Bribes this round') + '</h3>' + hbs.map(h => {
+      if (h.st !== 'wait') return '<p class="rm-hb-done"><b style="color:' + safeColor(h.c) + '">' + esc(h.team) + ':</b> ' + (h.st === 'no' ? 'you said no' : (h.st === 'answer' ? 'you sent an answer' : 'you sent a hint') + ' (\u2212' + h.cost + ' at the end of the round)') + '</p>';
+      const pick = RM.hbPick && RM.hbPick.id === h.id ? RM.hbPick.k : '';
+      const head = '<p><b style="color:' + safeColor(h.c) + '">' + esc(h.n) + '</b> (' + esc(h.team) + ', ' + fmt(h.score) + ' points) wants to bribe you. Only their team sees what you send.</p>';
+      if (pick) return head + '<p class="rm-tag">' + (pick === 'a' ? 'Tap the answer to send them (\u2212' + HB_ANS + ')' : 'Tap the hint to send them (\u2212' + HB_HINT + ')') + '</p><div class="rm-hb-list">' +
+        (p.hbAns || []).map(x => '<button class="rm-btn" data-act="rmHb" data-k="' + (pick === 'a' ? 'hbAnswer' : 'hbHint') + '" data-id="' + esc(h.id) + '" data-i="' + x.i + '">' + esc(pick === 'a' ? x.a : x.a + ': ' + x.h) + '</button>').join('') +
+        '</div><button class="rm-btn ghost" data-act="rmHb" data-k="back">Back</button>';
+      return head + '<div class="rm-hb-btns"><button class="rm-btn" data-act="rmHb" data-k="pickA" data-id="' + esc(h.id) + '"' + (h.score < HB_ANS ? ' disabled' : '') + '>Send a real answer \u00b7 ' + HB_ANS + '</button><button class="rm-btn" data-act="rmHb" data-k="pickH" data-id="' + esc(h.id) + '">Send a hint \u00b7 ' + HB_HINT + '</button><button class="rm-btn ghost" data-act="rmHb" data-k="hbNo" data-id="' + esc(h.id) + '">Say no (free)</button></div>';
+    }).join('') + '</section>' : '';
+    const tcs = Array.isArray(p.tc) ? p.tc : null;
+    let tcCard = '';
+    if (tcs) {
+      const all = tcs.reduce((n, t) => n + t.m.length, 0), newest = tcs.reduce((n, t) => t.m.reduce((x, m) => Math.max(x, Number(m.at) || 0), n), 0);
+      const fresh = RM.tcOpen ? 0 : tcs.reduce((n, t) => n + t.m.filter(m => (Number(m.at) || 0) > RM.tcSeen).length, 0);
+      if (RM.tcOpen && newest > RM.tcSeen) RM.tcSeen = newest;
+      tcCard = '<section class="rm-card rm-tc"><button class="rm-tc-head" data-act="rmTc"><h3>Team chats<span' + (fresh ? ' class="rm-tc-new"' : '') + '>' + (fresh ? fresh + ' new \u00b7 tap to read' : all ? (RM.tcOpen ? 'Tap to hide' : all + ' messages \u00b7 tap to read') : 'Nothing yet') + '</span></h3></button>' +
+        (RM.tcOpen ? tcs.map(t => '<div class="rm-tc-team" style="--pc:' + safeColor(t.c) + '"><p class="rm-tc-name">' + esc(t.n) + '</p>' + (t.m.length ? '<ul>' + t.m.map(m => '<li><b style="color:' + safeColor(m.c) + '">' + esc(m.n) + ':</b> ' + esc(m.t) + '</li>').join('') + '</ul>' : '<p class="rm-tc-none">No messages yet</p>') + '</div>').join('') : '') + '</section>';
+    }
+    body = '<section class="rm-say"><span>Say this</span>' + esc(p.say || '') + '</section>' + hbCard + q + (ctl ? '<div class="rm-ctl">' + ctl + '</div>' : '') + ans + grid + sec + tcCard + sc +
       '<div class="rm-foot"><button class="rm-btn ghost" data-act="rmTap" data-k="undo"' + (p.undo ? '' : ' disabled') + '>Undo last step</button></div>';
   }
   // keep the scroll position while it redraws
