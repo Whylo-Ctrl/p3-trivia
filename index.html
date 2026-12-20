@@ -937,6 +937,34 @@ body.feud .bzf-board li em{color:#fff;background:#061c6e;padding:0 6px;border-ra
 body.feud .fj-win{font-family:var(--f-sign);font-weight:400;transform:none;color:#fff;text-shadow:0 3px 0 #ffd22e,0 6px 0 #e0a000,0 9px 0 #8a5a00,0 13px 0 #061a63,0 0 50px rgba(120,180,255,.6)}
 body.feud .finalist .fscore{color:#ffd22e}
 @media (prefers-reduced-motion:reduce){.fb-grid.intro .fslot{animation:none}}
+
+/* ---------- switching game modes: two doors close, the new show's name flashes, the doors open ---------- */
+.mode-doors{position:fixed;inset:0;z-index:36;pointer-events:none;display:grid;place-items:center;overflow:hidden}
+.mode-doors i{position:absolute;top:0;bottom:0;width:50.5%;transition:transform .5s cubic-bezier(.75,0,.3,1)}
+.md-l{left:0;transform:translateX(-101%)}
+.md-r{right:0;transform:translateX(101%)}
+.mode-doors.shut i{transform:none}
+.mode-doors.open i{transition-duration:.55s;transition-timing-function:cubic-bezier(.6,0,.2,1)}
+.mode-doors.to-feud i{background:radial-gradient(circle,#fff6d6 0 3px,rgba(255,214,110,.5) 4px,transparent 7px) 0 0/22px 26px repeat-y,repeating-conic-gradient(from 0deg at 100% 50%,rgba(130,185,255,.14) 0 4deg,transparent 4deg 9deg),linear-gradient(180deg,#1f5ae6,#0b2a9a 55%,#041660)}
+.mode-doors.to-feud .md-l{background-position:calc(100% - 4px) 0,0 0,0 0;box-shadow:inset -8px 0 0 #ffd22e,inset -12px 0 0 #7a5200,12px 0 40px rgba(0,0,0,.5)}
+.mode-doors.to-feud .md-r{background-position:4px 0,0 0,0 0;box-shadow:inset 8px 0 0 #ffd22e,inset 12px 0 0 #7a5200,-12px 0 40px rgba(0,0,0,.5)}
+.mode-doors.to-feud .md-r{background-image:radial-gradient(circle,#fff6d6 0 3px,rgba(255,214,110,.5) 4px,transparent 7px),repeating-conic-gradient(from 0deg at 0 50%,rgba(130,185,255,.14) 0 4deg,transparent 4deg 9deg),linear-gradient(180deg,#1f5ae6,#0b2a9a 55%,#041660)}
+.mode-doors.to-trivia i{background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 18%,rgba(0,0,0,0) 75%,rgba(0,0,0,.5)),repeating-linear-gradient(90deg,#3a0610 0,#7a1222 26px,#a41c30 40px,#7a1222 54px,#3a0610 80px)}
+.mode-doors.to-trivia .md-l{box-shadow:inset -6px 0 0 #ffc63a,12px 0 40px rgba(0,0,0,.55)}
+.mode-doors.to-trivia .md-r{box-shadow:inset 6px 0 0 #ffc63a,-12px 0 40px rgba(0,0,0,.55)}
+.md-logo{position:relative;z-index:1;display:flex;align-items:center;gap:18px;padding:22px 46px;border-radius:999px;opacity:0;transform:scale(.4);transition:transform .38s cubic-bezier(.3,1.6,.5,1),opacity .2s}
+.mode-doors.shut .md-logo{opacity:1;transform:none;transition-delay:.4s}
+.mode-doors.open .md-logo{opacity:0;transform:scale(1.3);transition-delay:0s}
+.mode-doors.to-feud .md-logo{background:linear-gradient(180deg,#2766f0,#0b2a9a 58%,#061c6e);box-shadow:0 0 0 5px #ffe36b,0 0 0 10px #c98d00,0 24px 60px rgba(0,0,0,.6),0 0 100px rgba(80,150,255,.5)}
+.mode-doors.to-trivia .md-logo{background:radial-gradient(120% 140% at 50% 0%,#5c0e1e,#2a050d 70%);box-shadow:0 0 0 4px var(--gold-deep),0 0 0 8px var(--gold-dark),0 24px 60px rgba(0,0,0,.6),0 0 100px rgba(255,190,60,.3)}
+.md-logo .ts-word{font-size:clamp(40px,7vw,92px);white-space:nowrap}
+.md-logo .logo-p3{width:clamp(56px,8vw,96px);height:clamp(56px,8vw,96px);font-size:clamp(22px,3.2vw,38px)}
+.ts-inner.still .ts-sign.pop{animation:signPop .7s cubic-bezier(.3,1.5,.5,1) both}
+.ts-inner.still .ts-sub.pop{animation:menuIn .5s .25s both}
+@keyframes signPop{from{transform:scale(.6);opacity:0}}
+body.feud .sign{padding:12px 30px 14px}
+body.feud .ts-sign{gap:0}
+@media (prefers-reduced-motion:reduce){.mode-doors{display:none}}
 </style></head><body>
 
 <div class="lights" aria-hidden="true"><i class="beam l"></i><i class="beam r"></i></div>
@@ -977,6 +1005,7 @@ body.feud .finalist .fscore{color:#ffd22e}
 <div class="fx-sab" id="fxSab" aria-live="assertive"></div>
 <div class="fx-x" id="fxX" aria-hidden="true"></div>
 <div class="danger-veil" aria-hidden="true"></div>
+<div class="mode-doors" id="modeDoors" aria-hidden="true" hidden><i class="md-l"></i><i class="md-r"></i><span class="md-logo"></span></div>
 
 <script>
 (function () {
@@ -2599,7 +2628,7 @@ function boardIntro() {
 function renderHeader() {
   const fe = isFeud(), sw = document.querySelector('.app .sign .sign-word'), lg = document.querySelector('.app .sign .logo-p3');
   if (sw) sw.innerHTML = fe ? 'Vibe <small>and</small> Feud' : 'Trivia';
-  if (lg) { lg.textContent = fe ? 'VF' : 'P3'; lg.classList.toggle('vf', fe); }
+  if (lg) { lg.textContent = 'P3'; lg.classList.remove('vf'); lg.hidden = fe; }
   $('#boardTitle').textContent = fe ? (S.fg.final && S.fg.phase !== 'over' ? 'Free-for-all final' : (S.fg.cur && S.fg.cur.sudden) || (Array.isArray(S.fg.sudden) && S.fg.sudden.length > 1 && S.fg.phase === 'idle') ? 'Sudden death' : S.fg.round ? 'Round ' + S.fg.round + ' of ' + S.feud.rounds : S.feud.rounds + ' rounds \u00b7 ' + (S.feud.mode === 'teams' ? 'Teams' : 'Free for all')) : (S.board.title || '');
   const ed = S.ui.editing;
   const nb = pendingBribes().length;
@@ -3525,7 +3554,7 @@ function renderBuzzer() {
   const root = $('#buzzer');
   if (!root || mode !== 'buzzer') return;
   const v = buzzView(), live = !!(room && room.connected && room.connected());
-  const top = '<header class="bz-top"><div class="sign marquee calm small" data-gap="18" data-inset="5" data-bs="6">' + (v.feud ? '<span class="logo-p3 vf" aria-hidden="true">VF</span>' : '<span class="logo-p3" aria-hidden="true">P3</span>') + '<span class="sign-word">Buzzer</span></div>' +
+  const top = '<header class="bz-top"><div class="sign marquee calm small" data-gap="18" data-inset="5" data-bs="6">' + (v.feud ? '' : '<span class="logo-p3" aria-hidden="true">P3</span>') + '<span class="sign-word">Buzzer</span></div>' +
     '<div class="bz-top-r"><span class="bz-conn' + (live ? ' on' : '') + '"><i class="dot"></i>' + (live ? 'Connected' : 'Connecting') + '</span>' + sndBtn(true) + '</div></header>';
   let body;
   if (v.msg) body = '<main class="bz-main"><div class="bz-msg"><h2>' + esc(v.msg[0]) + '</h2><p>' + esc(v.msg[1]) + '</p></div></main>';
@@ -5475,7 +5504,7 @@ function titleHtml(still) {
   return '<div class="ts-inner' + (still ? ' still' : '') + '">' +
     '<p class="ts-presents">Whylo TV Presents\u2026</p>' +
     '<div class="ts-type" role="group" aria-label="Game type"><button data-act="setGameType" data-t="trivia" aria-pressed="' + !fe + '">P3 Trivia</button><button data-act="setGameType" data-t="feud" aria-pressed="' + fe + '">Vibe and Feud</button></div>' +
-    '<div class="ts-sign marquee" data-gap="30" data-inset="10" data-bs="10">' + (fe ? '<span class="logo-p3 vf" aria-hidden="true">VF</span><span class="ts-word feud">Vibe <small>and</small> Feud</span>' : '<span class="logo-p3" aria-hidden="true">P3</span><span class="ts-word">Trivia</span>') + '</div>' +
+    '<div class="ts-sign marquee" data-gap="30" data-inset="10" data-bs="10">' + (fe ? '<span class="ts-word feud">Vibe <small>and</small> Feud</span>' : '<span class="logo-p3" aria-hidden="true">P3</span><span class="ts-word">Trivia</span>') + '</div>' +
     (sub ? '<p class="ts-sub">' + esc(sub) + '</p>' : '') +
     (fe && S.feud.mode === 'teams' ? '<button class="ts-rename" data-act="fTeamEdit">Rename the teams</button>' : '') +
     '<nav class="ts-menu" aria-label="Main menu">' + menu + '</nav>' +
@@ -5494,7 +5523,7 @@ function hostHtml() {
   return '<div class="host-stage" role="dialog" aria-label="Your host" style="--d-pre-out:' + v(Math.max(0, T.your - 0.5)) + ';--d-your:' + v(T.your) + ';--d-fig:' + v(T.fig) + ';--d-head:' + v(T.fig + 0.1) + ';--d-wave:' + v(T.fig + 0.95) + ';--d-bob:' + v(T.fig + 1.05) + ';--d-name:' + v(T.name) + ';--d-go:' + v(T.go) + '">' +
     '<i class="hs-beam l" aria-hidden="true"></i><i class="hs-beam r" aria-hidden="true"></i>' +
     '<button class="btn ghost hs-skip" data-act="hostDone">Skip</button>' +
-    (T.voice ? '<div class="hs-pre" aria-hidden="true"><p class="hs-pre-a">Whylo TV Presents\u2026</p><div class="hs-pre-sign">' + (isFeud() ? '<span class="logo-p3 vf">VF</span><span class="ts-word feud">Vibe <small>and</small> Feud</span>' : '<span class="logo-p3">P3</span><span class="ts-word">Trivia</span>') + '</div></div>' : '') +
+    (T.voice ? '<div class="hs-pre" aria-hidden="true"><p class="hs-pre-a">Whylo TV Presents\u2026</p><div class="hs-pre-sign">' + (isFeud() ? '<span class="ts-word feud">Vibe <small>and</small> Feud</span>' : '<span class="logo-p3">P3</span><span class="ts-word">Trivia</span>') + '</div></div>' : '') +
     '<p class="hs-your">Your host</p>' +
     '<div class="host-fig"><div class="hf-bob">' +
       '<div class="hf-head"><img src="' + HOST_HEAD + '" alt=""></div>' +
@@ -5548,7 +5577,31 @@ function renderTitle() {
   bulbify(el);
 }
 A.titleStart = () => { if (hasProgress()) { if (isFeud()) resetFeud(); else resetGame(); } setScreen('host'); };
-A.setGameType = d => { const t = d.t === 'feud' ? 'feud' : 'trivia'; if (S.settings.gameType === t) return; S.settings.gameType = t; save(); SFX.pick(); const el = $('#title'); if (el && screen === 'title') { el.innerHTML = titleHtml(true); bulbify(el); } render(); lastHostPresence = ''; syncHost(); };
+function applyGameType(t, pop) {
+  S.settings.gameType = t; save();
+  const el = $('#title');
+  if (el && screen === 'title') { el.innerHTML = titleHtml(true); bulbify(el); if (pop) { const sg = el.querySelector('.ts-sign'), sb = el.querySelector('.ts-sub'); if (sg) sg.classList.add('pop'); if (sb) sb.classList.add('pop'); } }
+  render(); lastHostPresence = ''; syncHost();
+}
+let modeBusy = false;
+A.setGameType = d => {
+  const t = d.t === 'feud' ? 'feud' : 'trivia';
+  if (S.settings.gameType === t || modeBusy) return;
+  const dr = $('#modeDoors');
+  if (!dr || reduced) { SFX.pick(); applyGameType(t, false); return; }
+  modeBusy = true;
+  dr.className = 'mode-doors to-' + t;
+  dr.querySelector('.md-logo').innerHTML = t === 'feud' ? '<span class="ts-word feud">Vibe <small>and</small> Feud</span>' : '<span class="logo-p3">P3</span><span class="ts-word">Trivia</span>';
+  dr.hidden = false; void dr.offsetWidth;
+  dr.classList.add('shut');
+  SFX.whoosh(); tone(110, 0.35, { to: 60, slide: 0.3, vol: 0.35, at: 0.38 }); noise(0.25, { ft: 'lowpass', f: 500, vol: 0.18, at: 0.38 });
+  setTimeout(() => {
+    applyGameType(t, true);
+    if (t === 'feud') SFX.fBoard(6); else { SFX.reveal(); bell(1047, 0.05, 0.12); bell(1568, 0.18, 0.12); }
+  }, 520);
+  setTimeout(() => { dr.classList.remove('shut'); dr.classList.add('open'); SFX.whoosh(); }, 1150);
+  setTimeout(() => { dr.hidden = true; dr.className = 'mode-doors'; modeBusy = false; }, 1750);
+};
 A.titleContinue = () => { SFX.pick(); setScreen('game'); };
 A.hostDone = () => { stopVO('intro'); duckMusic(1); setScreen('game'); SFX.board(); };
 A.toTitle = () => { S.ui.overlay = null; save(); renderOverlay(); setScreen('title'); SFX.pick(); };
