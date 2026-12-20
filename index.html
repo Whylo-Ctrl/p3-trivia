@@ -1,7 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>P3 Trivia</title>
+<meta name="claude:search" content="A party game-show board for hosting game night on a TV, with players buzzing in from their phones. It has a Jeopardy-style trivia board with a bonus map, and a Family Feud-style survey showdown where teams guess the top answers on flip panels. Marquee lights, strikes, a power-up wheel and a champion screen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700;800&family=Bungee&family=Shrikhand&family=Yellowtail&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700;800&family=Barlow+Condensed:wght@700;800&family=Bungee&family=Shrikhand&family=Titan+One&family=Yellowtail&display=swap" rel="stylesheet">
 <style>
 /* Layout: TV studio. Red velvet curtains under two sweeping spotlights; the question board sits in a gold marquee frame with chasing bulbs, the map and play-by-play stand beside it, and contestant podiums with LED scoreboards line the bottom. One committed dark look. */
 :root{
@@ -804,6 +805,138 @@ body.danger .fb-xs i.on{box-shadow:inset 0 0 0 2px #ff4d5e,0 0 18px rgba(255,40,
 .bz-betray.armed{background:#1f7a33;color:#fff;border-color:#8dffa0;animation:dangerBlink .55s steps(1,end) infinite}
 .bzr .bz-cash{font-size:15px}
 .fb-xs.lim2 i{box-shadow:inset 0 0 0 2px rgba(255,77,94,.55)}
+
+/* ---------- Vibe and Feud skin: a blue survey-show studio with a gold board, flip panels and a chunky retro sign ---------- */
+body.feud{
+  --stage:#020a2e; --panel:#0a1f6e; --panel-2:#13339a; --line:#2d5bd2;
+  --ink:#ffffff; --ink-dim:#c9d6ff; --ink-faint:#8299dc;
+  --gold:#ffd22e; --gold-hi:#fff1a6; --gold-deep:#c98d00; --gold-dark:#5a3c00; --on-gold:#1c1200;
+  --bulb:#fff6d6; --bulb-glow:rgba(255,214,110,.9);
+  --led:#010626; --scrim:rgba(2,8,36,.88); --shade:rgba(1,6,30,.6);
+  --f-sign:'Titan One','Arial Black',Impact,sans-serif;
+  --f-board:'Barlow Condensed','Arial Narrow','Helvetica Neue',sans-serif;
+  background-color:#010722;
+  background-image:
+    radial-gradient(900px 560px at 50% 26%,rgba(90,160,255,.42),rgba(30,80,220,.12) 55%,transparent 78%),
+    repeating-conic-gradient(from 0deg at 50% 28%,rgba(120,175,255,.09) 0 5deg,transparent 5deg 11deg),
+    radial-gradient(1500px 950px at 50% 38%,#0c2f9e,#05175c 52%,#010722 88%);
+  background-attachment:fixed;
+}
+html:has(body.feud){background-color:#010722}
+body.feud .valance{height:18px;background:radial-gradient(circle,#fff6d6 0 3px,rgba(255,214,110,.55) 4px,transparent 7px) 0 50%/26px 18px repeat-x,linear-gradient(180deg,#ffe36b,#c98d00);box-shadow:0 3px 0 #5a3c00,0 0 24px rgba(255,210,46,.45)}
+body.feud .valance::before{display:none}
+body.feud .beam{background:linear-gradient(90deg,rgba(170,205,255,0),rgba(170,205,255,.08) 30%,rgba(205,225,255,.15) 50%,rgba(170,205,255,.08) 70%,rgba(170,205,255,0))}
+body.feud.showtime .beam{background:linear-gradient(90deg,rgba(255,225,120,0),rgba(255,225,120,.14) 30%,rgba(255,235,160,.24) 50%,rgba(255,225,120,.14) 70%,rgba(255,225,120,0))}
+/* the retro sign */
+body.feud .logo-p3.vf,.logo-p3.vf.star{border-radius:0;font-family:var(--f-sign);color:#0a2a9a;background:radial-gradient(circle at 40% 35%,#fff7c7,#ffd22e 55%,#e8a400);clip-path:polygon(50% 0,61% 13%,77% 6%,79% 23%,95% 25%,88% 40%,100% 50%,88% 60%,95% 75%,79% 77%,77% 94%,61% 87%,50% 100%,39% 87%,23% 94%,21% 77%,5% 75%,12% 60%,0 50%,12% 40%,5% 25%,21% 23%,23% 6%,39% 13%);box-shadow:none;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+body.feud .sign{background:linear-gradient(180deg,#1f5ae6,#0b2a9a 60%,#071c6e);border-radius:999px;padding:12px 30px 14px 14px;box-shadow:0 0 0 3px #ffe36b,0 0 0 6px #c98d00,0 0 0 9px #2a1c00,0 12px 26px rgba(0,0,0,.55),0 0 50px rgba(80,150,255,.35)}
+body.feud .sign-word,body.feud .ts-word.feud,.ts-word.feud{font-family:var(--f-sign);font-weight:400;transform:none;letter-spacing:.01em;color:#fff;text-shadow:0 2px 0 #ffd22e,0 4px 0 #e0a000,0 6px 0 #8a5a00,0 9px 0 #061a63,0 0 28px rgba(120,180,255,.55)}
+body.feud .sign-word{font-size:clamp(28px,3.1vw,42px)}
+body.feud .sign-word small,body.feud .ts-word.feud small,.ts-word.feud small{display:inline-block;font-family:var(--f-board);font-weight:800;font-size:.36em;letter-spacing:.14em;text-transform:uppercase;vertical-align:.55em;margin-inline:.25em;padding:.18em .6em .2em;border-radius:6px;color:#fff;background:linear-gradient(180deg,#ff4b5c,#c4101f);box-shadow:0 3px 0 #5e0610;text-shadow:none}
+body.feud .board-title{color:#fff1a6;border-color:#c98d00;background:rgba(1,8,40,.6)}
+/* buttons */
+body.feud .btn:not(.primary):not(.danger){background:linear-gradient(180deg,#1d4fd0,#0c2a88);border-color:#4f86ff;color:#fff;box-shadow:0 3px 0 #020c3a}
+body.feud .btn:not(.primary):not(.danger):hover:not(:disabled){border-color:var(--gold);color:var(--gold-hi)}
+body.feud .btn.on{border-color:var(--gold)!important;color:var(--gold-hi)!important}
+body.feud .btn.live-btn{border-color:#3ddc84!important;color:#bfffd8!important}
+body.feud .panel{background:linear-gradient(180deg,rgba(16,48,160,.95),rgba(6,24,96,.96));border-color:#3a6ae0;box-shadow:inset 0 0 0 1px rgba(255,214,110,.18),0 18px 40px rgba(0,0,0,.5)}
+body.feud .panel-h{color:var(--gold);font-family:var(--f-board);font-weight:800;font-size:17px;letter-spacing:.06em;text-transform:uppercase}
+/* the board */
+body.feud .board-frame{padding:20px;border-radius:30px;background:linear-gradient(160deg,#ffe36b,#c98d00 22%,#ffd22e 45%,#9a6a00 68%,#ffe36b);box-shadow:0 0 0 3px #fff1a6,0 0 0 7px #7a5200,0 0 0 10px #1c1200,0 26px 70px rgba(0,0,0,.6),0 0 110px rgba(255,210,46,.25)}
+body.feud .board-wrap{background:#010a3a;border-radius:16px;box-shadow:inset 0 0 0 3px #000,inset 0 0 40px rgba(0,0,0,.85)}
+body.feud .fb{background:radial-gradient(900px 300px at 50% -12%,rgba(90,160,255,.45),transparent 70%),repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 22px),linear-gradient(180deg,#0a2a9a,#041660 60%,#020c40);border-radius:12px}
+body.feud .fb-q{font-family:var(--f-board);font-weight:800;letter-spacing:.02em;font-size:clamp(20px,2.4vw,34px);line-height:1.1;color:#fff;padding:10px 16px;border-radius:12px;background:linear-gradient(180deg,#123fbf,#07216e);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),0 0 0 2px #ffd22e,0 4px 0 #5a3c00;text-shadow:0 2px 0 #020c3a}
+body.feud .fb-q.fb-hidden{color:#9fb6ff;font-size:clamp(16px,1.8vw,24px)}
+body.feud .fb-round{font-family:var(--f-board);font-weight:800;font-size:clamp(15px,1.4vw,19px);color:#fff1a6}
+body.feud .fb-bank{font-family:var(--f-num);color:#fff;background:linear-gradient(180deg,#0f3bbf,#051a6a);border:3px solid #ffd22e;border-radius:14px;box-shadow:0 4px 0 #5a3c00,inset 0 0 18px rgba(0,0,0,.55),0 0 30px rgba(255,210,46,.35);text-shadow:0 0 14px rgba(150,200,255,.9)}
+body.feud .fb-bank small{color:#ffd22e;font-family:var(--f-board);font-weight:800}
+body.feud .fb-xs i{border-radius:10px;background:#000;color:rgba(255,45,61,.18);box-shadow:inset 0 0 0 2px #1d2a5a;font-family:var(--f-board);font-weight:800;font-size:clamp(26px,2.6vw,36px)}
+body.feud .fb-xs i.on{background:#000;color:#ff2233;-webkit-text-stroke:2px #fff;paint-order:stroke fill;box-shadow:inset 0 0 0 2px #ff2233,0 0 22px rgba(255,34,51,.75)}
+body.feud .fb-grid{gap:10px}
+body.feud .fslot{height:clamp(54px,7vh,78px)}
+body.feud .fs-front,body.feud .fs-back{border-radius:10px}
+body.feud .fs-front{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 46%,rgba(0,0,0,.28) 50%,rgba(0,0,0,0) 54%),linear-gradient(180deg,#3d86ff,#1550dd 48%,#0b33a6 52%,#082678);box-shadow:inset 0 0 0 2px rgba(255,255,255,.28),0 0 0 2px #010a3a,0 4px 0 #010626}
+body.feud .fs-front b{font-family:var(--f-board);font-weight:800;font-size:clamp(24px,2.4vw,34px);width:2.3em;height:1.45em;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#1b4fd6,#061c6e 70%);color:#fff;text-shadow:0 2px 0 #010626;box-shadow:0 0 0 3px #ffd22e,0 0 0 5px #7a5200,0 0 16px rgba(255,210,46,.55)}
+body.feud .fslot:not([tabindex="-1"]):hover .fs-front{filter:brightness(1.18);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 0 0 3px #ffd22e}
+body.feud .fs-back{padding:0 0 0 16px;gap:0;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 46%,rgba(0,0,0,.22) 50%,rgba(0,0,0,0) 54%),linear-gradient(180deg,#5fa0ff,#2a6cf0 50%,#1a4fd0);color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.4),0 0 0 2px #010a3a,0 0 24px rgba(90,160,255,.55)}
+body.feud .fs-a{font-family:var(--f-board);font-weight:800;font-size:clamp(17px,1.7vw,26px);letter-spacing:.02em;text-shadow:0 2px 0 #062080}
+body.feud .fs-n{align-self:stretch;display:grid;place-items:center;border-radius:0;padding:0 14px;min-width:2.6em;font-size:clamp(26px,2.6vw,38px);background:linear-gradient(180deg,#0a2a9a,#041660);color:#fff;border-left:3px solid #ffd22e;text-shadow:0 0 12px rgba(150,200,255,.8)}
+body.feud .fslot.late .fs-back{background:linear-gradient(180deg,#5c6fa8,#3a4c86);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),0 0 0 2px #010a3a}
+body.feud .fslot.late .fs-n{color:#c9d6ff;border-left-color:#8a7a3a}
+.fb-grid.intro .fslot{animation:slotIn .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--k,0) * 80ms)}
+@keyframes slotIn{from{transform:scale(.6) translateY(12px);opacity:0}}
+body.feud .fb-ctl{background:linear-gradient(180deg,rgba(1,10,50,.55),rgba(1,8,40,.75));box-shadow:inset 0 2px 0 rgba(255,210,46,.5)}
+body.feud .fb-say b,body.feud .fo-tag,body.feud .fo-vs{color:var(--gold)}
+body.feud .fo-vs{font-family:var(--f-sign)}
+body.feud .fb-up{font-family:var(--f-board);font-weight:800;font-size:clamp(22px,2.6vw,34px);letter-spacing:.12em;text-transform:uppercase;color:#fff1a6;text-shadow:0 0 18px rgba(255,210,46,.6)}
+body.feud .fb-big{font-family:var(--f-sign);font-weight:400;transform:none;color:#fff;text-shadow:0 3px 0 #ffd22e,0 6px 0 #c98d00,0 9px 0 #5a3c00,0 0 50px rgba(120,180,255,.6)}
+body.feud .fb-big small{color:#fff1a6}
+body.feud .fb-mult{font-family:var(--f-board);font-weight:800}
+body.feud .fb-mult.m2{color:#8fd0ff}
+body.feud .fb-mult.m3{color:#ffd22e;text-shadow:0 0 18px rgba(255,210,46,.9)}
+body.feud .fb-win{font-family:var(--f-board);font-weight:800}
+body.feud .fb-win span{color:#fff;text-shadow:0 0 18px rgba(255,210,46,.8),0 3px 0 #c98d00}
+body.feud .fb-up.surprise{font-family:var(--f-sign);letter-spacing:.02em;color:#ffd22e}
+body.feud .dangert{font-family:var(--f-board)}
+/* team scoreboards */
+body.feud .podium{background:linear-gradient(180deg,#1a4fd6,#0b2a9a 45%,#061c6e);border-radius:18px 18px 10px 10px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.16),0 0 0 2px #010a3a,0 18px 34px rgba(0,0,0,.55)}
+body.feud .podium::before{content:'';position:absolute;left:0;right:0;top:0;height:8px;border-radius:18px 18px 0 0;background:var(--pc,#ffd22e);box-shadow:0 0 18px var(--pc,#ffd22e)}
+body.feud .podium::after{background:linear-gradient(180deg,#ffe36b,#c98d00 60%,#5a3c00)}
+body.feud .podium.control{box-shadow:inset 0 0 0 3px #ffd22e,0 0 0 2px #010a3a,0 0 40px rgba(255,210,46,.45),0 18px 34px rgba(0,0,0,.55)}
+body.feud .pod-name{font-family:var(--f-sign);font-weight:400;font-size:clamp(19px,1.7vw,24px);color:#fff;text-shadow:0 2px 0 #020c3a}
+body.feud .pod-score{font-family:var(--f-num);color:#fff;background:linear-gradient(180deg,#041660,#010a3a);border:3px solid #ffd22e;border-radius:14px;box-shadow:inset 0 0 22px rgba(0,0,0,.7),0 4px 0 #5a3c00;text-shadow:0 0 16px rgba(150,200,255,.9)}
+body.feud .pod-score.neg{color:#ff6b78}
+body.feud .pt-m{background:rgba(1,8,40,.55)}
+body.feud .podium .chip{background:#ffd22e;color:#1c1200}
+.pod-rename{appearance:none;border:0;background:none;padding:0;margin:0;color:inherit;font:inherit;text-align:left;cursor:pointer;display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0}
+.pod-rename span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pod-rename svg{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.pod-rename:hover svg,.pod-rename:focus-visible svg{opacity:1;color:var(--gold)}
+.pod-rename:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+.fteam-sheet .fteam{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end;padding:12px;border-radius:14px;background:rgba(0,0,0,.25);box-shadow:inset 4px 0 0 var(--pc)}
+.fteam-sheet input[type=color]{width:56px;height:44px;padding:2px;border-radius:10px;border:2px solid var(--line);background:var(--stage);cursor:pointer}
+.fteam-sheet .input{font-size:18px;font-weight:700}
+.ts-rename{appearance:none;border:0;background:none;color:var(--gold-hi);font-weight:800;font-size:15px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:6px 10px;margin-top:-6px;border-radius:8px}
+.ts-rename:hover,.ts-rename:focus-visible{color:#fff;outline:2px solid var(--gold);outline-offset:2px}
+/* sheets and overlays */
+body.feud .overlay{background:radial-gradient(circle at 50% 38%,rgba(10,40,140,.72),rgba(1,6,30,.94))}
+body.feud .sheet{background:linear-gradient(180deg,#123aa8,#081f78 55%,#051660);border-color:#3f74ec;box-shadow:inset 0 0 0 1px rgba(255,214,110,.25),0 30px 80px rgba(0,0,0,.6)}
+body.feud .sheet h2,body.feud .act-spot{font-family:var(--f-sign);font-weight:400;color:#fff;text-shadow:0 3px 0 #c98d00}
+body.feud .sheet h3{color:var(--gold)}
+body.feud .fshop{background:linear-gradient(180deg,#5a0f2a,#2c0718 60%,#1a0410);border-color:#ff4d5e}
+body.feud .shop-item{background:linear-gradient(180deg,rgba(255,77,94,.22),rgba(0,0,0,.3))}
+body.feud .fx-stamp{font-family:var(--f-sign)}
+body.feud .fx-stamp.gold{color:#ffd22e;text-shadow:0 5px 0 #c98d00,0 10px 0 #061a63,0 0 50px rgba(255,210,46,.7)}
+body.feud .fx-x i{font-family:var(--f-board);font-weight:800;font-size:clamp(150px,26vw,340px);color:#ff1f30;-webkit-text-stroke:10px #fff;text-shadow:0 0 60px rgba(255,31,48,.95),0 14px 0 #3a0006}
+body.feud .fx-x{background:radial-gradient(circle,rgba(0,0,0,.35),transparent 70%)}
+body.feud .fx-x.go{animation:xOut .3s 1.05s ease-in forwards}
+/* title screen */
+body.feud .title-screen{background:radial-gradient(900px 600px at 50% 36%,rgba(80,150,255,.35),transparent 70%),repeating-conic-gradient(from 0deg at 50% 34%,rgba(130,185,255,.12) 0 5deg,transparent 5deg 11deg),radial-gradient(1300px 900px at 50% 40%,#0c2f9e,#04155a 55%,#010722 90%)}
+body.feud .ts-presents{color:#fff;text-shadow:0 0 6px #fff,0 0 18px #4f8cff,0 0 40px #1f5ae6}
+body.feud .ts-sign{border-radius:999px;padding:clamp(18px,2.6vw,28px) clamp(34px,5vw,62px);background:linear-gradient(180deg,#2766f0,#0b2a9a 58%,#061c6e);box-shadow:0 0 0 5px #ffe36b,0 0 0 10px #c98d00,0 0 0 14px #2a1c00,0 24px 60px rgba(0,0,0,.65),0 0 120px rgba(80,150,255,.45)}
+body.feud .ts-word.feud{font-size:clamp(44px,8.6vw,108px);line-height:1.05;text-shadow:0 3px 0 #ffd22e,0 6px 0 #e0a000,0 9px 0 #8a5a00,0 14px 0 #061a63,0 0 50px rgba(120,180,255,.6)}
+body.feud .ts-sign .logo-p3.vf{width:clamp(70px,11vw,124px);height:clamp(70px,11vw,124px);font-size:clamp(24px,3.8vw,42px)}
+body.feud .ts-sub{color:#fff1a6;border-color:#c98d00;background:rgba(1,8,40,.6);font-family:var(--f-board);font-weight:800;letter-spacing:.12em}
+body.feud .ts-btn:not(.primary){background:linear-gradient(180deg,#1d4fd0,#0c2a88);border-color:#4f86ff;color:#fff}
+body.feud .ts-btn:not(.primary):hover,body.feud .ts-btn:not(.primary):focus-visible{border-color:#ffd22e;color:#fff1a6}
+body.feud .ts-type{border-color:#c98d00;background:rgba(1,8,40,.6)}
+body.feud .hs-pre-a{color:#fff;text-shadow:0 0 18px #4f8cff}
+/* phones */
+body.feud .bz-btn{background:radial-gradient(circle at 38% 28%,#ff9a9a,#f0182a 42%,#8a0010 82%);box-shadow:0 16px 0 #3d0006,0 0 0 10px #e6ecf8,0 0 0 15px #7d8aa8,0 26px 50px rgba(0,0,0,.55)}
+body.feud .bz-btn.live:active{box-shadow:0 4px 0 #3d0006,0 0 0 10px #e6ecf8,0 0 0 15px #7d8aa8}
+body.feud .bz-btn.idle{background:radial-gradient(circle at 38% 28%,#4f86ff,#163fb8 50%,#071c6e);box-shadow:0 16px 0 #010626,0 0 0 10px #3a4c86,0 0 0 15px #142050;color:rgba(255,255,255,.55)}
+body.feud .bz-btn.done{box-shadow:0 6px 0 var(--money-shadow),0 0 0 10px #e6ecf8,0 0 0 15px #7d8aa8,0 0 70px rgba(61,220,132,.6)}
+body.feud .bz-me,body.feud .bz-scores li{background:rgba(6,26,100,.7)}
+body.feud .bzf-top{font-family:var(--f-board);font-weight:800;font-size:15px;color:#fff1a6}
+body.feud .bzf-q{font-family:var(--f-board);font-weight:800;font-size:19px}
+body.feud .bzf-board{gap:5px}
+body.feud .bzf-board li{min-height:34px;border-radius:7px;background:linear-gradient(180deg,#3d86ff,#1550dd 48%,#0b33a6 52%,#082678);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25);font-family:var(--f-board);font-size:15px}
+body.feud .bzf-board li b{color:#fff;background:#061c6e;border-radius:50%;width:1.7em;height:1.25em;display:grid;place-items:center;box-shadow:0 0 0 2px #ffd22e;font-family:var(--f-board);font-weight:800}
+body.feud .bzf-board li.open{background:linear-gradient(180deg,#5fa0ff,#2a6cf0);color:#fff}
+body.feud .bzf-board li em{color:#fff;background:#061c6e;padding:0 6px;border-radius:4px}
+body.feud .fj-win{font-family:var(--f-sign);font-weight:400;transform:none;color:#fff;text-shadow:0 3px 0 #ffd22e,0 6px 0 #e0a000,0 9px 0 #8a5a00,0 13px 0 #061a63,0 0 50px rgba(120,180,255,.6)}
+body.feud .finalist .fscore{color:#ffd22e}
+@media (prefers-reduced-motion:reduce){.fb-grid.intro .fslot{animation:none}}
 </style></head><body>
 
 <div class="lights" aria-hidden="true"><i class="beam l"></i><i class="beam r"></i></div>
@@ -1016,7 +1149,12 @@ const SFX = {
   steal() { noise(0.3, { f: 2400, fto: 400, vol: 0.14, attack: 0.02 }); SFX.cash(); },
   swap() { noise(0.3, { f: 500, fto: 2600, vol: 0.12, attack: 0.05 }); noise(0.3, { f: 2600, fto: 500, vol: 0.12, attack: 0.05, at: 0.25 }); },
   blip(n) { tone(420 + Math.min(n, 40) * 28, 0.07, { type: 'triangle', vol: 0.12 }); },
-  board() { for (let i = 0; i < 12; i++) tone(500 + i * 80, 0.05, { type: 'triangle', vol: 0.06, at: i * 0.07 }); }
+  board() { for (let i = 0; i < 12; i++) tone(500 + i * 80, 0.05, { type: 'triangle', vol: 0.06, at: i * 0.07 }); },
+  // Vibe and Feud: the survey-show sounds
+  fDing() { bell(1760, 0, 0.3); tone(880, 0.6, { vol: 0.12, attack: 0.004 }); tone(3520, 0.25, { vol: 0.03 }); noise(0.07, { f: 1400, q: 0.8, vol: 0.1 }); },
+  fBuzzer() { [0, 0.5].forEach(at => { tone(98, 0.42, { type: 'square', vol: 0.2, lp: 1900, at, hold: 0.38 }); tone(103, 0.42, { type: 'sawtooth', vol: 0.18, lp: 2400, at, hold: 0.38 }); tone(196, 0.42, { type: 'square', vol: 0.06, lp: 1200, at, hold: 0.38 }); }); },
+  fBoard(n) { const k = Math.max(2, Math.min(8, n || 8)); for (let i = 0; i < k; i++) { tone(660 + i * 70, 0.09, { type: 'triangle', vol: 0.08, at: 0.15 + i * 0.08 }); noise(0.04, { f: 2200, vol: 0.05, at: 0.15 + i * 0.08 }); } [523, 659, 784, 1047].forEach((f, j) => tone(f, 0.5, { type: 'triangle', vol: 0.06, at: 0.25 + k * 0.08 + j * 0.02 })); },
+  fBuzzIn() { tone(1319, 0.12, { type: 'square', vol: 0.08, lp: 3500 }); tone(1760, 0.5, { vol: 0.16, at: 0.08 }); tone(2637, 0.3, { vol: 0.04, at: 0.08 }); }
 };
 // What a wheel slice or mystery box result sounds like
 function outcomeKind(s, bad) {
@@ -1136,6 +1274,7 @@ const PROG = [
 const HOOK = [[3, 2, 1, 2], [2, 3, 2, 0], [3, 1, 2, 3], [1, 2, 3, 2]];
 function musicStepAt(step, t) {
   if (musicTense) { tenseStepAt(step, t); return; }
+  if (S && isFeud()) { feudStepAt(step, t); return; }
   const bar = Math.floor(step / 16) % PROG.length, s = step % 16, p = PROG[bar], next = PROG[(bar + 1) % PROG.length], d = musicGain;
   const swing = s % 4 === 2 ? STEP * 0.33 : 0, at = t + swing;
   // drums: soft kick, brushed snare, swung hats
@@ -1152,7 +1291,7 @@ function musicStepAt(step, t) {
 }
 function musicTick() {
   if (!actx || !musicGain) return;
-  while (musicNext < actx.currentTime + 0.3) { musicStepAt(musicStep, musicNext); musicNext += musicTense ? STEP * 0.8 : STEP; musicStep = (musicStep + 1) % (16 * PROG.length); }
+  while (musicNext < actx.currentTime + 0.3) { musicStepAt(musicStep, musicNext); musicNext += musicTense ? STEP * 0.8 : S && isFeud() ? STEP * 0.86 : STEP; musicStep = (musicStep + 1) % (16 * PROG.length); }
 }
 function startMusic() {
   if (!musicOn || !soundOn || musicTimer || mode === 'buzzer' || document.hidden) return;
@@ -2659,7 +2798,7 @@ function renderPodiums() {
 function renderOverlay() {
   const o = $('#overlay'), u = S.ui.overlay, ph = S.game.phase;
   let h = '';
-  if (u) h = u.type === 'setup' ? ovSetup() : u.type === 'rules' ? (isFeud() ? ovFRules() : ovRules()) : u.type === 'feudEdit' ? ovFeudEdit() : u.type === 'clueEdit' ? ovClueEdit(u) : u.type === 'bribe' ? ovBribe(u) : u.type === 'notice' ? ovNotice(u) : u.type === 'buzzers' ? ovBuzzers() : u.type === 'bribes' ? ovBribes() : '';
+  if (u) h = u.type === 'setup' ? ovSetup() : u.type === 'rules' ? (isFeud() ? ovFRules() : ovRules()) : u.type === 'feudEdit' ? ovFeudEdit() : u.type === 'fTeam' ? ovFTeam(u) : u.type === 'clueEdit' ? ovClueEdit(u) : u.type === 'bribe' ? ovBribe(u) : u.type === 'notice' ? ovNotice(u) : u.type === 'buzzers' ? ovBuzzers() : u.type === 'bribes' ? ovBribes() : '';
   else if (isFeud()) h = S.fg.phase === 'spot' ? ovFSpot() : S.fg.phase === 'shop' ? ovFShop() : S.fg.phase === 'wheel' ? ovFWheel() : S.fg.phase === 'over' ? ovFOver() : '';
   else if (ph === 'clue') h = ovClue();
   else if (ph === 'money') h = ovMoney();
@@ -3386,7 +3525,7 @@ function renderBuzzer() {
   const root = $('#buzzer');
   if (!root || mode !== 'buzzer') return;
   const v = buzzView(), live = !!(room && room.connected && room.connected());
-  const top = '<header class="bz-top"><div class="sign marquee calm small" data-gap="18" data-inset="5" data-bs="6"><span class="logo-p3" aria-hidden="true">P3</span><span class="sign-word">Buzzer</span></div>' +
+  const top = '<header class="bz-top"><div class="sign marquee calm small" data-gap="18" data-inset="5" data-bs="6">' + (v.feud ? '<span class="logo-p3 vf" aria-hidden="true">VF</span>' : '<span class="logo-p3" aria-hidden="true">P3</span>') + '<span class="sign-word">Buzzer</span></div>' +
     '<div class="bz-top-r"><span class="bz-conn' + (live ? ' on' : '') + '"><i class="dot"></i>' + (live ? 'Connected' : 'Connecting') + '</span>' + sndBtn(true) + '</div></header>';
   let body;
   if (v.msg) body = '<main class="bz-main"><div class="bz-msg"><h2>' + esc(v.msg[0]) + '</h2><p>' + esc(v.msg[1]) + '</p></div></main>';
@@ -3409,6 +3548,7 @@ function renderBuzzer() {
   renderVoteSheet(v);
   renderTextSheet(v);
   document.body.classList.toggle('danger', !!(v.feud && v.feud.danger));
+  document.body.classList.toggle('feud', !!v.feud);
 }
 let myCoin = null, bzWager = { key: '', id: '', amt: '', sent: null };
 // The Sabotage button on the phone: one per game, 300 points, unlocks after 3 questions
@@ -4019,7 +4159,7 @@ A.fStart = () => {
     if (bomb) { flog(fName(bomb.by) + ' passed the bomb: ' + fName(bomb.target) + ' plays alone', bomb.by); fBeginPlay(g.cur); }
     pwFx = pw;
   });
-  SFX.board(); setTimeout(() => SFX.reveal(), 500);
+  SFX.fBoard(S.fg.cur ? S.fg.cur.ans.length : 8);
   if (inFinal) setTimeout(() => { stamp('THE FINAL!', 'gold'); SFX.fanfare(); }, 400);
   if (rev) setTimeout(() => { stamp('REVERSED!', 'gold'); SFX.swap(); }, 650);
   if (bomb) setTimeout(() => { stamp('BOMB!', 'bad'); SFX.doom(); }, rev ? 1500 : 650);
@@ -4183,12 +4323,12 @@ function fCelebrate(c) {
   }, 500);
 }
 function fDing(i) {
-  bell(1175, 0, 0.18); bell(1568, 0.1, 0.12);
+  SFX.fDing();
   const el = document.querySelector('.fslot[data-i="' + i + '"]');
   if (el) burst(el, 24, ['#ffe7a1', '#ffc63a', '#38a8ff']);
 }
 function fStrikeFx(n) {
-  SFX.strike();
+  SFX.fBuzzer();
   const el = $('#fxX');
   if (!el || reduced) return;
   el.innerHTML = Array.from({ length: Math.max(1, Math.min(3, n)) }, () => '<i>\u2715</i>').join('');
@@ -4469,7 +4609,7 @@ function updateFeudBuzz() {
   if (c && list.length && buzzState.open) {
     if (c.stage === 'faceoff' && !c.fo.up && c.fo.pids.includes(list[0].pid)) { c.fo.up = list[0].pid; buzzState.open = false; save(); renderFeudBoard(); syncHost(); }
     else if (c.stage === 'steal' && !c.stealer && list[0].pid !== c.control) { c.stealer = list[0].pid; buzzState.open = false; save(); renderFeudBoard(); syncHost(); }
-    if (chimedRound !== buzzState.round) { chimedRound = buzzState.round; SFX.buzzIn(); vline('buzz', 300); stamp((player(list[0].pid) || {}).name + '!', 'gold'); }
+    if (chimedRound !== buzzState.round) { chimedRound = buzzState.round; SFX.fBuzzIn(); vline('buzz', 300); stamp((player(list[0].pid) || {}).name + '!', 'gold'); }
     return;
   }
   if (!el) return;
@@ -4867,6 +5007,19 @@ function bzDelayLeft(round) {
   if (bzDelay.round !== round) { bzDelay = { round, until: Date.now() + 2000 }; setTimeout(() => renderBuzzer(), 2080); }
   return bzDelay.until - Date.now();
 }
+// Vibe and Feud's own loop: a bright brassy groove, Bb  Gm  Eb  F
+const FPROG = [{ r: 34, ch: [62, 65, 70] }, { r: 31, ch: [62, 67, 70] }, { r: 39, ch: [63, 67, 70] }, { r: 41, ch: [65, 69, 72] }];
+const FHOOK = [70, 72, 74, 77, 74, 72, 70, 65];
+function feudStepAt(step, t) {
+  const d = musicGain, bar = Math.floor(step / 16) % 4, s = step % 16, p = FPROG[bar], sw = s % 2 ? STEP * 0.12 : 0, at = t + sw;
+  if (s === 0 || s === 7 || s === 8 || (s === 14 && bar === 3)) tone(120, 0.2, { t: at, to: 46, slide: 0.1, vol: 0.55, dest: d });
+  if (s === 4 || s === 12) { noise(0.12, { t: at, f: 1600, q: 0.9, vol: 0.13, dest: d }); noise(0.05, { t: at + 0.012, f: 2400, q: 1.2, vol: 0.08, dest: d }); }
+  if (s % 2 === 0) noise(0.035, { t: at, ft: 'highpass', f: 7500, vol: s % 4 === 2 ? 0.06 : 0.03, dest: d });
+  const bn = { 0: 0, 2: 12, 3: 0, 6: 12, 8: 0, 10: 12, 11: 7, 14: 12 }[s];
+  if (bn != null) tone(mtof(p.r + bn), 0.18, { t: at, type: 'sawtooth', lp: 650, vol: 0.16, attack: 0.006, dest: d });
+  if (s === 0 || s === 6 || s === 10) p.ch.forEach(n => tone(mtof(n), s === 0 ? 0.32 : 0.14, { t: at, type: 'sawtooth', lp: 1900, vol: 0.026, attack: 0.02, hold: s === 0 ? 0.2 : 0.08, dest: d }));
+  if (bar % 2 === 1 && s % 2 === 0) tone(mtof(FHOOK[(s / 2 + (bar === 3 ? 4 : 0)) % FHOOK.length] + 12), 0.2, { t: at, type: 'square', lp: 2600, vol: 0.022, attack: 0.005, dest: d });
+}
 // the music turns into a heartbeat when a team is one strike from losing the board
 function tenseStepAt(step, t) {
   const d = musicGain, s = step % 16, bar = Math.floor(step / 16) % 4, root = [33, 33, 34, 32][bar];
@@ -4884,14 +5037,16 @@ function renderFeud() {
   syncHost();
 }
 const xsHtml = (n, lim) => { lim = lim === 2 ? 2 : 3; return '<span class="fb-xs' + (lim === 2 ? ' lim2' : '') + '" aria-label="' + n + ' of ' + lim + ' strikes">' + Array.from({ length: lim }, (x, i) => '<i class="' + (i < n ? 'on' : '') + '">\u2715</i>').join('') + '</span>'; };
-function slotsHtml(ans, shown, mult, clickable, act, all) {
+function slotsHtml(ans, shown, mult, clickable, act, all, intro) {
   const rows = Math.max(1, Math.ceil(ans.length / 2));
-  return '<div class="fb-grid" style="--rows:' + rows + '">' + ans.map((x, i) => {
+  return '<div class="fb-grid' + (intro ? ' intro' : '') + '" style="--rows:' + rows + '">' + ans.map((x, i) => {
     const s = shown ? shown[i] : false;
-    return '<button class="fslot' + (s ? ' open' : '') + (s === 'r' ? ' late' : '') + '" data-i="' + i + '"' + (clickable && (!s || all) ? ' data-act="' + act + '"' : ' tabindex="-1"') + ' aria-label="' + (s ? esc(x.a) + ', ' + (x.n * mult) : 'Answer ' + (i + 1) + ', hidden') + '">' +
+    return '<button class="fslot' + (s ? ' open' : '') + (s === 'r' ? ' late' : '') + '" style="--k:' + (i % rows * 2 + Math.floor(i / rows)) + '" data-i="' + i + '"' + (clickable && (!s || all) ? ' data-act="' + act + '"' : ' tabindex="-1"') + ' aria-label="' + (s ? esc(x.a) + ', ' + (x.n * mult) : 'Answer ' + (i + 1) + ', hidden') + '">' +
       '<span class="fs-in"><span class="fs-front"><b>' + (i + 1) + '</b></span><span class="fs-back"><span class="fs-a">' + esc(x.a) + '</span><span class="fs-n">' + (x.n * mult) + '</span></span></span></button>';
   }).join('') + '</div>';
 }
+let fBoardSeen = '';
+function fIntroOnce(c) { const k = (c.id || c.qid) + ':' + c.stage; if (c.stage !== 'choose' && c.stage !== 'faceoff' && c.stage !== 'pass') return false; const fresh = fBoardSeen.split(':')[0] !== String(c.id || c.qid); fBoardSeen = k; return fresh; }
 function renderFeudBoard() {
   const el = $('#board');
   if (!el || !isFeud()) return;
@@ -4921,7 +5076,7 @@ function renderFeudBoard() {
     (fDanger() ? ' <b class="dangert">' + (c.stage === 'steal' ? 'Steal!' : 'One strike left') + '</b>' : '') +
     '<span class="fb-bank"><small>Bank</small>' + fmt(c.bank) + '</span>' + xsHtml(c.strikes, fStrikeLimit(c)) + '</div>';
   const clickable = g.phase === 'round' && !['choose', 'lock', 'rvote'].includes(c.stage);
-  const board = (c.stage === 'choose' ? '<p class="fb-q fb-hidden">The question is hidden until the face-off players choose</p>' : '<p class="fb-q">' + esc(c.q) + '</p>') + slotsHtml(c.ans, c.shown, c.mult, clickable, 'fTile', c.stage === 'judge') + fTagsHtml(c);
+  const board = (c.stage === 'choose' ? '<p class="fb-q fb-hidden">The question is hidden until the face-off players choose</p>' : '<p class="fb-q">' + esc(c.q) + '</p>') + slotsHtml(c.ans, c.shown, c.mult, clickable, 'fTile', c.stage === 'judge', fIntroOnce(c)) + fTagsHtml(c);
   el.innerHTML = '<div class="fb">' + top + board + '<div class="fb-ctl">' + feudControls(c, doneAll) + '</div></div>';
   updateFeudBuzz();
 }
@@ -5092,7 +5247,7 @@ function renderFeudPodiums() {
       : FEUD_EXTRAS ? '<div class="pod-cash"><span>P-Cash: <b>' + pc(s.p.pcash || 0) + '</b></span><button class="mini" data-act="openBribe" data-id="' + s.p.id + '"' + ((s.p.pcash || 0) > 0 ? '' : ' disabled') + '>Bribe</button></div>' : '';
     return '<article class="podium fpod' + (playing || wonIt ? ' control' : '') + '" style="--pc:' + safeColor(s.color) + '">' +
       '<span class="av-wrap">' + sideAv(s) + (sc === top && top > 0 && g.vibe !== s.id ? '<span class="crown" title="In the lead">' + CROWN + '</span>' : '') + '</span>' +
-      '<div class="pod-name">' + esc(s.name) + '</div>' +
+      (s.team ? '<div class="pod-name"><button class="pod-rename" data-act="fTeamEdit" data-id="' + s.id + '" title="Rename this team" aria-label="Rename ' + esc(s.name) + '"><span>' + esc(s.name) + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></button></div>' : '<div class="pod-name">' + esc(s.name) + '</div>') +
       (FEUD_EXTRAS ? '<div class="pod-spot"><i class="dot" style="--pc:' + FSPOTS[fSpot(s.id)].color + '"></i>in ' + esc(FSPOTS[fSpot(s.id)].name) + flagsH + '</div>' : '<div class="pod-spot">' + (s.team ? s.pids.length + ' player' + (s.pids.length === 1 ? '' : 's') : g.final ? 'Head start ' + fmt((g.final.head || {})[s.id] || 0) : 'Free for all') + (fRemix() ? fFlagsRemix(s) : '') + '</div>') +
       '<div class="pod-score' + (disp < 0 ? ' neg' : '') + cls + '" data-pid="' + key + '">' + fmt(disp) + '</div>' + members +
       '<div class="pod-adj"><button class="mini" data-act="fAdj" data-id="' + s.id + '" data-n="-100">\u2212100</button><button class="mini" data-act="fAdj" data-id="' + s.id + '" data-n="100">+100</button></div>' +
@@ -5202,6 +5357,26 @@ function feudSetupHtml() {
     (FEUD_EXTRAS ? '<label class="field">Survey the Room questions, one per line<textarea class="input" id="ft-prompts" rows="6">' + esc(F.prompts.join('\n')) + '</textarea><span class="help">Each one finishes \u201cWho here is most likely to\u2026\u201d</span></label>' : '') + '</div>' +
     '<div class="row" style="margin-top:10px"><button class="btn" data-act="fEdit">Edit survey questions (' + F.questions.length + ')</button><button class="btn ghost" data-act="fNewGame" data-confirm="Click again: restart the feud">Restart the feud</button></div></section>';
 }
+A.fTeamEdit = d => {
+  if (!isFeud() || S.feud.mode !== 'teams') return;
+  S.ui.overlay = { type: 'fTeam', id: d && d.id && S.feud.teams.some(t => t.id === d.id) ? d.id : '' };
+  render(); SFX.pick();
+  setTimeout(() => { const i = document.querySelector('#overlay [data-ftname]'); if (i) { i.focus(); i.select(); } }, 60);
+};
+function ovFTeam(u) {
+  const list = S.feud.teams.filter(t => !u.id || t.id === u.id);
+  return '<div class="sheet fteam-sheet" role="dialog" aria-label="Team names" style="width:min(620px,100%)"><h2>' + (list.length > 1 ? 'Team names' : 'Rename the team') + '</h2>' +
+    list.map(t => '<div class="fteam" style="--pc:' + safeColor(t.color) + '"><label class="field">Team ' + t.id + ' name<input class="input" id="ftt-name-' + t.id + '" data-ftt="' + t.id + '" maxlength="30" autocomplete="off" value="' + esc(t.name) + '"></label><label class="field">Color<input type="color" id="ftt-color-' + t.id + '" data-fttc="' + t.id + '" value="' + safeColor(t.color) + '"></label></div>').join('') +
+    '<p class="help">The scoreboards and everyone\u2019s phones switch to the new name.</p><div class="row end">' + (list.length < 2 ? '<button class="btn" data-act="fTeamEdit">Both teams</button>' : '') + '<button class="btn" data-act="closeOverlay">Cancel</button><button class="btn primary" data-act="fTeamDone">Save</button></div></div>';
+}
+A.fTeamDone = () => {
+  document.querySelectorAll('#overlay [data-ftt]').forEach(i => { const t = S.feud.teams.find(x => x.id === i.dataset.ftt); if (t) t.name = String(i.value).trim().slice(0, 30) || 'Team ' + t.id; });
+  document.querySelectorAll('#overlay [data-fttc]').forEach(i => { const t = S.feud.teams.find(x => x.id === i.dataset.fttc); if (t) t.color = safeColor(i.value); });
+  S.ui.overlay = null; save(); render();
+  let onTitle = false; try { onTitle = screen === 'title'; } catch (e) { /* not ready yet */ }
+  const el = $('#title'); if (onTitle && el) { el.innerHTML = titleHtml(true); bulbify(el); }
+  lastHostPresence = ''; syncHost(); SFX.pick();
+};
 A.fMode = d => { const m = d.m === 'ffa' ? 'ffa' : 'teams'; if (S.feud.mode === m) return; S.feud.mode = m; resetFeud(); S.ui.overlay = { type: 'setup' }; render(); };
 function fPointsLine(n) {
   const k = Math.ceil((n - 1) / 3), ns = n - 1 - k, rng = (a, b) => a === b ? 'Round ' + a + ' is' : 'Rounds ' + a + ' to ' + b + ' are';
@@ -5302,6 +5477,7 @@ function titleHtml(still) {
     '<div class="ts-type" role="group" aria-label="Game type"><button data-act="setGameType" data-t="trivia" aria-pressed="' + !fe + '">P3 Trivia</button><button data-act="setGameType" data-t="feud" aria-pressed="' + fe + '">Vibe and Feud</button></div>' +
     '<div class="ts-sign marquee" data-gap="30" data-inset="10" data-bs="10">' + (fe ? '<span class="logo-p3 vf" aria-hidden="true">VF</span><span class="ts-word feud">Vibe <small>and</small> Feud</span>' : '<span class="logo-p3" aria-hidden="true">P3</span><span class="ts-word">Trivia</span>') + '</div>' +
     (sub ? '<p class="ts-sub">' + esc(sub) + '</p>' : '') +
+    (fe && S.feud.mode === 'teams' ? '<button class="ts-rename" data-act="fTeamEdit">Rename the teams</button>' : '') +
     '<nav class="ts-menu" aria-label="Main menu">' + menu + '</nav>' +
     '<div class="ts-players"><p class="ts-label">Tonight’s contestants</p><div class="ts-row">' + S.players.map(p => '<span class="ts-player">' + avatar(p) + esc(p.name) + '</span>').join('') + '</div></div>' +
     '</div>';
