@@ -1115,6 +1115,28 @@ body.remote .lights,body.remote .valance{display:none}
 .p3-word .w-back{color:#ffbf1f;-webkit-text-stroke:.34em #ffbf1f;text-shadow:0 .06em 0 #8a4b00,0 .12em .18em rgba(0,0,0,.5)}
 .p3-word .w-mid{color:#6d0612;-webkit-text-stroke:.19em #6d0612}
 .p3-word .w-front{color:transparent;background:linear-gradient(180deg,#fffbd0 0%,#ffe44d 38%,#ffc21a 62%,#f39200 100%);-webkit-background-clip:text;background-clip:text}
+/* the P3 can't sit still: it wiggles, crouches, jumps and spins around twice, lands with a squish, then wobbles dizzy */
+.p3-badge .p3-mark{transform-origin:50% 55%;animation:p3Goofy 8s 1.2s ease-in-out infinite}
+@keyframes p3Goofy{
+  0%{transform:translateY(0) rotate(0deg) scale(1,1)}
+  5%{transform:translateY(0) rotate(-14deg) scale(1.06,.94)}
+  10%{transform:translateY(0) rotate(12deg) scale(.94,1.06)}
+  15%{transform:translateY(0) rotate(-8deg) scale(1.03,.97)}
+  20%{transform:translateY(0) rotate(4deg) scale(1,1)}
+  25%{transform:translateY(0) rotate(0deg) scale(1,1)}
+  31%{transform:translateY(.05em) rotate(0deg) scale(1.2,.78)}
+  38%{transform:translateY(-.3em) rotate(300deg) scale(.86,1.16)}
+  45%{transform:translateY(-.16em) rotate(600deg) scale(1,1)}
+  50%{transform:translateY(-.04em) rotate(740deg) scale(1.04,.96)}
+  54%{transform:translateY(.05em) rotate(720deg) scale(1.22,.76)}
+  59%{transform:translateY(0) rotate(720deg) scale(.9,1.12)}
+  64%{transform:translateY(0) rotate(734deg) scale(1.04,.96)}
+  69%{transform:translateY(0) rotate(708deg) scale(1,1)}
+  74%{transform:translateY(0) rotate(728deg) scale(1,1)}
+  79%{transform:translateY(0) rotate(714deg) scale(1,1)}
+  84%,100%{transform:translateY(0) rotate(720deg) scale(1,1)}
+}
+@media (prefers-reduced-motion:reduce){.p3-badge .p3-mark{animation:none}}
 /* where it sits: no pill behind it, the logo is the sign */
 .ts-sign.p3{background:none;box-shadow:none;padding:0;border-radius:0}
 body:not(.feud) .app .sign{background:none;box-shadow:none;padding:0}
