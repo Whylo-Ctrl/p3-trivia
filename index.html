@@ -1089,9 +1089,11 @@ body.remote .lights,body.remote .valance{display:none}
 .p3-logo.md{--fs:clamp(42px,6.6vw,86px)}
 .p3-logo.sm{--fs:30px}
 .p3-badge{position:relative;z-index:2;flex:none;width:1.78em;height:1.78em;border-radius:50%;display:grid;place-items:center;margin-right:-.16em;
-  background:radial-gradient(circle closest-side,#d01530 0,#9a0b22 50%,#5e0412 78%,#2a0108 80%,#ffe680 81.5%,#ffc21a 88%,#c27a00 96%,#4a2400 99%,transparent 100%);
+  background:radial-gradient(circle closest-side,#7a0a1f 0,#4a0616 45%,#22020b 78%,#2a0108 80%,#ffe680 81.5%,#ffc21a 88%,#c27a00 96%,#4a2400 99%,transparent 100%);
   box-shadow:0 .08em .22em rgba(0,0,0,.55),0 0 .4em rgba(255,190,40,.35)}
-.p3-badge .p3-px{width:74%;height:auto;overflow:visible;animation:p3Hop 4.5s ease-in-out infinite}
+.p3-badge .p3-px{width:76%;height:auto;overflow:visible}
+.p3-neon .p3-glow{animation:p3Buzz 6s 2s infinite}
+@keyframes p3Buzz{0%,88%,100%{opacity:1}89%{opacity:.2}90.5%{opacity:1}92%{opacity:.35}93.5%{opacity:1}}
 .p3-badge .bulbs{border-radius:50%}
 .p3-spark{transform-box:fill-box;transform-origin:center;animation:p3Twinkle 2.4s ease-in-out infinite;animation-delay:calc(var(--k) * -.8s)}
 @keyframes p3Hop{0%,78%,100%{transform:none}84%{transform:translateY(-9%) rotate(-3deg)}89%{transform:none}93%{transform:translateY(-3%)}96%{transform:none}}
@@ -1111,6 +1113,29 @@ body:not(.feud) .app .sign .sign-word{font:inherit;transform:none;text-shadow:no
 .bz-top .sign .p3-badge+.sign-word{margin-left:10px}
 @media (max-width:520px){.p3-logo.sm{--fs:24px}}
 @media (prefers-reduced-motion:reduce){.p3-badge .p3-px,.p3-spark{animation:none}.p3-spark{opacity:.8}}
+
+/* ---------- the long Vibe and Feud name: five silly lines, each its own style ---------- */
+.vf-sign{grid-auto-flow:row}
+.vf-neon{position:relative;display:inline-grid;place-items:center}
+.vf-tiers{display:grid;justify-items:center;gap:.32em;margin-bottom:.5em;font-size:var(--u,16px);max-width:100%}
+.vf-sign.lg{--u:clamp(12px,1.55vw,19px)}
+.vf-sign.md{--u:clamp(11px,1.35vw,16px)}
+.vt{display:block;max-width:100%;text-align:center;line-height:1.1}
+.vt1 span{display:inline-block;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:800;font-size:1em;letter-spacing:.16em;text-transform:uppercase;color:#ffd22e;padding:.3em 1.1em;border:2px dashed rgba(255,210,46,.75);border-radius:999px;background:rgba(255,210,46,.08)}
+.vt2 span{display:inline-block;font-family:'Yellowtail','Brush Script MT',cursive;font-size:1.9em;color:#fff;transform:rotate(-3deg);text-shadow:0 0 .06em #fff,0 0 .2em #ff3df0,0 0 .45em rgba(255,61,240,.7)}
+.vt3 span{display:inline-block;font-family:'Bungee','Arial Black',sans-serif;font-size:1.3em;color:#fff;padding:.28em 1.5em .22em;background:linear-gradient(180deg,#ff5a6a,#d0102a 60%,#8a0016);clip-path:polygon(0 0,100% 0,95% 50%,100% 100%,0 100%,5% 50%);text-shadow:0 .08em 0 #5e0610}
+.vt4 span{display:inline-block;font-family:'Titan One','Arial Black',sans-serif;font-size:1.3em;color:#05261a;padding:.08em .6em .14em;border-radius:.35em;background:linear-gradient(180deg,#8dffc1,#3ddc84);border:.12em solid #fff;box-shadow:0 .2em 0 #0b4524;transform:rotate(3deg)}
+.vt5 span{display:inline-block;font-family:'Titan One','Arial Black',sans-serif;font-size:2em;letter-spacing:.03em;color:transparent;background:linear-gradient(180deg,#ffffff 0%,#d6e9ff 44%,#5c7ab4 50%,#9fc0ff 62%,#f2f8ff 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:.025em rgba(255,255,255,.55);filter:drop-shadow(0 .06em 0 #1a2a66)}
+.vt5::before,.vt5::after{content:'\2726';display:inline-block;color:#ffd22e;font-size:1.3em;vertical-align:.35em;margin-inline:.35em;text-shadow:0 0 .4em rgba(255,210,46,.9)}
+.vf-sign.lg .vf-w{font-size:clamp(46px,7.4vw,100px)}
+.vf-sign.md .vf-w{font-size:clamp(38px,6vw,80px)}
+.vf-arrow{top:-18%}
+/* the lines pile on one by one, then the neon slams in */
+@keyframes vtIn{from{transform:translateY(-.6em) scale(.4);opacity:0}70%{transform:scale(1.08)}}
+body.feud .ts-inner:not(.still) .vt{animation:vtIn .42s calc(1.05s + var(--t) * .16s) cubic-bezier(.3,1.5,.5,1) both}
+.ts-inner.popfx .vt{animation:vtIn .42s calc(.8s + var(--t) * .14s) cubic-bezier(.3,1.5,.5,1) both}
+@media (max-width:560px){.vt3 span{padding-inline:1.1em}.vt2 span{font-size:1.6em}.vt5 span{font-size:1.7em}}
+@media (prefers-reduced-motion:reduce){.vt{animation:none!important}}
 </style></head><body>
 
 <div class="lights" aria-hidden="true"><i class="beam l"></i><i class="beam r"></i></div>
@@ -5660,12 +5685,24 @@ function vfArrow() {
     '<text x="100" y="74" text-anchor="middle" class="ar-t">TONIGHT</text>' + bulbs + '</svg>';
   return vfArrowCache;
 }
-// size: 'lg' title screen, 'md' doors and the intro, 'sm' the top bar
+// the full, ridiculously long show name: each line in its own style, then the neon VIBE and FEUD
+const VF_TIERS = [
+  ['vt1', 'The Officially Unofficial'],
+  ['vt2', 'Extremely Loud, Mostly Legal'],
+  ['vt3', 'Friendship-Ruining'],
+  ['vt4', 'Snack-Powered'],
+  ['vt5', 'Ultra Mega Deluxe']
+];
+const VF_LONG_NAME = VF_TIERS.map(t => t[1]).join(' ') + ' Vibe and Feud';
+// size: 'lg' title screen, 'md' doors and the intro (both with the long name), 'sm' the top bar (just the neon)
 function feudSignHtml(size, arrow) {
-  return '<span class="vf-sign ' + (size || 'md') + '">' + (arrow ? vfArrow() : '') +
+  size = size || 'md';
+  const tiers = size === 'sm' ? '' : '<span class="vf-tiers" aria-hidden="true">' + VF_TIERS.map(([c, t], i) => '<span class="vt ' + c + '" style="--t:' + i + '"><span>' + t + '</span></span>').join('') + '</span>';
+  return '<span class="vf-sign ' + size + '" role="img" aria-label="' + (size === 'sm' ? 'Vibe and Feud' : VF_LONG_NAME) + '">' + tiers +
+    '<span class="vf-neon">' + (arrow ? vfArrow() : '') +
     '<span class="vf-board">' + vfWord('vf-vibe', 'VIBE', null) +
     '<span class="vf-mid">' + VF_BOLT + '<span class="vf-and">and</span>' + VF_BOLT.replace('class="vf-bolt"', 'class="vf-bolt flip"') + '</span>' +
-    vfWord('vf-feud', 'FEUD', 2) + '</span></span>';
+    vfWord('vf-feud', 'FEUD', 2) + '</span></span></span>';
 }
 // the sounds: the sign slams down, the neon buzzes on, the arrow's bulbs start chasing
 function vfSignSounds(at) {
@@ -5967,28 +6004,23 @@ function renderRemote() {
   window.scrollTo(0, y);
 }
 /* ---------- the P3 Trivia logo: a marquee badge with an 8-bit arcade "P3", and "Trivia" as a fat gold sticker ---------- */
-const P3_PIX = {
-  P: ['111110', '111111', '110011', '110011', '111111', '111110', '110000', '110000'],
-  3: ['111110', '111111', '000011', '011110', '011110', '000011', '111111', '111110']
+/* the P3 in the badge: sharp, angled letters with black fill and a neon edge that fades from electric blue to hot pink */
+const P3_NEON_D = {
+  // P: outer shape, then the hole in the bowl
+  P: 'M28 0 L104 0 L114 12 L108 52 L96 66 L50 66 L42 112 L30 124 L10 124 Z M46 18 L94 18 L90 48 L41 48 Z',
+  // 3: top bar, right spine with a notch, middle bar, bottom bar
+  T: 'M136 0 L214 0 L224 12 L218 48 L208 60 L214 72 L208 110 L196 124 L114 124 L118 106 L186 106 L190 71 L148 71 L151 53 L194 53 L198 18 L133 18 Z'
 };
-let p3SvgCache = '';
+let p3NeonN = 0;
 function p3PixelSvg() {
-  if (p3SvgCache) return p3SvgCache;
-  const px = [];
-  ['P', '3'].forEach((ch, gi) => P3_PIX[ch].forEach((row, y) => [...row].forEach((v, x) => { if (v === '1') px.push([gi * 70 + x * 10, y * 10]); })));
-  const r = (x, y, w, h, f) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"' + (f ? ' fill="' + f + '"' : '') + '/>';
-  let depth = '';
-  for (let d = 6; d >= 1; d--) depth += '<g fill="' + (d > 3 ? '#0d0626' : '#1c0f52') + '">' + px.map(([x, y]) => r(x + d * 1.3 + 2, y + d * 1.3 + 2, 10, 10)).join('') + '</g>';
-  const outline = '<g fill="#0d0626">' + px.map(([x, y]) => r(x - 2, y - 2, 14, 14)).join('') + '</g>';
-  // 8-bit style shading: each row of pixels is its own flat color, light on top, deep blue at the bottom
-  const ROWC = ['#d6feff', '#9cf6ff', '#5fe6ff', '#2ccfff', '#1fb2ff', '#2391ff', '#2f6dff', '#3a4fef'];
-  const main = px.map(([x, y]) => r(x, y, 10.4, 10.4, ROWC[y / 10])).join('');
-  const shine = px.map(([x, y]) => r(x + 1.5, y + 1.5, 3, 3)).join('');
-  const sparkle = (x, y, k) => '<g class="p3-spark" style="--k:' + k + '" transform="translate(' + x + ' ' + y + ')"><rect x="-1.5" y="-7" width="3" height="14" fill="#fff"/><rect x="-7" y="-1.5" width="14" height="3" fill="#fff"/><rect x="-2.5" y="-2.5" width="5" height="5" fill="#fff"/></g>';
-  p3SvgCache = '<svg class="p3-px" viewBox="-14 -16 158 116" aria-hidden="true">' +
-    depth + outline + main + '<g fill="rgba(255,255,255,.75)">' + shine + '</g>' +
-    sparkle(-6, -6, 0) + sparkle(136, 10, 1) + sparkle(128, 84, 2) + '</svg>';
-  return p3SvgCache;
+  const id = 'p3n' + (++p3NeonN), g = 'url(#' + id + ')', d = P3_NEON_D.P + ' ' + P3_NEON_D.T;
+  const layer = (w, op, extra) => '<path d="' + d + '" fill="none" stroke="' + g + '" stroke-width="' + w + '" stroke-linejoin="miter" stroke-miterlimit="8" opacity="' + op + '"' + (extra || '') + '/>';
+  return '<svg class="p3-px p3-neon" viewBox="-16 -16 262 156" aria-hidden="true">' +
+    '<defs><linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="230" y2="40"><stop offset="0" stop-color="#1f8bff"/><stop offset=".5" stop-color="#8b3dff"/><stop offset="1" stop-color="#ff2bd6"/></linearGradient></defs>' +
+    '<g class="p3-glow">' + layer(28, 0.13) + layer(17, 0.26) + '</g>' +
+    '<path d="' + d + '" fill="#07020f" fill-rule="evenodd"/>' +
+    // a wide neon stroke with a dark line down its middle: two glowing edges, like a real neon tube outline
+    layer(11, 1) + '<path d="' + d + '" fill="none" stroke="#07020f" stroke-width="4.4" stroke-linejoin="miter" stroke-miterlimit="8"/></svg>';
 }
 // the round badge: a red disc, a gold ring with chasing bulbs, the pixel P3 inside
 const P3_BULBS = { lg: ' data-gap="22" data-bs="10"', md: ' data-gap="18" data-bs="8"', sm: ' data-gap="10" data-bs="5"' };
