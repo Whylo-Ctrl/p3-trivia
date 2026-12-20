@@ -675,6 +675,14 @@ input[type=color]{width:46px;height:40px;padding:2px;border:2px solid var(--line
 .av.team{font-family:var(--f-show);font-size:26px;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--pc) 70%,#fff),var(--pc) 60%,color-mix(in srgb,var(--pc) 60%,#000))}
 .av.team.sm{font-size:15px}
 .av.team.xl{font-size:56px}
+.flag.tv{background:linear-gradient(90deg,#1f8bff,#c63dff);color:#fff}
+.fbank-bar{flex-wrap:wrap;gap:8px;margin:10px 0}
+.fbank-gap{flex:1}
+.fbq .fq-head{align-items:center}
+.fbq-q{flex:1;font-weight:700;font-size:16px;line-height:1.3}
+.fbq-a{margin:8px 0 0;color:var(--dim,#cfc3e6);font-size:14px;line-height:1.5}
+.fbq-a b{color:var(--gold,#ffd22e)}
+.fbq.added{opacity:.6}
 .flag.vibe{background:#14060a;color:#ff6b76;box-shadow:inset 0 0 0 1.5px #ff4d5e}
 .fsheet .fb-q{font-size:clamp(17px,2vw,26px)}
 .fsheet .fb-grid{width:100%}
@@ -2832,7 +2840,7 @@ function renderHeader() {
   const fe = isFeud(), sw = document.querySelector('.app .sign .sign-word'), lg = document.querySelector('.app .sign .logo-p3');
   if (sw && sw.dataset.k !== (fe ? 'feud' : 'trivia')) { sw.innerHTML = fe ? feudSignHtml('sm') : p3SignHtml('sm'); sw.dataset.k = fe ? 'feud' : 'trivia'; }
   if (lg) { lg.textContent = 'P3'; lg.classList.remove('vf'); lg.hidden = true; }
-  $('#boardTitle').textContent = fe ? (S.fg.final && S.fg.phase !== 'over' ? 'Free-for-all final' : (S.fg.cur && S.fg.cur.sudden) || (Array.isArray(S.fg.sudden) && S.fg.sudden.length > 1 && S.fg.phase === 'idle') ? 'Sudden death' : S.fg.round ? 'Round ' + S.fg.round + ' of ' + S.feud.rounds : S.feud.rounds + ' rounds \u00b7 ' + (S.feud.mode === 'teams' ? 'Teams' : 'Free for all')) : (S.board.title || '');
+  $('#boardTitle').textContent = fe ? (S.fg.final && S.fg.phase !== 'over' ? 'Round ' + (S.feud.rounds + 1) + ': free-for-all final' : (S.fg.cur && S.fg.cur.sudden) || (Array.isArray(S.fg.sudden) && S.fg.sudden.length > 1 && S.fg.phase === 'idle') ? 'Sudden death' : S.fg.round ? 'Round ' + S.fg.round + ' of ' + S.feud.rounds : S.feud.rounds + ' rounds' + (fRemix() && S.feud.mode === 'teams' ? ' + final' : '') + ' \u00b7 ' + (S.feud.mode === 'teams' ? 'Teams' : 'Free for all')) : (S.board.title || '');
   const ed = S.ui.editing;
   const nb = pendingBribes().length;
   $('#tools').innerHTML = '<button class="btn menu-btn" data-act="toTitle" title="Back to the title screen">Menu</button>' + sndBtn(false) + musBtn() +
@@ -3031,7 +3039,7 @@ function renderPodiums() {
 function renderOverlay() {
   const o = $('#overlay'), u = S.ui.overlay, ph = S.game.phase;
   let h = '';
-  if (u) h = u.type === 'setup' ? ovSetup() : u.type === 'rules' ? (isFeud() ? ovFRules() : ovRules()) : u.type === 'feudEdit' ? ovFeudEdit() : u.type === 'remote' ? ovRemote() : u.type === 'fTeam' ? ovFTeam(u) : u.type === 'clueEdit' ? ovClueEdit(u) : u.type === 'bribe' ? ovBribe(u) : u.type === 'notice' ? ovNotice(u) : u.type === 'buzzers' ? ovBuzzers() : u.type === 'bribes' ? ovBribes() : '';
+  if (u) h = u.type === 'setup' ? ovSetup() : u.type === 'rules' ? (isFeud() ? ovFRules() : ovRules()) : u.type === 'feudEdit' ? ovFeudEdit() : u.type === 'feudBank' ? ovFeudBank() : u.type === 'remote' ? ovRemote() : u.type === 'fTeam' ? ovFTeam(u) : u.type === 'clueEdit' ? ovClueEdit(u) : u.type === 'bribe' ? ovBribe(u) : u.type === 'notice' ? ovNotice(u) : u.type === 'buzzers' ? ovBuzzers() : u.type === 'bribes' ? ovBribes() : '';
   else if (isFeud()) h = S.fg.phase === 'spot' ? ovFSpot() : S.fg.phase === 'shop' ? ovFShop() : S.fg.phase === 'wheel' ? ovFWheel() : S.fg.phase === 'over' ? ovFOver() : '';
   else if (ph === 'clue') h = ovClue();
   else if (ph === 'money') h = ovMoney();
@@ -4198,6 +4206,97 @@ const FEUD_DRAFTS = [
   ['Name something that makes a road trip worse.', [['Traffic', 30], ['Bad music', 22], ['Someone gets carsick', 17], ['Running out of gas', 12], ['Bathroom breaks', 11], ['Back-seat driver', 6]]],
   ['Name something you\u2019d hate to hear your pilot say.', [['Uh oh', 38], ['We\u2019re out of fuel', 21], ['Brace for impact', 16], ['Is this button important?', 11], ['First time flying', 9], ['Oops', 4]]]
 ];
+// The question bank: real boards from Family Feud episodes (the real survey points, with who hosted) and boards
+// written for this game in the show's style. [question, [[answer, people out of 100], ...], where it aired ('' = show-style)]
+const FEUD_BANK = [
+  ["Name something it might take a 100-year-old man 30 minutes to do.", [["Go to the bathroom", 24], ["Walk any distance", 16], ["Get out of bed", 15], ["Make love", 9], ["Get dressed", 8], ["Climb stairs", 6], ["Eat", 5]], "Steve Harvey, 2010"],
+  ["Name something men and dogs have in common.", [["Eat a lot", 18], ["Lazy/Sleep", 15], ["Chase females", 12], ["Bark", 8], ["Loyal/Best friend", 7], ["Beg", 4], ["Like to roam", 4]], "Steve Harvey, 2010"],
+  ["When a woman is trying to catch a man, name something she pretends to like.", [["Sports", 66], ["His face/Body", 8], ["Sex/With him", 7], ["Jokes/Personality", 7], ["Cars", 3], ["Beer", 3]], "Steve Harvey, 2013"],
+  ["Name a place your boss might move your desk to if he really, really hated you.", [["Basement", 32], ["Closet/Storage room", 23], ["Near/In the bathroom", 19], ["In the corner", 8], ["Hallway", 4], ["Outside/Sidewalk", 4], ["The boiler room", 3]], "John O'Hurley"],
+  ["Name something that's much more exciting when it's new.", [["Car", 55], ["Love/Whoopee", 18], ["Computer/Laptop", 6], ["Movie", 5], ["Marriage/Spouse", 4], ["Clothes/Shoes", 3]], "John O'Hurley"],
+  ["Name something you'd need if you were opening up a funeral home.", [["Clients", 25], ["Caskets", 24], ["Mortician/Staff", 16], ["Money", 7], ["License", 6]], "Richard Karn"],
+  ["Name something you'd keep in your desk if you were having an office romance.", [["Weinerhosen", 35], ["Photos of spouse", 14], ["Mints/Gum", 9], ["Their phone number", 8], ["Cologne", 7], ["Makeup/Lipstick", 5], ["Candy/Chocolate", 4], ["Clothes/Lingerie", 4]], "Steve Harvey, 2013"],
+  ["Name something people squeeze.", [["Fruit", 35], ["Toothpaste", 15], ["Each other", 15], ["Toilet paper", 9], ["Pillow", 5], ["Ball", 4], ["Ketchup/Mustard", 4]], "John O'Hurley"],
+  ["Give me an animal that begins with the letter M.", [["Monkey", 68], ["Mouse", 16], ["Moose", 7], ["Mongoose", 4], ["Mule", 2]], "John O'Hurley"],
+  ["Name a foreign country people vacation in where it'd be easy to pack on 10 pounds.", [["Italy", 54], ["France", 20], ["England", 5], ["Mexico", 5], ["Germany", 3]], "John O'Hurley"],
+  ["We asked 100 married women: name something you wish your husband wasn't so comfortable doing around you.", [["Cutting the cheese", 32], ["Scratching", 22], ["Using bad words", 12], ["Being nude", 11], ["Burping", 11], ["Picking his nose", 8]], "Steve Harvey"],
+  ["Name a board that kids ride for fun.", [["Skateboard", 76], ["Surfboard", 15], ["Snowboard", 6], ["Boogie board", 2]], "John O'Hurley"],
+  ["Name a breed of dog whose name you can pronounce but can't spell.", [["Sheet Soo (Shih Tzu)", 24], ["Chiwawa (Chihuahua)", 14], ["Docksand (Dachshund)", 12], ["Whymeraner (Weimaraner)", 10], ["Rotwiler (Rottweiler)", 7], ["Schnowzer (Schnauzer)", 6], ["Lassa Opsa (Lhasa Apso)", 6]], "John O'Hurley"],
+  ["Name something you turn off at the end of the day.", [["Lights/Lamp", 53], ["TV", 32], ["Computer", 9], ["My mind/Brain", 3]], "Steve Harvey"],
+  ["Name something people do right before they go to sleep.", [["Brush teeth", 30], ["Check their phone", 24], ["Pray", 12], ["Watch TV", 10], ["Use the bathroom", 8], ["Set an alarm", 6], ["Read", 4]], ""],
+  ["Name a place where you'd hate to run into your ex.", [["Grocery store", 27], ["The gym", 18], ["Bar/Club", 15], ["Work", 12], ["Church", 9], ["A wedding", 7], ["Doctor's office", 5], ["The mall", 3]], ""],
+  ["Name something you might find in a grandma's purse.", [["Tissues", 31], ["Candy/Mints", 25], ["Wallet/Money", 13], ["Lipstick", 10], ["Glasses", 8], ["Coupons", 6], ["Medicine", 4]], ""],
+  ["Name a reason you'd leave a party early.", [["Tired", 34], ["Sick", 18], ["Boring", 16], ["Work in the morning", 11], ["Babysitter/Kids", 8], ["Too drunk", 5], ["Your ex showed up", 4]], ""],
+  ["Name something people lie about on a dating profile.", [["Age", 35], ["Weight", 25], ["Height", 14], ["Job/Money", 11], ["Their photos", 8], ["Being single", 4]], ""],
+  ["Name something you'd hate to forget when you go on vacation.", [["Passport/ID", 28], ["Toothbrush", 19], ["Phone charger", 17], ["Wallet/Money", 12], ["Medicine", 9], ["Underwear", 7], ["Swimsuit", 4]], ""],
+  ["Name a food that's hard to eat politely.", [["Spaghetti", 34], ["Ribs", 22], ["Corn on the cob", 13], ["Wings", 11], ["Tacos", 9], ["Burgers", 5], ["Crab legs", 3]], ""],
+  ["Name something people do when they're stuck in traffic.", [["Listen to music", 31], ["Check their phone", 21], ["Honk", 16], ["Yell/Curse", 12], ["Sing", 8], ["Pick their nose", 5], ["Eat", 3]], ""],
+  ["Name something a teenager would be embarrassed to be seen with.", [["Their parents", 52], ["Little brother/sister", 14], ["An old phone", 9], ["Uncool clothes", 8], ["A nerd", 6], ["A lunch box", 4]], ""],
+  ["Name something you'd find in a doctor's waiting room.", [["Magazines", 38], ["Sick people", 20], ["Chairs", 14], ["TV", 9], ["Toys", 7], ["Hand sanitizer", 5], ["Fish tank", 3]], ""],
+  ["Name something people do at a wedding reception.", [["Dance", 45], ["Eat", 20], ["Drink", 14], ["Give a toast", 7], ["Cry", 5], ["Catch the bouquet", 4]], ""],
+  ["Name a reason someone might cry at a movie.", [["Sad ending", 37], ["Someone dies", 28], ["Love story", 13], ["Happy ending", 9], ["The dog dies", 7], ["Ticket prices", 3]], ""],
+  ["Name something people do in the shower besides wash.", [["Sing", 48], ["Think", 16], ["Pee", 13], ["Shave", 9], ["Cry", 6], ["Brush teeth", 4]], ""],
+  ["Name something you'd never want to hear your dentist say.", [["Oops", 41], ["This will hurt", 20], ["Root canal", 13], ["It has to come out", 9], ["I'm new at this", 6], ["You need to floss", 5]], ""],
+  ["Name something that gets passed around the dinner table.", [["Salt and pepper", 42], ["Rolls/Bread", 22], ["Butter", 12], ["Potatoes", 8], ["Gravy", 6], ["Gossip", 4]], ""],
+  ["Name a reason your phone might suddenly die.", [["Dead battery", 61], ["Dropped it", 14], ["Got wet", 11], ["It's old", 6], ["Too many apps", 3]], ""],
+  ["Name something people collect.", [["Stamps", 32], ["Coins", 27], ["Cards", 13], ["Shoes", 9], ["Dolls", 6], ["Rocks", 4], ["Records", 4]], ""],
+  ["Name a job where you have to wake up really early.", [["Farmer", 31], ["Baker", 22], ["Mail carrier", 12], ["Nurse/Doctor", 10], ["Teacher", 9], ["Construction", 6], ["Garbage collector", 5]], ""],
+  ["Name something people do on their birthday.", [["Eat cake", 33], ["Party", 27], ["Blow out candles", 12], ["Open gifts", 11], ["Go out to eat", 8], ["Get drunk", 5]], ""],
+  ["Name an animal you'd hate to find in your bed.", [["Snake", 46], ["Rat/Mouse", 22], ["Spider", 13], ["Roach", 8], ["Skunk", 5], ["Alligator", 3]], ""],
+  ["Name something you'd do if you won the lottery.", [["Pay off debt", 28], ["Buy a house", 25], ["Quit my job", 16], ["Travel", 13], ["Give to family", 8], ["Buy a car", 6]], ""],
+  ["Name something that's hard to do with your eyes closed.", [["Drive", 44], ["Walk", 19], ["Read", 14], ["Cook", 8], ["Put on makeup", 6], ["Find the light switch", 4]], ""],
+  ["Name something people bring to a cookout.", [["Food/Side dish", 33], ["Drinks/Beer", 29], ["Chips", 13], ["Lawn chair", 8], ["Potato salad", 7], ["Ice", 5]], ""],
+  ["Name a reason someone might get kicked out of a restaurant.", [["Being loud", 31], ["Fighting", 24], ["Drunk", 18], ["Not paying", 13], ["No shoes/shirt", 7], ["Brought a pet", 3]], ""],
+  ["Name something you can never find when you need it.", [["Keys", 48], ["The remote", 21], ["Phone", 12], ["Glasses", 7], ["A pen", 6], ["Socks", 3]], ""],
+  ["Name something a cat does that a dog doesn't.", [["Purr", 40], ["Meow", 26], ["Use a litter box", 14], ["Climb", 8], ["Ignore you", 6], ["Land on its feet", 3]], ""],
+  ["Name something you'd find on a desk at the office.", [["Computer", 39], ["Pens", 22], ["Phone", 12], ["Papers", 10], ["Stapler", 7], ["Family photo", 5]], ""],
+  ["Name something people hate about Mondays.", [["Going to work", 52], ["Waking up early", 26], ["Traffic", 7], ["Meetings", 6], ["The weekend is over", 5]], ""],
+  ["Name a superhero.", [["Superman", 38], ["Batman", 30], ["Spider-Man", 18], ["Wonder Woman", 6], ["Iron Man", 4]], ""],
+  ["Name something that has a tail.", [["Dog", 34], ["Cat", 28], ["Kite", 11], ["Comet", 7], ["Airplane", 6], ["Monkey", 5], ["A tuxedo", 3]], ""],
+  ["Name a reason you might call in sick when you're not sick.", [["Tired", 29], ["Hangover", 23], ["Need a break", 17], ["Family stuff", 11], ["Big game/Event", 9], ["Job interview", 5]], ""],
+  ["Name something you'd see at a baseball game.", [["Hot dogs", 32], ["Players", 24], ["Fans", 15], ["Peanuts", 9], ["Hats", 7], ["Kiss cam", 5], ["Umpire", 4]], ""],
+  ["Name something people do when a song they love comes on.", [["Turn it up", 41], ["Sing along", 31], ["Dance", 18], ["Tap their foot", 6]], ""],
+  ["Name something you need to make a sandwich.", [["Bread", 66], ["Meat", 14], ["Cheese", 8], ["Mayo", 5], ["A knife", 4]], ""],
+  ["Name a place where it's rude to talk on your phone.", [["Movie theater", 45], ["Church", 22], ["Restaurant", 14], ["Library", 9], ["Funeral", 6]], ""],
+  ["Name something you put on before you leave the house.", [["Shoes", 35], ["Clothes", 24], ["Coat/Jacket", 16], ["Deodorant", 9], ["Makeup", 7], ["Perfume/Cologne", 5]], ""],
+  ["Name something that makes noise in the middle of the night.", [["Snoring", 31], ["Dog barking", 22], ["House creaking", 12], ["Phone", 10], ["Sirens", 8], ["Toilet", 5], ["Crickets", 4]], ""],
+  ["Name a word that comes after \u201cfire.\u201d", [["Fighter/Man", 38], ["Fly", 24], ["Place", 12], ["Works", 10], ["Truck", 9], ["Alarm", 5]], ""],
+  ["Name something that's always cold.", [["Ice", 41], ["Freezer/Fridge", 24], ["Snow", 13], ["Ice cream", 9], ["Feet", 6], ["Antarctica", 4]], ""],
+  ["Name something people do at the beach.", [["Swim", 44], ["Tan", 25], ["Build sandcastles", 11], ["Surf", 7], ["Collect shells", 5], ["People-watch", 4]], ""],
+  ["Name a reason a man might get a tattoo.", [["A girlfriend's name", 29], ["Looks cool", 27], ["Remember someone", 16], ["He was drunk", 12], ["Lost a bet", 6], ["Military", 5]], ""],
+  ["Name something you'd take to a desert island.", [["Water", 37], ["Food", 22], ["Knife", 12], ["Phone", 9], ["Lighter/Matches", 8], ["Sunscreen", 4], ["My spouse", 3]], ""],
+  ["Name something you'd hate to find in your food at a restaurant.", [["Hair", 61], ["Bug", 21], ["Fingernail", 8], ["Band-Aid", 5], ["Mouse", 2]], ""],
+  ["Name a holiday where people eat way too much.", [["Thanksgiving", 74], ["Christmas", 18], ["Fourth of July", 4], ["Easter", 2]], ""],
+  ["Name something you'd find in a toolbox.", [["Hammer", 41], ["Screwdriver", 30], ["Wrench", 13], ["Nails", 7], ["Tape measure", 5]], ""],
+  ["Name a place people go on a first date.", [["Restaurant/Dinner", 51], ["Movies", 32], ["Coffee shop", 7], ["Bar", 6]], ""],
+  ["Name something people do the night before a big test.", [["Study", 62], ["Go to bed early", 17], ["Cram/Panic", 9], ["Pray", 6]], ""],
+  ["Name a reason your neighbor might knock on your door.", [["Borrow something", 38], ["Noise complaint", 26], ["Package", 14], ["Say hi", 9], ["Your dog got out", 6]], ""],
+  ["Name something you'd see at a circus.", [["Clowns", 54], ["Elephants", 18], ["Acrobats", 10], ["Lions", 8], ["Tightrope walker", 6]], ""],
+  ["Name something people forget to do before leaving on a trip.", [["Lock the door", 34], ["Turn off the lights", 21], ["Pack something", 14], ["Unplug stuff", 10], ["Feed the pet", 8], ["Take out the trash", 6]], ""],
+  ["Name something that gets better with age.", [["Wine", 68], ["Cheese", 15], ["Whiskey", 7], ["Me", 5]], ""],
+  ["Name something you'd do if you saw a mouse in your house.", [["Scream", 41], ["Set a trap", 26], ["Call an exterminator", 11], ["Jump on a chair", 9], ["Chase it", 6], ["Move out", 4]], ""],
+  ["Name something a baby does all day.", [["Cry", 42], ["Sleep", 31], ["Eat", 14], ["Poop", 8]], ""],
+  ["Name something that's annoying on an airplane.", [["Crying baby", 47], ["Seat kicker", 21], ["Tiny seats", 12], ["Turbulence", 9], ["Bad food", 5]], ""]
+];
+const fBankQ = i => ({ id: 'bank:' + i, q: FEUD_BANK[i][0], ans: FEUD_BANK[i][1].map(([a, n]) => ({ a, n })), bank: i });
+const fNormQ = t => String(t || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+const fInList = i => { const k = fNormQ(FEUD_BANK[i][0]); return S.feud.questions.some(q => fNormQ(q.q) === k); };
+// like the show: big boards early, medium ones for the double rounds, small ones for the triple rounds and the final
+function fBankFits(n) {
+  const g = S.fg, sd = Array.isArray(g.sudden) && g.sudden.length > 1, m = sd || (g.final && !g.final.played) ? 3 : fMult(g.round + 1);
+  return m === 3 ? n <= 5 : m === 2 ? n >= 5 && n <= 6 : n >= 6;
+}
+// the next unplayed bank question, in a shuffled order that stays the same for the whole game
+function fBankNext() {
+  const used = S.fg.used, gid = String(S.fg.gid || '');
+  let seed = 7;
+  for (let k = 0; k < gid.length; k++) seed = (Math.imul(seed, 31) + gid.charCodeAt(k)) | 0;
+  const free = FEUD_BANK.map((b, i) => i).filter(i => !used['bank:' + i] && !fInList(i));
+  if (!free.length) return null;
+  free.sort((a, b) => (Math.imul(seed ^ a, 2654435761) >>> 0) - (Math.imul(seed ^ b, 2654435761) >>> 0));
+  const fit = free.find(i => fBankFits(FEUD_BANK[i][1].length));
+  return fBankQ(fit != null ? fit : free[0]);
+}
 const ROOM_PROMPTS = ['show up late to their own wedding', 'get kicked out of the group chat', 'go viral for the wrong reason', 'rage quit a game', 'eat food off the floor', 'become famous', 'text their ex tonight', 'start drama and then leave', 'get lost in their own neighborhood', 'lose a fight with a goose', 'survive a zombie apocalypse', 'forget their own birthday', 'cry at a movie', 'spend all their money on skins', 'fall asleep first at a sleepover'];
 const FSPOTS = {
   green:   { x: 300, y: 380, r: 50, name: 'Green Room', lines: ['GREEN', 'ROOM'], sub: 'START', color: '#3ddc84', tok: 0 },
@@ -4231,7 +4330,7 @@ const SIDE_BETS = [{ id: 'clear', label: 'They clear it', pay: 100 }, { id: 'sto
 
 function defaultFeud() {
   return {
-    mode: 'teams', rounds: 4, v: 2,
+    mode: 'teams', rounds: 6, v: 3,
     teams: [{ id: 'A', name: 'Team 1', color: '#ff3df0' }, { id: 'B', name: 'Team 2', color: '#38a8ff' }],
     teamOf: {},
     questions: FEUD_DRAFTS.map(([q, ans]) => ({ id: uid(), q, ans: ans.map(([a, n]) => ({ a, n })), draft: true })),
@@ -4249,9 +4348,9 @@ function normFeud(f) {
   const teamOf = {};
   if (f.teamOf && typeof f.teamOf === 'object') Object.keys(f.teamOf).forEach(k => { if (f.teamOf[k] === 'A' || f.teamOf[k] === 'B') teamOf[k] = f.teamOf[k]; });
   let r = Math.round(Number(f.rounds));
-  if (!f.v && r === 6) r = 4;
+  if ((Number(f.v) || 0) < 3 && r === 4) r = 6;
   return {
-    v: 2, mode: f.mode === 'ffa' ? 'ffa' : 'teams', rounds: r >= 3 && r <= 10 ? r : 4, teams, teamOf,
+    v: 3, mode: f.mode === 'ffa' ? 'ffa' : 'teams', rounds: r >= 3 && r <= 10 ? r : 6, teams, teamOf,
     questions: qs.length ? qs : d.questions,
     prompts: Array.isArray(f.prompts) && f.prompts.some(x => String(x).trim()) ? f.prompts.map(String).filter(x => x.trim()).slice(0, 80) : d.prompts
   };
@@ -4297,7 +4396,7 @@ function sideAv(s, cls) {
 const fPlayable = q => q && q.q.trim() && q.ans.filter(x => x.a.trim()).length >= 2;
 function fNextQ() {
   const qs = S.feud.questions.filter(fPlayable), used = S.fg.used;
-  return qs.find(q => !used[q.id]) || (qs.length ? qs[Math.floor(Math.random() * qs.length)] : null);
+  return qs.find(q => !used[q.id] && !q.draft) || fBankNext() || qs.find(q => !used[q.id]) || (qs.length ? qs[Math.floor(Math.random() * qs.length)] : null);
 }
 function fBoardOf(q, reverse) {
   let ans = q.ans.filter(x => x.a.trim()).map(x => ({ a: x.a.trim(), n: x.n })).sort((a, b) => b.n - a.n).slice(0, FEUD_MAX);
@@ -5148,7 +5247,7 @@ function processFeudBetray() {
 /* --- the surprise final --- */
 function fFinalIntro() {
   const g = S.fg, tw = g.teamWin || {}, q = fNextQ();
-  return '<p class="fb-up surprise">Surprise!</p><p class="fb-big">' + esc(tw.name || 'The winning team') + ' wins\u2026</p><p class="fb-mult m3">but there can only be one champion</p>' +
+  return '<p class="fb-up surprise">Surprise! Round ' + (S.feud.rounds + 1) + '</p><p class="fb-big">' + esc(tw.name || 'The winning team') + ' wins\u2026</p><p class="fb-mult m3">but there can only be one champion</p>' +
     '<p class="fb-note">Free-for-all final: one round, triple points. Teammates face off against each other. Personal points are each player\u2019s head start.</p>' +
     '<div class="fin-heads">' + g.final.pids.map(id => { const p = player(id); return p ? '<span class="fin-h">' + avatar(p, 'sm') + esc(p.name) + '<b>' + fmt((g.final.head || {})[id] || 0) + '</b></span>' : ''; }).join('') + '</div>' +
     (q ? '<button class="btn primary big" data-act="fStart">Start the final</button>' : '<button class="btn primary big" data-act="fEdit">Write survey questions</button>');
@@ -5324,7 +5423,7 @@ function renderFeudBoard() {
     return;
   }
   const doneAll = fAllShown(c);
-  const top = '<div class="fb-top"><span class="fb-round">' + (c.sudden ? 'Sudden death \u00b7 <b class="m3">Triple</b>' : c.final ? 'The final \u00b7 <b class="m3">Triple</b>' : 'Round ' + g.round + ' of ' + S.feud.rounds + ' \u00b7 <b class="m' + c.mult + '">' + multName(c.mult) + '</b>') + (c.reverse ? ' <b class="rev">Reversed</b>' : '') + (c.bomb ? ' <b class="bombt">Bomb</b>' : '') + '</span>' +
+  const top = '<div class="fb-top"><span class="fb-round">' + (c.sudden ? 'Sudden death \u00b7 <b class="m3">Triple</b>' : c.final ? 'Round ' + (S.feud.rounds + 1) + ' \u00b7 The final \u00b7 <b class="m3">Triple</b>' : 'Round ' + g.round + ' of ' + S.feud.rounds + ' \u00b7 <b class="m' + c.mult + '">' + multName(c.mult) + '</b>') + (c.reverse ? ' <b class="rev">Reversed</b>' : '') + (c.bomb ? ' <b class="bombt">Bomb</b>' : '') + '</span>' +
     (fDanger() ? ' <b class="dangert">' + (c.stage === 'steal' ? 'Steal!' : 'One strike left') + '</b>' : '') +
     '<span class="fb-bank"><small>Bank</small>' + fmt(c.bank) + '</span>' + xsHtml(c.strikes, fStrikeLimit(c)) + '</div>';
   const clickable = g.phase === 'round' && !['choose', 'lock', 'rvote'].includes(c.stage);
@@ -5577,7 +5676,8 @@ A.fEdit = () => { S.ui.overlay = { type: 'feudEdit' }; render(); };
 function ovFeudEdit() {
   const qs = S.feud.questions, used = S.fg.used;
   return '<div class="sheet fedit" role="dialog" aria-label="Survey questions"><div class="act-head"><h2>Survey questions</h2><button class="btn primary" data-act="closeOverlay">Done</button></div>' +
-    '<p class="help">Points are how many people out of 100 gave that answer. The board sorts them for you. Up to 8 answers each. Each round uses the next question that hasn\u2019t been played. ' + qs.filter(q => q.draft).length + ' of these are drafts to replace with your own.</p>' +
+    '<p class="help">Points are how many people out of 100 gave that answer. The board sorts them for you. Up to 8 answers each. Each round uses your next unplayed question, then the question bank, then the drafts. ' + qs.filter(q => q.draft).length + ' of these are drafts.</p>' +
+    '<div class="row"><button class="btn primary" data-act="fBank">Question bank (' + FEUD_BANK.length + ' Family Feud questions)</button></div>' +
     '<div class="fq-list">' + qs.map((q, n) => {
       const sum = q.ans.reduce((t, x) => t + (x.a.trim() ? x.n : 0), 0);
       return '<div class="fq-card' + (used[q.id] ? ' played' : '') + '"><div class="fq-head"><span class="fq-num">' + (n + 1) + '</span><input class="input" data-fq="' + q.id + '" value="' + esc(q.q) + '" placeholder="Name something\u2026" aria-label="Question ' + (n + 1) + '">' +
@@ -5588,6 +5688,32 @@ function ovFeudEdit() {
     '<div class="row"><button class="btn" data-act="fAddQ">+ Add a survey question</button><button class="btn ghost" data-act="fResetPlayed" data-confirm="Click again: mark all unplayed">Mark all unplayed</button></div></div>';
 }
 const fQ = id => S.feud.questions.find(q => q.id === id);
+A.fBank = () => { S.ui.overlay = { type: 'feudBank', f: 'all' }; render(); };
+A.fBankF = d => { if (S.ui.overlay) S.ui.overlay.f = d.f; renderOverlay(); };
+const fBankCopy = i => ({ id: uid(), q: FEUD_BANK[i][0], ans: FEUD_BANK[i][1].map(([a, n]) => ({ a, n })), draft: false });
+A.fBankAdd = d => { const i = +d.i; if (!FEUD_BANK[i] || fInList(i)) return; S.feud.questions.push(fBankCopy(i)); save(); renderOverlay(); };
+A.fBankRandom = () => {
+  const free = FEUD_BANK.map((b, i) => i).filter(i => !fInList(i));
+  for (let k = free.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [free[k], free[j]] = [free[j], free[k]]; }
+  free.slice(0, 10).forEach(i => S.feud.questions.push(fBankCopy(i))); save(); renderOverlay();
+};
+A.fBankAll = () => { FEUD_BANK.forEach((b, i) => { if (!fInList(i)) S.feud.questions.push(fBankCopy(i)); }); save(); renderOverlay(); };
+function ovFeudBank() {
+  const f = (S.ui.overlay && S.ui.overlay.f) || 'all', nTv = FEUD_BANK.filter(b => b[2]).length;
+  const list = FEUD_BANK.map((b, i) => [b, i]).filter(([b]) => f === 'all' || (f === 'tv' ? b[2] : !b[2]));
+  const tabs = [['all', 'All (' + FEUD_BANK.length + ')'], ['tv', 'From the show (' + nTv + ')'], ['style', 'Show-style (' + (FEUD_BANK.length - nTv) + ')']];
+  return '<div class="sheet fedit fbank" role="dialog" aria-label="Question bank"><div class="act-head"><h2>Question bank</h2><div class="row"><button class="btn" data-act="fEdit">My questions (' + S.feud.questions.length + ')</button><button class="btn primary" data-act="closeOverlay">Done</button></div></div>' +
+    '<p class="help">' + nTv + ' of these are real boards from Family Feud episodes, with the real survey points. The other ' + (FEUD_BANK.length - nTv) + ' are written in the show\u2019s style. Add the ones you like to your list. You don\u2019t have to: when your own questions run out, the game picks unplayed ones from here by itself, with big boards early and small ones for the triple rounds. Heads up: the answers show on this screen.</p>' +
+    '<div class="row fbank-bar">' + tabs.map(([k, l]) => '<button class="btn' + (f === k ? ' primary' : ' ghost') + '" data-act="fBankF" data-f="' + k + '">' + l + '</button>').join('') +
+      '<span class="fbank-gap"></span><button class="btn" data-act="fBankRandom">Add 10 random</button><button class="btn" data-act="fBankAll" data-confirm="Click again: add all ' + FEUD_BANK.length + '">Add all</button></div>' +
+    '<div class="fq-list">' + list.map(([b, i]) => {
+      const added = fInList(i);
+      return '<div class="fq-card fbq' + (added ? ' added' : '') + '"><div class="fq-head"><span class="fq-num">' + (i + 1) + '</span><span class="fbq-q">' + esc(b[0]) + '</span>' +
+        (b[2] ? '<span class="flag tv">On TV \u00b7 ' + esc(b[2]) + '</span>' : '<span class="flag frozen">Show-style</span>') +
+        (added ? '<span class="flag life">Added</span>' : '<button class="mini" data-act="fBankAdd" data-i="' + i + '">Add</button>') + '</div>' +
+        '<p class="fbq-a">' + b[1].map(([a, n]) => esc(a) + ' <b>' + n + '</b>').join(' \u00b7 ') + '</p></div>';
+    }).join('') + '</div></div>';
+}
 A.fAddQ = () => { S.feud.questions.push({ id: uid(), q: '', ans: [{ a: '', n: 0 }, { a: '', n: 0 }, { a: '', n: 0 }, { a: '', n: 0 }], draft: false }); save(); renderOverlay(); const ins = document.querySelectorAll('[data-fq]'); if (ins.length) ins[ins.length - 1].focus(); };
 A.fDelQ = d => { S.feud.questions = S.feud.questions.filter(q => q.id !== d.id); save(); renderOverlay(); };
 A.fAddA = d => { const q = fQ(d.id); if (!q || q.ans.length >= FEUD_MAX) return; q.ans.push({ a: '', n: 0 }); save(); renderOverlay(); };
@@ -5605,7 +5731,7 @@ function feudSetupHtml() {
         '<input type="color" data-ftcolor="' + t.id + '" value="' + safeColor(t.color) + '" aria-label="Team ' + t.id + ' color">' +
         '<div class="fteam-ps">' + S.players.map(p => teamOf(p.id) === t.id ? '<span class="ts-player">' + avatar(p, 'sm') + esc(p.name) + '</span>' : '').join('') + '</div></div>').join('') + '</div>' +
       '<div class="row" style="margin-top:10px">' + S.players.map(p => '<label class="fteam-pick">' + avatar(p, 'sm') + esc(p.name) + '<select class="input" data-fteam="' + p.id + '">' + F.teams.map(t => '<option value="' + t.id + '"' + (teamOf(p.id) === t.id ? ' selected' : '') + '>' + esc(t.name) + '</option>').join('') + '</select></label>').join('') + '</div>' : '<p class="help">Everyone plays for themselves. Two players face off each round, and anyone else can buzz in to steal.</p>') +
-    '<div class="grid2" style="margin-top:14px"><label class="field">Rounds per game<input class="input" id="ft-rounds" inputmode="numeric" value="' + F.rounds + '"><span class="help">The last round is triple points and the ' + (Math.ceil((F.rounds - 1) / 3) > 1 ? Math.ceil((F.rounds - 1) / 3) + ' rounds' : 'round') + ' before it double. The show uses 4. A tie goes to sudden death.</span></label>' +
+    '<div class="grid2" style="margin-top:14px"><label class="field">Rounds per game<input class="input" id="ft-rounds" inputmode="numeric" value="' + F.rounds + '"><span class="help">The last round is triple points and the ' + (Math.ceil((F.rounds - 1) / 3) > 1 ? Math.ceil((F.rounds - 1) / 3) + ' rounds' : 'round') + ' before it double. The real show plays 4.' + (fRemix() && F.mode === 'teams' ? ' After that, the winning team splits up for the free-for-all final: round ' + (F.rounds + 1) + '.' : '') + ' A tie goes to sudden death.</span></label>' +
     (FEUD_EXTRAS ? '<label class="field">Survey the Room questions, one per line<textarea class="input" id="ft-prompts" rows="6">' + esc(F.prompts.join('\n')) + '</textarea><span class="help">Each one finishes \u201cWho here is most likely to\u2026\u201d</span></label>' : '') + '</div>' +
     '<div class="row" style="margin-top:10px"><button class="btn" data-act="fEdit">Edit survey questions (' + F.questions.length + ')</button><button class="btn ghost" data-act="fNewGame" data-confirm="Click again: restart the feud">Restart the feud</button></div></section>';
 }
@@ -5637,7 +5763,7 @@ function fPointsLine(n) {
 function ovFRules() {
   const n = S.feud.rounds, teams = S.feud.mode === 'teams';
   return '<div class="sheet rules" role="dialog" aria-label="Rules"><h2>How Vibe and Feud works</h2>' +
-    '<section><h3>The goal</h3><ul><li>' + (teams ? 'Two teams' : 'Everyone for themselves') + '. Score the most points in ' + n + ' rounds.</li><li>Every question was asked to 100 people. The answers are hidden on the board, most popular at #1. Points = how many people said it.</li></ul></section>' +
+    '<section><h3>The goal</h3><ul><li>' + (teams ? 'Two teams' : 'Everyone for themselves') + '. Score the most points in ' + n + ' rounds' + (teams && FEUD_REMIX ? ', then round ' + (n + 1) + ' is the surprise free-for-all final' : '') + '.</li><li>Every question was asked to 100 people. The answers are hidden on the board, most popular at #1. Points = how many people said it.</li></ul></section>' +
     '<section><h3>A round</h3><ol class="howto">' +
       '<li><b>Face-off:</b> one player from each ' + (teams ? 'team' : 'side') + ' buzzes in. The #1 answer wins it right away. If not, the other player answers, and the higher answer wins. Both miss: ' + (teams ? 'the next pair steps up.' : 'face off again.') + '</li>' +
       '<li><b>Play or pass:</b> the face-off winner plays the board or passes it to the other side.</li>' +
@@ -5650,7 +5776,7 @@ function ovFRules() {
       (teams ? '<li><b>Handicap shop:</b> the team that wins a round can spend its points on one handicap for the other team next round: ' + HCAPS.map(h => h.name + ' (' + fmt(h.cost) + ')').join(', ') + '.</li>' : '') +
       '<li><b>Power-up wheel:</b> every 2 rounds it picks one random player: Secret peek, Strike eraser, Face-off pass, or +200 personal points. Power-ups wait out sudden death.</li>' +
       (teams ? '<li><b>Betrayal:</b> once a game, any player can secretly betray their team on their phone before a team takes the board. If the other team wins that round, the traitor gets the bank as personal points. Who did it is revealed at the end of the round.</li>' +
-        '<li><b>The surprise final:</b> the winning team splits up for one free-for-all round, triple points. Personal points are each player\u2019s head start. Highest score is the champion.</li>' : '') +
+        '<li><b>The surprise final (round ' + (n + 1) + '):</b> after ' + n + ' team rounds, the winning team splits up for one free-for-all round, triple points. Personal points are each player\u2019s head start. Highest score is the champion.</li>' : '') +
       '</ul></section>' : '') +
     '<section><h3>Host tools</h3><ul><li>Click a hidden answer to reveal it. <b>Strike</b> marks a wrong answer.</li><li><b>Undo</b> reverses the last step. <b>\u2212100 / +100</b> fixes a score.</li><li><b>Edit surveys</b> writes your own questions and answers.</li></ul></section>' +
     '<div class="row end"><button class="btn primary" data-act="closeOverlay">Got it</button></div></div>';
