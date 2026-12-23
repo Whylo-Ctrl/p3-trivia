@@ -1887,6 +1887,55 @@ body.fib .ts-presents{color:#fff0f7}
 .mode-doors.to-fib .md-logo{background:none;box-shadow:none;padding:0}
 body.xg.fib #buzzer,body.xg.fib .bzx{background:transparent}
 
+/* ===== the mix logo: chalkboard + comic burst + 50s chrome + lab ===== */
+.mind-logo.lab2.mix.lg{font-size:clamp(58px,7.6vw,110px)}
+.mind-logo.lab2.mix.md{font-size:clamp(46px,5vw,72px)}
+.l2-core.mx{padding:0 .5em .3em;isolation:isolate}
+.mx-board{position:absolute;z-index:-3;left:-.15em;right:-.15em;top:1.1em;bottom:-.05em;border-radius:.12em;transform:rotate(-1.2deg);
+  background:radial-gradient(60% 50% at 30% 40%,rgba(255,255,255,.08),transparent 70%),radial-gradient(40% 40% at 80% 70%,rgba(255,255,255,.06),transparent 70%),linear-gradient(180deg,#24463a,#173226);
+  border:.11em solid #8a5a2b;box-shadow:inset 0 0 0 .03em #5a3415,inset 0 0 .6em rgba(0,0,0,.6),0 .1em 0 #3a2209,0 .25em .6em rgba(0,0,0,.55)}
+.mx-board::after{content:'';position:absolute;left:8%;right:8%;bottom:-.16em;height:.08em;background:linear-gradient(180deg,#a8743d,#6a4318);border-radius:.03em}
+.mx-board .ch{position:absolute;font-style:normal;font-family:var(--f-script);font-size:.17em;color:rgba(255,255,255,.62);text-shadow:0 0 1px #fff,.5px .5px 0 rgba(255,255,255,.35);white-space:nowrap}
+.mx-board .c1{left:5%;top:6%;transform:rotate(-6deg)}
+.mx-board .c2{right:5%;top:9%;transform:rotate(5deg)}
+.mx-board .c3{left:4%;bottom:30%;transform:rotate(4deg);font-size:.2em}
+.mx-board .c4{right:5%;bottom:5%;transform:rotate(-4deg)}
+.mx-board .c5{left:6%;bottom:6%;font-size:.16em;transform:rotate(-3deg)}
+.mx-burst{position:absolute;z-index:-2;left:50%;top:1.85em;width:2.9em;height:1.75em;margin-left:-1.45em}
+.mx-burst em{position:absolute;inset:0;display:block}
+.mx-burst .b0{background:#141414;transform:scale(1.06)}
+.mx-burst .b1{background:radial-gradient(circle,rgba(200,40,0,.35) 0 .03em,transparent .035em) 0 0/.11em .11em,#ffd23a;animation:mxPulse 1.6s ease-in-out infinite}
+.mx-burst .b2{background:#ff3b3b;transform:scale(.56) rotate(9deg);opacity:.9}
+@keyframes mxPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04) rotate(2deg)}}
+.mx-ray{position:absolute;z-index:3;left:-1.15em;top:.74em;width:1.55em;transform:rotate(-8deg);filter:drop-shadow(0 .04em .06em rgba(0,0,0,.6))}
+.mx-ray svg{display:block;width:100%;height:auto;overflow:visible}
+.mx-beam{stroke-dasharray:18 8;animation:mxBeam .35s linear infinite}
+@keyframes mxBeam{to{stroke-dashoffset:-26}}
+.mx-mega{position:relative;display:grid;font-family:'Bungee',sans-serif;font-size:.62em;letter-spacing:.01em;transform:skew(-10deg) rotate(-3deg);white-space:nowrap;margin-top:.02em}
+.mx-mega>span,.mx-match>span{grid-area:1/1}
+.mx-mega .b{color:#b3002d;-webkit-text-stroke:.16em #141414;text-shadow:.05em .07em 0 #141414,.09em .12em 0 #b3002d,.12em .16em 0 #141414}
+.mx-mega .f{background-image:linear-gradient(180deg,#ffffff 0%,#e3ecf5 34%,#8798ab 49%,#fbfdff 53%,#bccad8 78%,#eef4fa 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:.012em #fff}
+.mx-match{position:relative;display:grid;font-family:'Titan One',sans-serif;font-size:.56em;transform:rotate(-5deg);margin-top:-.02em;white-space:nowrap}
+.mx-match .b{color:#141414;-webkit-text-stroke:.14em #141414;text-shadow:.07em .08em 0 #ff3b3b,.1em .12em 0 #141414}
+.mx-match .f{color:#ffe14a;text-shadow:0 -.03em 0 #fff6b0}
+.mx-extra{position:relative;font-family:var(--f-script);font-size:.64em;line-height:1.05;color:#f6f6ee;margin:.02em 0 -.02em;transform:rotate(-3deg);text-shadow:0 0 1px #fff,1px 1px 0 rgba(255,255,255,.45),-1px 0 0 rgba(255,255,255,.3),0 .05em .2em rgba(0,0,0,.4)}
+.mx-extra::after{content:'';position:absolute;left:6%;right:4%;bottom:.02em;height:.06em;border-radius:50%;border-bottom:.035em solid rgba(255,255,255,.65);transform:rotate(1.5deg)}
+.l2-core.mx .l2-crt{position:relative;z-index:1}
+.l2-core.mx .l2-great{z-index:4}
+.mx-pow{position:absolute;z-index:5;right:-.15em;top:1.55em;font-family:'Bungee',sans-serif;font-size:.24em;color:#ff3b3b;background:#ffe14a;padding:.35em .55em;clip-path:polygon(50% 0,61% 22%,86% 8%,78% 34%,100% 42%,80% 58%,96% 82%,68% 74%,60% 100%,46% 78%,22% 96%,26% 70%,0 66%,20% 48%,4% 22%,32% 26%);transform:rotate(12deg);text-shadow:.04em .04em 0 #141414;animation:mxPow 2.2s ease-in-out infinite}
+@keyframes mxPow{0%,100%{transform:rotate(12deg) scale(1)}50%{transform:rotate(4deg) scale(1.12)}}
+.mx-bolt{position:absolute;z-index:5;font-style:normal;font-size:.36em;filter:drop-shadow(0 0 .1em rgba(255,225,74,.9));animation:labBlink 1.1s steps(1) infinite}
+.mx-bolt.z1{left:.1em;top:2.1em;transform:rotate(-20deg)}
+.mx-bolt.z2{right:.1em;bottom:1.5em;transform:rotate(25deg);animation-delay:.55s}
+.mx-star{position:absolute;z-index:5;font-style:normal;font-size:.26em;color:#fff;text-shadow:0 0 .3em #2de2ff;animation:labBlink 1.7s steps(1) infinite}
+.mx-star.s1{left:.6em;top:1.35em}.mx-star.s2{right:1.1em;top:3.6em;animation-delay:.8s}
+.hs-pre-sign .mind-logo.lab2.mix{font-size:clamp(40px,4.6vw,64px)}
+.mode-doors.to-mind .md-logo{padding:18px 26px 16px}
+.mind-logo.lab2.door{display:inline-flex;align-items:center;gap:16px;font-size:30px}
+.mind-logo.lab2.door .ml-brain{width:84px;flex:none}
+.mind-logo.lab2.door .ml-sm{font-size:34px;white-space:nowrap}
+.fib-logo em,.mind-logo em{font-style:normal}
+
 </style></head><body>
 
 <div class="lights" aria-hidden="true"><i class="beam l"></i><i class="beam r"></i></div>
@@ -7320,15 +7369,15 @@ const MIND_BRAIN_SVG = '<svg class="brain-svg" viewBox="0 0 120 104" aria-hidden
 const MARTINI_SVG = '<svg viewBox="0 0 64 90" aria-hidden="true"><path d="M6 8h52L32 40z" fill="rgba(255,60,140,.18)" stroke="#ff7ab6" stroke-width="3.5" stroke-linejoin="round"/><path d="M32 40v36M18 82h28" stroke="#ff7ab6" stroke-width="3.5" stroke-linecap="round"/><circle cx="38" cy="20" r="5" fill="#b6ff3a" stroke="#ff7ab6" stroke-width="2"/><path d="M38 20 L52 2" stroke="#ffd24a" stroke-width="2.5" stroke-linecap="round"/></svg>';
 function fibSignHtml(size) {
   size = size || 'md';
-  if (size === 'sm') return '<span class="fib-logo lounge sm" role="img" aria-label="The Lying Sluts"><span class="fl-lying" aria-hidden="true">Lying</span><span class="fl-sluts" aria-hidden="true"><span class="fl-f">Sluts</span></span><i class="fl-lips" aria-hidden="true">' + LIPS_SVG + '</i></span>';
+  if (size === 'sm') return '<span class="fib-logo lounge sm" role="img" aria-label="The Lying Sluts"><span class="fl-lying" aria-hidden="true">Lying</span><span class="fl-sluts" aria-hidden="true"><span class="fl-f">Sluts</span></span><em class="fl-lips" aria-hidden="true">' + LIPS_SVG + '</em></span>';
   return '<span class="fib-logo lounge ' + size + '" role="img" aria-label="The Lying Sluts">' +
-    '<i class="fl-screw a"></i><i class="fl-screw b"></i><i class="fl-screw c"></i><i class="fl-screw d"></i>' +
+    '<em class="fl-screw a"></em><em class="fl-screw b"></em><em class="fl-screw c"></em><em class="fl-screw d"></em>' +
     '<span class="fl-plaque" aria-hidden="true">Members only</span>' +
     '<span class="fl-the" aria-hidden="true">The</span>' +
     '<span class="fl-lying" aria-hidden="true">Lying</span>' +
     '<span class="fl-sluts" aria-hidden="true"><span class="fl-b">Sluts</span><span class="fl-f">Sluts</span></span>' +
     '<span class="fl-est" aria-hidden="true">a secret lounge \u00b7 open late</span>' +
-    '<i class="fl-lips" aria-hidden="true">' + LIPS_SVG + '</i><i class="fl-tini" aria-hidden="true">' + MARTINI_SVG + '</i></span>';
+    '<em class="fl-lips" aria-hidden="true">' + LIPS_SVG + '</em><em class="fl-tini" aria-hidden="true">' + MARTINI_SVG + '</em></span>';
 }
 const LAB_FLASK = c => '<svg class="lab-flask" viewBox="0 0 64 96" aria-hidden="true"><path d="M24 4h16v4h-3v24l21 46a9 9 0 0 1-8 13H14a9 9 0 0 1-8-13l21-46V8h-3z" fill="rgba(210,250,255,.16)" stroke="#e8fbff" stroke-width="3" stroke-linejoin="round"/><path d="M16 60h32l9.5 19.5a6 6 0 0 1-5.4 8.5H11.9a6 6 0 0 1-5.4-8.5z" fill="' + c + '"/><circle class="lb lb1" cx="24" cy="78" r="3.2" fill="#fff" opacity=".8"/><circle class="lb lb2" cx="36" cy="80" r="2.4" fill="#fff" opacity=".8"/><circle class="lb lb3" cx="30" cy="74" r="2" fill="#fff" opacity=".8"/><path d="M27 12v20" stroke="#fff" stroke-width="2" opacity=".5"/></svg>';
 const LAB_TUBES = '<svg class="lab-tubes" viewBox="0 0 70 96" aria-hidden="true"><rect x="4" y="54" width="62" height="10" rx="3" fill="#8fa9ad" stroke="#203136" stroke-width="2.5"/>' +
@@ -7336,8 +7385,8 @@ const LAB_TUBES = '<svg class="lab-tubes" viewBox="0 0 70 96" aria-hidden="true"
   '<rect x="4" y="80" width="62" height="10" rx="3" fill="#8fa9ad" stroke="#203136" stroke-width="2.5"/></svg>';
 // your logo, on the lab's big computer screen
 function labMonHtml(cls) {
-  return '<span class="lab-mon ' + (cls || '') + '"><span class="lab-ant" aria-hidden="true"></span><span class="lab-screen"><span class="ml-img"></span><i class="lab-scan" aria-hidden="true"></i></span>' +
-    (cls === 'mini' ? '' : '<span class="lab-panel" aria-hidden="true"><span class="lab-leds"><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="lab-knobs"><i></i><i></i></span></span>') + '</span>';
+  return '<span class="lab-mon ' + (cls || '') + '"><span class="lab-ant" aria-hidden="true"></span><span class="lab-screen"><span class="ml-img"></span><em class="lab-scan" aria-hidden="true"></em></span>' +
+    (cls === 'mini' ? '' : '<span class="lab-panel" aria-hidden="true"><span class="lab-leds"><i></em><i></em><i></em><i></em><i></em><i></em></span><span class="lab-knobs"><i></em><i></em></span></span>') + '</span>';
 }
 // the lab logo: a brain in a bell jar with sparking electrodes, chunky cartoon letters
 const LAB_JAR = () => '<svg class="l2-jarsvg" viewBox="0 0 160 160" aria-hidden="true">' +
@@ -7350,18 +7399,32 @@ const LAB_JAR = () => '<svg class="l2-jarsvg" viewBox="0 0 160 160" aria-hidden=
   '<rect x="54" y="4" width="52" height="16" rx="5" fill="#cddbdd" stroke="#1c2c31" stroke-width="3.5"/><rect x="62" y="9" width="36" height="5" rx="2" fill="#1c2c31"/>' +
   '<rect x="16" y="136" width="128" height="20" rx="5" fill="#cddbdd" stroke="#1c2c31" stroke-width="3.5"/><circle class="l2-led" cx="36" cy="146" r="4.5" fill="#ff3b3b" stroke="#1c2c31" stroke-width="1.5"/><circle class="l2-led d2" cx="52" cy="146" r="4.5" fill="#3ddc84" stroke="#1c2c31" stroke-width="1.5"/><circle class="l2-led d3" cx="68" cy="146" r="4.5" fill="#2de2ff" stroke="#1c2c31" stroke-width="1.5"/><rect x="94" y="141" width="38" height="10" rx="2" fill="#0d181b"/><rect class="l2-meter" x="96" y="143" width="20" height="6" rx="1" fill="#b6ff3a"/>' +
   '<polyline class="l2-spark" points="66,50 74,56 68,60 78,66" fill="none" stroke="#ffe14a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><polyline class="l2-spark s2" points="94,50 86,56 92,60 82,66" fill="none" stroke="#ffe14a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+// the comic burst behind the title: a jagged star, worked out once
+const MX_BURST = (() => { const pts = []; for (let k = 0; k < 28; k++) { const a = (k / 28) * Math.PI * 2, r = k % 2 ? 0.66 + (k % 3) * 0.05 : 1; pts.push((50 + 50 * r * Math.cos(a)).toFixed(1) + '% ' + (50 + 50 * r * Math.sin(a)).toFixed(1) + '%'); } return 'polygon(' + pts.join(',') + ')'; })();
+const RAY_GUN = '<svg class="mx-raysvg" viewBox="0 0 220 70" aria-hidden="true">' +
+  '<polyline class="mx-beam" points="112,30 132,20 150,40 168,18 186,42 204,22 220,32" fill="none" stroke="#7ff3ff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><polyline class="mx-beam" points="112,30 132,20 150,40 168,18 186,42 204,22 220,32" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' +
+  '<path d="M30 40 L18 64 L36 64 L46 42 Z" fill="#5a6d78" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"/>' +
+  '<path d="M10 30 C10 16 36 10 62 14 L92 20 L92 40 L62 46 C36 50 10 44 10 30 Z" fill="#ff3b3b" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"/>' +
+  '<path d="M26 16 L18 4 L44 12 Z M26 44 L18 58 L44 48 Z" fill="#ffd23a" stroke="#141414" stroke-width="3" stroke-linejoin="round"/>' +
+  '<ellipse cx="98" cy="30" rx="6" ry="13" fill="#cfe3ea" stroke="#141414" stroke-width="3"/><ellipse cx="108" cy="30" rx="5" ry="9" fill="#cfe3ea" stroke="#141414" stroke-width="3"/>' +
+  '<path d="M22 26 C34 20 50 20 64 22" stroke="#fff" stroke-width="4" fill="none" opacity=".6" stroke-linecap="round"/><circle cx="70" cy="30" r="5" fill="#2de2ff" stroke="#141414" stroke-width="2"/></svg>';
 function mindSignHtml(size) {
   size = size || 'md';
   const lab = 'The Great Mega Mind Matching Extravaganza of Two Idiots and One Brain';
-  if (size === 'sm') return '<span class="mind-logo lab2 sm" role="img" aria-label="' + lab + '"><i class="l2-jar">' + LAB_JAR() + '</i><span class="ml-sm">Two Idiots <b>One Brain</b></span></span>';
-  return '<span class="mind-logo lab2 ' + size + '" role="img" aria-label="' + lab + '">' + (size === 'lg' ? LAB_FLASK('#b6ff3a') : '') +
-    '<span class="l2-core" aria-hidden="true"><span class="l2-head"><i class="l2-orbit o1"></i><i class="l2-orbit o2"></i><i class="l2-jar">' + LAB_JAR() + '</i></span>' +
-    '<span class="l2-great">The Great</span>' +
-    '<span class="l2-mega"><span class="l2-b">Mega Mind</span><span class="l2-f">Mega Mind</span></span>' +
-    '<span class="l2-match">Matching<i class="dr d1"></i><i class="dr d2"></i><i class="dr d3"></i><i class="dr d4"></i></span>' +
-    '<span class="l2-extra"><i class="rv a"></i><i class="rv b"></i><i class="rv c"></i><i class="rv d"></i>Extravaganza</span>' +
-    '<span class="l2-crt"><span>of Two Idiots and One Brain</span></span></span>' +
-    (size === 'lg' ? LAB_TUBES : '') + '</span>';
+  if (size === 'door') return '<span class="mind-logo lab2 door" role="img" aria-label="' + lab + '"><em class="ml-brain">' + MIND_BRAIN_SVG + '</em><span class="ml-sm">Two Idiots <b>One Brain</b></span></span>';
+  if (size === 'sm') return '<span class="mind-logo lab2 sm" role="img" aria-label="' + lab + '"><em class="l2-jar">' + LAB_JAR() + '</em><span class="ml-sm">Two Idiots <b>One Brain</b></span></span>';
+  return '<span class="mind-logo lab2 mix ' + size + '" role="img" aria-label="' + lab + '">' + (size === 'lg' ? LAB_FLASK('#b6ff3a') : '') +
+    '<span class="l2-core mx" aria-hidden="true">' +
+      '<span class="mx-board"><em class="ch c1">2 idiots + 1 brain = ?</em><em class="ch c2">E = mc\u00b2 + pizza</em><em class="ch c3">IQ \u2248 3</em><em class="ch c4">\u221a(dumb)\u00b2 = dumb</em><em class="ch c5">\u03c0 \u2248 pie</em></span>' +
+      '<span class="mx-burst"><em class="b0" style="clip-path:' + MX_BURST + '"></em><em class="b1" style="clip-path:' + MX_BURST + '"></em><em class="b2" style="clip-path:' + MX_BURST + '"></em></span>' +
+      '<span class="l2-head"><em class="l2-orbit o1"></em><em class="l2-orbit o2"></em><em class="mx-ray">' + RAY_GUN + '</em><em class="l2-jar">' + LAB_JAR() + '</em></span>' +
+      '<span class="l2-great">The Great</span>' +
+      '<span class="mx-mega"><span class="b">Mega Mind</span><span class="f">Mega Mind</span></span>' +
+      '<span class="mx-match"><span class="b">Matching!</span><span class="f">Matching!</span></span>' +
+      '<span class="mx-extra">Extravaganza</span>' +
+      '<span class="l2-crt"><span>of Two Idiots and One Brain</span></span>' +
+      '<span class="mx-pow">POW!</span><em class="mx-bolt z1">\u26a1</em><em class="mx-bolt z2">\u26a1</em><em class="mx-star s1">\u2726</em><em class="mx-star s2">\u2726</em>' +
+    '</span>' + (size === 'lg' ? LAB_TUBES : '') + '</span>';
 }
 
 /* ======================= THE LYING SLUTS + TWO IDIOTS ONE BRAIN: the shared engine ======================= */
