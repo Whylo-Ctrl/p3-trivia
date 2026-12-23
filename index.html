@@ -8880,39 +8880,36 @@ function xOpenSnd(t) {
   noise(0.3, { ft: 'highpass', f: 3000, vol: 0.16, attack: 0.02 });
   tone(1568, 0.08, { at: 0.18, type: 'square', lp: 3200, vol: 0.045 });
 }
-/* --- the intro announcer for the games that aren't P3 Trivia: the announcer voice says the game's name,
-   then Whylo P's recording picks up at "Your host, Whylo P!" --- */
+/* --- the intro announcer for the games that aren't P3 Trivia: a calm British announcer voice says all of it
+   ("Welcome to ...", "Your host...", "Whylo P!"). P3 Trivia keeps Whylo P's own recording. --- */
 const GAME_SAY = {
   feud: 'The Official Unofficial Super Best Totally Awesome Extremely Amazing Ultra Mega Deluxe Vibe and Feud',
   fib: 'The Lying Sluts',
   mind: 'The Great Mega Mind Matching Extravaganza of Two Idiots and One Brain'
 };
-const welcomeLine = () => 'Welcome to ' + (GAME_SAY[S.settings.gameType] || 'the show') + '!';
-// how long the announcer takes to say it, roughly
-const welcomeDur = () => 0.9 + welcomeLine().split(/\s+/).length * 0.3;
-function welcomeIntro(T) {
+const welcomeLine = () => 'Welcome to ' + (GAME_SAY[S.settings.gameType] || 'the show') + '.';
+const welcomeDur = () => 1.1 + welcomeLine().split(/\s+/).length * 0.34;
+// a British voice: the best male UK English voice the device has, then any UK voice, then any English voice
+function britVoice() {
   const ss = window.speechSynthesis;
-  try {
-    if (ss) {
-      ss.cancel();
-      const u = new SpeechSynthesisUtterance(welcomeLine()), v = voiceFor('host', []);
-      if (v) u.voice = v;
-      u.rate = CAST.host.rate; u.pitch = CAST.host.pitch; u.volume = 1;
-      hostTimers.push(setTimeout(() => { if (screen === 'host') ss.speak(u); }, 200));
-    }
-  } catch (e) { /* no browser voice here: the recording still plays */ }
-  let waited = 0, started = false;
-  const go = () => {
-    if (started || screen !== 'host') return;
-    if (ss && ss.speaking && waited < 3000) { waited += 100; hostTimers.push(setTimeout(go, 100)); return; }
-    started = true;
-    const el = voice('intro');
-    if (!el) return;
-    const seek = () => { try { el.currentTime = T.cut; } catch (e) { /* not ready yet */ } };
-    seek();
-    if (el.readyState < 1) el.addEventListener('loadedmetadata', seek, { once: true });
-  };
-  hostTimers.push(setTimeout(go, T.pre * 1000));
+  if (!ss) return null;
+  const all = ss.getVoices(), uk = all.filter(v => /^en[-_]GB/i.test(v.lang) || /UK|British|United Kingdom/i.test(v.name));
+  const male = /Ryan|George|Daniel|Arthur|Oliver|Thomas|Harry|Alfie|Malcolm|UK English Male|\bMale\b/i;
+  return uk.find(v => male.test(v.name) && /Natural|Online|Neural|Premium|Enhanced/i.test(v.name)) || uk.find(v => male.test(v.name)) || uk[0] || englishVoices()[0] || null;
+}
+function britSay(text, delay) {
+  const ss = window.speechSynthesis;
+  if (!ss) return;
+  hostTimers.push(setTimeout(() => {
+    if (screen !== 'host') return;
+    try { const u = new SpeechSynthesisUtterance(text), v = britVoice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB'; u.rate = 0.98; u.pitch = 0.86; u.volume = 1; ss.speak(u); } catch (e) { /* no voice here */ }
+  }, Math.max(0, delay) * 1000));
+}
+function welcomeIntro(T) {
+  try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) { /* fine */ }
+  britSay(welcomeLine(), 0.2);
+  britSay('Your host...', T.your);
+  britSay('Whylo P!', T.name);
 }
 
 /* ---------- title screen and "Your host" intro ---------- */
@@ -8962,12 +8959,12 @@ function titleHtml(still) {
     '</div>';
 }
 function hostTimes() {
+  if (soundOn && S && S.settings.gameType !== 'trivia' && window.speechSynthesis) {
+    const pre = welcomeDur(), your = pre + 0.2, fig = your + 1.15, name = fig + 0.55;
+    return { voice: true, tts: true, your, fig, name, go: name + 1.7 };
+  }
   if (soundOn && hasVO('intro')) {
     const t = VO_TIME.intro;
-    if (S && S.settings.gameType !== 'trivia') {
-      const pre = welcomeDur(), cut = Math.max(0, t.your - 0.3), sh = x => pre + x - cut;
-      return { voice: true, pre, cut, your: sh(t.your), fig: sh(t.whylo), name: sh(t.p), go: sh(t.d) + 0.9 };
-    }
     return { voice: true, your: t.your, fig: t.whylo, name: t.p, go: t.d + 0.9 };
   }
   return { voice: false, your: 0.25, fig: 1.65, name: 2.45, go: 3.3 };
@@ -8997,8 +8994,8 @@ function hostSequence() {
   const T = hostTimes();
   if (T.voice) {
     const at = (s, fn) => hostTimers.push(setTimeout(fn, s * 1000));
-    const d = T.cut != null ? T.go - 0.9 : VO_TIME.intro.d;
-    duckMusic(0.2); if (T.cut != null) welcomeIntro(T); else voice('intro');
+    const d = T.tts ? T.go - 0.9 : VO_TIME.intro.d;
+    duckMusic(0.2); if (T.tts) welcomeIntro(T); else voice('intro');
     at(T.your, () => SFX.whoosh());
     at(T.fig, () => { SFX.hit(); flash('gold'); });
     at(T.name, () => { SFX.powerup(); burst(document.querySelector('.hs-name'), 60); });
