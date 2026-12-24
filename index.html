@@ -2155,6 +2155,166 @@ button.xh-head.on{opacity:1;box-shadow:0 0 0 3px #2a0a3d,0 5px 0 #2a0a3d,0 0 0 7
 .hd-ums{align-items:flex-end}
 .hd-hot.done .hd-card.up b{font-size:calc(var(--s)*.2)}
 
+/* ===== Uhhhhh.. What?: a group chat you're not in (navy, iMessage-ish bubbles, read receipts) ===== */
+.loop-logo{position:relative;display:inline-grid;font-size:clamp(44px,6vw,80px);line-height:1;padding:.3em .5em;isolation:isolate}
+.loop-logo.lg{font-size:clamp(48px,6.6vw,92px)}
+.ll-core{position:relative;display:grid;grid-template-columns:auto;gap:.12em;justify-items:start}
+.ll-gc{justify-self:center;display:inline-flex;align-items:center;gap:.4em;font-family:'Jost',sans-serif;font-weight:800;font-size:.2em;letter-spacing:.14em;color:#cfe0ff;background:rgba(10,18,48,.8);border:2px solid rgba(90,140,255,.5);border-radius:999px;padding:.35em 1em;margin-bottom:.4em}
+.ll-gc i{font-style:normal;font-weight:600;letter-spacing:.04em;color:#8fa3d6}
+.ll-dot{width:.6em;height:.6em;border-radius:50%;background:#39ff88;box-shadow:0 0 .6em #39ff88;animation:llBlink 1.6s infinite}
+@keyframes llBlink{50%{opacity:.35}}
+.ll-uh{position:relative;display:inline-flex;align-items:center;gap:.3em;padding:.22em .55em .26em;border-radius:.6em;background:#e9edf6;color:#0b1230;transform:rotate(-3deg);margin-left:.3em;box-shadow:0 .08em 0 #9aa7c7,0 .25em .6em rgba(0,0,0,.35)}
+.ll-uh::after{content:'';position:absolute;left:-.12em;bottom:-.02em;width:.42em;height:.36em;background:#e9edf6;clip-path:polygon(100% 0,100% 100%,0 100%);border-radius:0 0 0 .3em}
+.ll-uhw{font-family:'Jost',sans-serif;font-weight:800;font-style:italic;font-size:.7em;letter-spacing:.01em}
+.ll-typing{display:inline-flex;gap:.12em;padding:.18em .28em;border-radius:999px;background:#cfd6e8}
+.ll-typing i{width:.15em;height:.15em;border-radius:50%;background:#6b7aa3;animation:llType 1.2s infinite}
+.ll-typing i:nth-child(2){animation-delay:.15s}.ll-typing i:nth-child(3){animation-delay:.3s}
+@keyframes llType{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-.1em);opacity:1}}
+.ll-what{position:relative;justify-self:end;display:inline-block;padding:.08em .42em .2em;border-radius:.42em;background:linear-gradient(180deg,#5aa0ff,#2f7bff 55%,#1a5fe0);transform:rotate(2deg);margin-right:.1em;box-shadow:0 .07em 0 #0f3a99,0 .3em .8em rgba(0,0,0,.45),0 0 1.2em rgba(47,123,255,.45)}
+.ll-what::after{content:'';position:absolute;right:-.14em;bottom:-.02em;width:.4em;height:.34em;background:#1a5fe0;clip-path:polygon(0 0,100% 100%,0 100%);border-radius:0 0 .3em 0}
+.ll-what .b,.ll-what .f{font-family:'Shrikhand',cursive;font-size:1.3em;line-height:1.1}
+.ll-what .b{position:absolute;left:.32em;top:.06em;color:#0b1230;-webkit-text-stroke:.12em #0b1230;text-shadow:.04em .06em 0 #0b1230}
+.ll-what .f{position:relative;display:block;color:#fff}
+.ll-read{justify-self:end;font-style:normal;font-family:'Jost',sans-serif;font-weight:600;font-size:.17em;color:#8fa3d6;margin-right:.6em}
+.ll-face{position:absolute;width:1.05em;left:-.45em;bottom:.15em;z-index:2;animation:llTilt 2.6s ease-in-out infinite;transform-origin:50% 90%}
+.ll-face svg{width:100%;height:auto;display:block;filter:drop-shadow(0 .05em 0 rgba(11,18,48,.8))}
+@keyframes llTilt{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(8deg)}}
+.lf-eye{animation:llLook 3s ease-in-out infinite}
+@keyframes llLook{0%,45%,100%{transform:translate(0,0)}55%,90%{transform:translate(2px,1px)}}
+.lf-q{animation:llQ 1.4s ease-in-out infinite;transform-origin:104px 30px}
+@keyframes llQ{50%{transform:rotate(12deg)}}
+.ll-q{position:absolute;font-style:normal;font-family:'Shrikhand',cursive;color:#39ff88;font-size:.42em;text-shadow:0 .06em 0 #0b1230;animation:llFloat 2.6s ease-in-out infinite}
+.ll-q.q1{right:-.25em;top:.15em;transform:rotate(14deg)}
+.ll-q.q2{left:-.2em;top:.55em;color:#ff4fa3;animation-delay:.7s;font-size:.34em}
+.ll-q.q3{left:-.55em;top:1.9em;color:#ffd84a;animation-delay:1.3s;font-size:.3em}
+@keyframes llFloat{50%{translate:0 -.15em}}
+.loop-logo.sm{display:inline-flex;align-items:center;gap:6px;font-size:18px;padding:0}
+.ll-sm-a{font-family:'Jost',sans-serif;font-weight:800;font-style:italic;background:#e9edf6;color:#0b1230;border-radius:12px 12px 12px 3px;padding:3px 10px}
+.ll-sm-b{font-family:'Shrikhand',cursive;background:#2f7bff;color:#fff;border-radius:12px 12px 3px 12px;padding:1px 10px 3px}
+
+/* --- the title screen and the doors --- */
+html:has(body.loop){background-color:#060b1f}
+body.loop{background:radial-gradient(circle,rgba(140,170,255,.07) 2px,transparent 3px) 0 0/30px 30px,radial-gradient(1200px 760px at 50% 30%,#1b2d6e 0%,#0d1638 60%,#060b1f 100%) fixed}
+body.loop .lights,body.loop .valance{display:none}
+body.loop .title-screen{background:radial-gradient(circle at 10% 24%,rgba(47,123,255,.22) 0 80px,transparent 82px),radial-gradient(circle at 90% 74%,rgba(57,255,136,.14) 0 70px,transparent 72px),radial-gradient(circle at 84% 18%,rgba(255,79,163,.14) 0 46px,transparent 48px),radial-gradient(circle,rgba(140,170,255,.07) 2px,transparent 3px) 0 0/30px 30px,radial-gradient(1100px 720px at 50% 42%,rgba(40,70,170,.45),rgba(6,11,31,.95) 80%)}
+body.loop .ts-type{border-color:#2f7bff;background:rgba(8,14,40,.7)}
+body.loop .ts-type button[aria-pressed="true"]{background:linear-gradient(180deg,#7db4ff,#2f7bff);color:#fff;box-shadow:0 3px 0 #0f3a99}
+body.loop .ts-sub{color:#e6eeff;border-color:#39ff88}
+body.loop .ts-presents{text-shadow:0 0 4px #fff,0 0 12px #2f7bff,0 0 26px #39ff88}
+body.loop .ts-btn.primary{background:linear-gradient(180deg,#9cc6ff,#2f7bff 50%,#1a5fe0);border-color:#0f3a99;color:#fff;box-shadow:0 6px 0 #0b2a75,0 0 30px rgba(47,123,255,.35)}
+.mode-doors.to-loop i{background:radial-gradient(circle,rgba(140,170,255,.12) 2px,transparent 3px) 0 0/28px 28px,linear-gradient(180deg,#16255c,#070d26)}
+.mode-doors.to-loop .md-l{box-shadow:inset -6px 0 0 #2f7bff,12px 0 40px rgba(0,0,0,.6)}
+.mode-doors.to-loop .md-r{box-shadow:inset 6px 0 0 #2f7bff,-12px 0 40px rgba(0,0,0,.6)}
+.mode-doors.to-loop .md-logo{background:none;box-shadow:none;padding:10px 30px}
+.hs-pre-sign .loop-logo{font-size:clamp(44px,6vw,80px)}
+
+/* --- the TV --- */
+.xstage.loop{--xa:#2f7bff;--xb:#39ff88;--xg:rgba(47,123,255,.45);--xi:#f2f6ff;--xd:#a9b8e0;--xp:rgba(16,26,66,.9);--xp2:rgba(28,44,104,.92);--xl:rgba(90,140,255,.42);
+  background:radial-gradient(circle,rgba(140,170,255,.06) 2px,transparent 3px) 0 0/30px 30px,radial-gradient(circle at 5% 88%,rgba(47,123,255,.2) 0 100px,transparent 102px),radial-gradient(circle at 95% 16%,rgba(57,255,136,.1) 0 80px,transparent 82px),radial-gradient(1300px 760px at 50% 22%,#1b2d6e 0%,#0d1638 58%,#060b1f 100%)}
+.xstage.loop .xg-top{background:linear-gradient(180deg,#f4f7ff,#dfe6f6);border-bottom:3px solid #0b1230;color:#0b1230}
+.xstage.loop .xg-top .btn{background:#fff;border-color:#9aa7c7;color:#0b1230}
+.xstage.loop .xg-tag span{background:#2f7bff;border-color:#0b1230;color:#fff;font-family:'Jost',sans-serif;font-weight:800}
+.xstage.loop .xg-clock b{background:#0b1230}
+.xstage.loop .xg-strip{background:linear-gradient(180deg,#0f1a44,#070d26);border-top:3px solid #2f7bff}
+.xstage.loop .btn.primary{background:linear-gradient(180deg,#9cc6ff,#2f7bff 50%,#1a5fe0);color:#fff;border-color:#0b1230;box-shadow:0 5px 0 #0b2a75,0 0 22px rgba(47,123,255,.4)}
+.xstage.loop .xg-big,.xstage.loop .xg-h{font-family:'Shrikhand',cursive;color:#fff;text-shadow:0 4px 0 #0b1230,0 0 30px rgba(47,123,255,.6)}
+.xstage.loop .xg-kicker{color:#39ff88}
+.xrules.loop h3{color:#7db4ff}
+.lp-deal,.lp-ask,.lp-show,.lp-vote,.lp-hot,.lp-rev{display:grid;justify-items:center;gap:clamp(12px,2vh,20px);width:100%;max-width:1300px;margin:auto 0;text-align:center}
+.lp-cat{display:grid;gap:2px;padding:10px 30px 14px;border-radius:22px;background:#e9edf6;color:#0b1230;box-shadow:0 6px 0 #9aa7c7,0 14px 40px rgba(0,0,0,.4);transform:rotate(-1.5deg)}
+.lp-cat p{margin:0;font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:#4b5c8c}
+.lp-cat h2{margin:0;font-family:'Shrikhand',cursive;font-weight:400;font-size:clamp(30px,4vw,56px);line-height:1.1}
+.lp-phone{position:relative;width:90px;height:150px;border-radius:18px;background:#0b1230;border:5px solid #cfd6e8;box-shadow:0 0 0 3px #0b1230,0 0 40px rgba(47,123,255,.6);display:grid;place-items:center;animation:lpBuzz 1.2s infinite}
+.lp-phone i{position:absolute;top:8px;width:30px;height:5px;border-radius:3px;background:#3b4a7a}
+.lp-phone b{font-family:'Shrikhand',cursive;font-size:54px;color:#39ff88}
+@keyframes lpBuzz{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(-6deg)}78%{transform:rotate(6deg)}82%{transform:rotate(-6deg)}86%{transform:rotate(4deg)}}
+.lp-q{display:grid;gap:6px;max-width:1000px}
+.lp-q p{margin:0;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7db4ff;font-size:clamp(14px,1.4vw,18px)}
+.lp-q h2{margin:0;font-family:'Jost',sans-serif;font-weight:800;font-size:clamp(34px,4.6vw,66px);line-height:1.1;color:#fff;text-shadow:0 4px 0 #0b1230}
+.lp-q.sm h2{font-size:clamp(24px,3vw,40px)}
+.lp-typing{display:inline-flex;align-items:center;gap:12px;font-size:clamp(17px,1.8vw,22px);color:var(--xd);font-weight:700}
+.lp-dots{display:inline-flex;gap:6px;padding:12px 16px;border-radius:20px;background:#e9edf6}
+.lp-dots i{width:10px;height:10px;border-radius:50%;background:#6b7aa3;animation:llType 1.2s infinite}
+.lp-dots i:nth-child(2){animation-delay:.15s}.lp-dots i:nth-child(3){animation-delay:.3s}
+.lp-chat{display:grid;gap:12px;width:100%;max-width:900px}
+.lp-msg{display:flex;align-items:flex-end;gap:10px;justify-self:start;max-width:80%;animation:lpPop .4s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i)*.28s)}
+.lp-msg.r{justify-self:end;flex-direction:row-reverse}
+.xstage.same .lp-msg{animation:none}
+@keyframes lpPop{0%{opacity:0;transform:translateY(16px) scale(.8)}100%{opacity:1;transform:none}}
+.lp-bub{display:grid;text-align:left;padding:10px 18px 12px;border-radius:22px 22px 22px 6px;background:#e9edf6;color:#0b1230;box-shadow:0 4px 0 rgba(0,0,0,.35)}
+.lp-msg.r .lp-bub{border-radius:22px 22px 6px 22px;background:linear-gradient(180deg,#5aa0ff,#2f7bff);color:#fff;text-align:right}
+.lp-bub b{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--pc);filter:brightness(.8)}
+.lp-msg.r .lp-bub b{color:#dbe8ff;filter:none}
+.lp-bub span{font-weight:700;font-size:clamp(20px,2.2vw,30px);line-height:1.2;overflow-wrap:anywhere}
+.lp-none{color:var(--xd);font-size:20px}
+.lp-recap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;width:100%}
+.lp-rq{display:grid;gap:6px;align-content:start;padding:12px 14px;border-radius:18px;background:var(--xp);border:2px solid var(--xl);text-align:left}
+.lp-rq p{margin:0 0 4px;font-weight:800;color:#7db4ff;font-size:15px}
+.lp-rq span{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px}
+.lp-seats{display:flex;gap:clamp(30px,6vw,90px);justify-content:center}
+.lp-seat{display:grid;justify-items:center;gap:8px;padding:18px 30px;border-radius:26px;background:rgba(255,79,163,.12);border:3px solid #ff4fa3;box-shadow:0 0 50px rgba(255,79,163,.45);animation:lpHot 1s ease-in-out infinite alternate}
+@keyframes lpHot{to{box-shadow:0 0 80px rgba(255,120,60,.7)}}
+.lp-seat b{font-family:'Shrikhand',cursive;font-weight:400;font-size:clamp(26px,3vw,40px)}
+.lp-seat i{font-style:normal;font-weight:800;color:#ffb3d6}
+.lp-revrow{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(14px,2vw,30px);width:100%;align-items:start}
+.lp-bars{display:grid;gap:10px}
+.lp-bar{position:relative;display:flex;align-items:center;gap:12px;padding:8px 14px;border-radius:18px;background:var(--xp);border:2px solid var(--xl);text-align:left}
+.lp-bar>b{font-family:'Jost',sans-serif;font-weight:800;font-size:clamp(18px,1.9vw,24px);min-width:5em}
+.lp-vs{display:flex;flex-wrap:wrap;gap:4px;flex:1}
+.lp-bar.out{border-color:#ff4fa3;background:rgba(255,79,163,.16)}
+.lp-bar.out.caught{border-color:#39ff88;background:rgba(57,255,136,.12)}
+.lp-tag{font-style:normal;font-weight:800;font-size:13px;letter-spacing:.08em;color:#fff;background:#ff4fa3;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.lp-bar.caught .lp-tag{background:#16a34a}
+.lp-nob{font-size:30px;width:54px;text-align:center}
+.lp-side{display:grid;gap:12px}
+.lp-last,.lp-word{display:grid;justify-items:center;gap:8px;padding:14px;border-radius:20px;background:#e9edf6;color:#0b1230;box-shadow:0 6px 0 #9aa7c7}
+.lp-last .xg-kicker{color:#1a5fe0}
+.lp-last .xg-lead{color:#0b1230;font-size:18px}
+.lp-word p{margin:0;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:#4b5c8c}
+.lp-word h2{margin:0;font-family:'Shrikhand',cursive;font-weight:400;font-size:clamp(34px,4vw,58px);line-height:1.05}
+.lp-word i{font-style:normal;font-weight:700;color:#4b5c8c}
+.lp-opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.lp-opts span{padding:6px 14px;border-radius:999px;background:#fff;color:#0b1230;border:2px solid #9aa7c7;font-weight:800;font-size:16px}
+.lp-opts span.picked{background:#ffd84a;border-color:#0b1230}
+.lp-opts.res span{background:var(--xp);color:var(--xi);border-color:var(--xl)}
+.lp-opts.res span.win{background:#39ff88;color:#062b16;border-color:#fff}
+.lp-opts.res span.wrong{background:#ff4f6d;color:#fff;text-decoration:line-through}
+.lp-note{margin:0;font-weight:800;font-size:clamp(16px,1.6vw,20px)}
+@media (max-width:900px){.lp-revrow{grid-template-columns:1fr}}
+
+/* --- the phones --- */
+body.loop{--xa:#2f7bff;--xb:#39ff88;--xg:rgba(47,123,255,.45);--xd:#a9b8e0;--xp:rgba(16,26,66,.88);--xl:rgba(90,140,255,.42)}
+body.xg.loop .bz-top .sign{border-color:var(--xa)}
+.xl-word,.xl-out{display:grid;justify-items:center;gap:4px;text-align:center;padding:12px 16px;border-radius:20px;margin-bottom:10px}
+.xl-word{background:#e9edf6;color:#0b1230;box-shadow:0 5px 0 #9aa7c7}
+.xl-word i{font-style:normal;font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#4b5c8c}
+.xl-word b{font-family:'Shrikhand',cursive;font-weight:400;font-size:28px;line-height:1.1;overflow-wrap:anywhere}
+.xl-word.big b{font-size:40px}
+.xl-word p,.xl-out p{margin:0;font-size:15px}
+.xl-out{background:linear-gradient(180deg,#ff4fa3,#c2187a);color:#fff;box-shadow:0 5px 0 #6e0a44}
+.xl-out>b{font-family:'Shrikhand',cursive;font-weight:400;font-size:24px;line-height:1.1}
+.xl-out.big>b{font-size:32px}
+.xl-hint{margin-top:6px!important;font-weight:800;background:rgba(0,0,0,.25);border-radius:12px;padding:6px 10px}
+.xl-life{margin-top:6px;background:#fff!important;color:#c2187a!important;border-color:#6e0a44!important;font-size:14px}
+.xl-q{font-family:'Jost',sans-serif;font-weight:800;text-transform:none;letter-spacing:0;font-size:22px!important;line-height:1.2}
+.xl-chat{display:grid;gap:6px}
+.xl-chat p{margin:0;justify-self:start;max-width:85%;padding:8px 12px;border-radius:16px 16px 16px 4px;background:#e9edf6;color:#0b1230;font-weight:700}
+.xl-chat p.me{justify-self:end;border-radius:16px 16px 4px 16px;background:#2f7bff;color:#fff}
+.xl-chat p b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+.xl-vs{display:grid;gap:8px}
+.xl-v{appearance:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:rgba(255,255,255,.06);border:2px solid var(--xl);color:#fff;font:inherit;font-weight:800;font-size:18px;text-align:left}
+.xl-v.on{background:#2f7bff;border-color:#fff;box-shadow:0 0 18px rgba(47,123,255,.6)}
+.xl-v.nob.on{background:#ffd84a;color:#0b1230}
+.xl-shrug{font-size:24px;width:32px;text-align:center}
+.xl-hot{display:grid;gap:6px;text-align:center;padding:16px;border-radius:20px;background:linear-gradient(180deg,#ff8a2b,#ff4fa3);color:#fff;box-shadow:0 0 40px rgba(255,120,60,.6);margin-bottom:10px;animation:lpHot 1s ease-in-out infinite alternate}
+.xl-hot b{font-family:'Shrikhand',cursive;font-weight:400;font-size:28px}
+.xl-hot p{margin:0;font-weight:700}
+.xl-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.xl-o{appearance:none;cursor:pointer;padding:14px 8px;border-radius:14px;background:#e9edf6;color:#0b1230;border:3px solid #9aa7c7;font:inherit;font-weight:800;font-size:16px}
+.xl-o.on{background:#ffd84a;border-color:#0b1230}
+.xl-o[disabled]:not(.on){opacity:.5}
+.lp-pts li span:not(.av){text-align:left}
+
 </style></head><body>
 
 <div class="lights" aria-hidden="true"><i class="beam l"></i><i class="beam r"></i></div>
@@ -2496,6 +2656,7 @@ function musicStepAt(step, t) {
   if (S && isFib()) { fibStepAt(step, t); return; }
   if (S && isMind()) { mindStepAt(step, t); return; }
   if (S && isHead()) { headStepAt(step, t); return; }
+  if (S && isLoop()) { loopStepAt(step, t); return; }
   if (S && isFeud()) { feudStepAt(step, t); return; }
   const bar = Math.floor(step / 16) % PROG.length, s = step % 16, p = PROG[bar], next = PROG[(bar + 1) % PROG.length], d = musicGain;
   const swing = s % 4 === 2 ? STEP * 0.33 : 0, at = t + swing;
@@ -2513,7 +2674,7 @@ function musicStepAt(step, t) {
 }
 function musicTick() {
   if (!actx || !musicGain) return;
-  while (musicNext < actx.currentTime + 0.3) { musicStepAt(musicStep, musicNext); musicNext += musicTense ? STEP * 0.8 : S && isFeud() ? STEP * 0.86 : S && isFib() ? STEP * 1.1 : S && isMind() ? STEP * 0.9 : S && isHead() ? STEP * 0.84 : STEP; musicStep = (musicStep + 1) % (16 * PROG.length); }
+  while (musicNext < actx.currentTime + 0.3) { musicStepAt(musicStep, musicNext); musicNext += musicTense ? STEP * 0.8 : S && isFeud() ? STEP * 0.86 : S && isFib() ? STEP * 1.1 : S && isMind() ? STEP * 0.9 : S && isHead() ? STEP * 0.84 : S && isLoop() ? STEP * 1.05 : STEP; musicStep = (musicStep + 1) % (16 * PROG.length); }
 }
 function startMusic() {
   if (!musicOn || !soundOn || musicTimer || mode !== 'host' || document.hidden) return;
@@ -2888,7 +3049,7 @@ function normSettings(s) {
     roomCode: typeof s.roomCode === 'string' ? s.roomCode.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12) : '',
     avDone: Array.isArray(s.avDone) ? s.avDone.map(String).slice(0, 20) : [],
     voiceLines: s.voiceLines !== false,
-    gameType: ['feud', 'fib', 'mind', 'head'].includes(s.gameType) ? s.gameType : 'trivia',
+    gameType: ['feud', 'fib', 'mind', 'head', 'loop'].includes(s.gameType) ? s.gameType : 'trivia',
     vlMap: (() => {
       const out = {}, m = s.vlMap && typeof s.vlMap === 'object' ? s.vlMap : {};
       VL.forEach(c => { if (VL_EVENTS.some(e => e[0] === m[c.id]) && m[c.id] !== c.ev) out[c.id] = m[c.id]; });
@@ -2898,7 +3059,7 @@ function normSettings(s) {
 }
 function fromData(d) {
   d = d || {};
-  const st = { board: normBoard(d.board), players: normPlayers(d.players), settings: normSettings(d.settings), game: freshGame(), feud: normFeud(d.feud), fg: normFg(d.fg), fib: normX('fib', d.fib), mind: normX('mind', d.mind), head: normX('head', d.head), ui: { editing: false, overlay: null } };
+  const st = { board: normBoard(d.board), players: normPlayers(d.players), settings: normSettings(d.settings), game: freshGame(), feud: normFeud(d.feud), fg: normFg(d.fg), fib: normX('fib', d.fib), mind: normX('mind', d.mind), head: normX('head', d.head), loop: normX('loop', d.loop), ui: { editing: false, overlay: null } };
   // MD's new logo, zoomed in on the letters: swapped in once
   if (!st.settings.avDone.includes('md-logo-4')) {
     const md = st.players.find(p => /^(md|mdf1|mad ?dawgs?)$/i.test(p.name.trim())) || st.players.find(p => p.color.toLowerCase() === '#e8262d');
@@ -2933,7 +3094,7 @@ function load() {
   return fromData({});
 }
 function save() {
-  try { localStorage.setItem(KEY, JSON.stringify({ board: S.board, players: S.players, settings: S.settings, game: S.game, feud: S.feud, fg: S.fg, fib: S.fib, mind: S.mind, head: S.head })); } catch (e) { /* storage unavailable: game still works in memory */ }
+  try { localStorage.setItem(KEY, JSON.stringify({ board: S.board, players: S.players, settings: S.settings, game: S.game, feud: S.feud, fg: S.fg, fib: S.fib, mind: S.mind, head: S.head, loop: S.loop })); } catch (e) { /* storage unavailable: game still works in memory */ }
 }
 
 const player = id => S.players.find(p => p.id === id);
@@ -3805,7 +3966,7 @@ function render() { if (mode === 'buzzer') { renderBuzzer(); return; } if (mode 
 function renderMain() {
   if (mode !== 'host') return;
   document.body.classList.toggle('feud', isFeud());
-  document.body.classList.toggle('fib', isFib()); document.body.classList.toggle('mind', isMind()); document.body.classList.toggle('head', isHead());
+  document.body.classList.toggle('fib', isFib()); document.body.classList.toggle('mind', isMind()); document.body.classList.toggle('head', isHead()); document.body.classList.toggle('loop', isLoop());
   renderX();
   if (isX()) { document.body.classList.remove('danger', 'showtime'); musicTense = false; S.ui.editing = false; syncHost(); return; }
   if (!isFeud()) { document.body.classList.remove('danger'); musicTense = false; }
@@ -7429,7 +7590,7 @@ function renderRemote() {
       '<div class="rm-foot"><button class="rm-btn ghost" data-act="rmTap" data-k="undo"' + (p.undo ? '' : ' disabled') + '>Undo last step</button></div>';
   }
   document.body.classList.toggle('feud', !!(p && p.game === 'feud'));
-  document.body.classList.toggle('fib', !!(p && p.game === 'fib')); document.body.classList.toggle('mind', !!(p && p.game === 'mind')); document.body.classList.toggle('head', !!(p && p.game === 'head'));
+  document.body.classList.toggle('fib', !!(p && p.game === 'fib')); document.body.classList.toggle('mind', !!(p && p.game === 'mind')); document.body.classList.toggle('head', !!(p && p.game === 'head')); document.body.classList.toggle('loop', !!(p && p.game === 'loop'));
   // keep the scroll position while it redraws
   const y = window.scrollY;
   el.innerHTML = '<div class="rm">' + top + body + '</div>';
@@ -7614,6 +7775,41 @@ const HEAD_BANK = [
 // what to write in Personal: one card in each box, for the next player
 const HEAD_WRITE = ['Someone they know (an ex? \ud83d\udc40)', 'Something they did that they\u2019ll never live down', 'A nickname, an inside joke, anything'];
 
+/* ======================= UHHHHH.. WHAT?: the words and the questions ======================= */
+/* Every category has 12 words, so the Last Chance always has 8 to pick from. */
+const LOOP_CATS = [
+  ['Things in your nightstand', ['Handcuffs', 'Vibrator', 'Condoms', 'Lube', 'Massage oil', 'Blindfold', 'Edible underwear', 'Tissues', 'Bible', 'Melatonin', 'Whip', 'Fuzzy dice']],
+  ['Foods', ['Taco', 'Pizza', 'Sushi', 'Hot dog', 'Banana', 'Eggplant', 'Peach', 'Ramen', 'Corn dog', 'Twinkie', 'Meatball', 'Pickle']],
+  ['Bad decisions', ['Drunk text', 'Booty call', 'Walk of shame', 'Skinny dipping', 'Texting your ex', 'Tinder date', 'One night stand', 'Face tattoo', 'Body shots', 'Strip poker', 'Ghosting', 'Sexting']],
+  ['Date spots', ['Strip club', 'Waffle House', 'Olive Garden', 'Applebee\u2019s', 'Movie theater', 'Bowling alley', 'Hot tub', 'Drive-in', 'IKEA', 'Chuck E. Cheese', 'Hooters', 'Walmart parking lot']],
+  ['Famous people', ['Shrek', 'The Rock', 'Snoop Dogg', 'Gordon Ramsay', 'Kim Kardashian', 'John Cena', 'Santa Claus', 'SpongeBob', 'Hulk Hogan', 'Taylor Swift', 'Mario', 'Darth Vader']],
+  ['Party stuff', ['Beer pong', 'Jell-O shots', 'Twister', 'Karaoke', 'Fireball', 'White Claw', 'Truth or dare', 'Flip cup', 'Spin the bottle', 'Keg stand', 'Edibles', 'Never have I ever']],
+  ['Jobs', ['Stripper', 'OnlyFans model', 'Plumber', 'Lifeguard', 'Uber driver', 'Twitch streamer', 'Mall cop', 'Bartender', 'Proctologist', 'Sugar daddy', 'Pizza delivery guy', 'Gynecologist']],
+  ['Things you hide from your mom', ['Fake ID', 'Vape', 'Hickey', 'Report card', 'Tattoo', 'Search history', 'Bong', 'Credit card bill', 'Tinder', 'Hangover', 'Speeding ticket', 'Your OnlyFans']],
+  ['Animals', ['Raccoon', 'Goat', 'Pigeon', 'Possum', 'Sloth', 'Skunk', 'Llama', 'Flamingo', 'Seagull', 'Chihuahua', 'Octopus', 'Rooster']],
+  ['Video games', ['GTA', 'Fortnite', 'Minecraft', 'Call of Duty', 'Mario Kart', 'WWE 2K', 'Roblox', 'Among Us', 'The Sims', 'Pok\u00e9mon', 'Rocket League', 'Fall Guys']],
+  ['Things in a gas station bathroom', ['Glory hole', 'Condom machine', 'Mystery puddle', 'Broken lock', 'Graffiti', 'Hand dryer', 'Sketchy guy', 'Cockroach', 'Phone number on the wall', 'Air freshener', 'Clogged toilet', 'Paper towels']],
+  ['Things you do at 3 AM', ['Doomscrolling', 'Drunk crying', 'Taco Bell run', 'Online shopping', 'Booty call', 'Stalking your ex', 'Gaming', 'Overthinking', 'Making a sandwich', 'Watching conspiracy videos', 'Snack raid', 'Sleepwalking']]
+];
+/* questions for a thing, a food, a place or anything: everyone answers the same one */
+const LOOP_QG = [
+  'Would you bring this on a first date?', 'How would your mom react if she found this in your room?', 'Rate it from 1 to 10.', 'Where would you hide it?',
+  'Would you put this in your mouth?', 'How much would you pay for it?', 'When\u2019s the last time you dealt with this?', 'Would you do this in public?',
+  'Who in this call would like this the most?', 'Is this better drunk or sober?', 'Describe it in one word.', 'What does it smell like?',
+  'Would you tell your grandma about it?', 'What\u2019s the worst thing that could happen with it?', 'Would you post it on your story?', 'How long would it last at your house?',
+  'What would you name it?', 'Would this get you kicked out of a Walmart?', 'Red flag or green flag?', 'Would you use it alone on a Tuesday night?',
+  'How loud is it?', 'What would you trade for it?', 'Is it sexy? Be honest.', 'Where would you find it at 3 AM?', 'Would you let your ex have it?',
+  'What sound does it make?', 'Would you get a tattoo of it?', 'Is it worth going to jail for?', 'How sticky is it?', 'What would Gordon Ramsay say about it?'
+];
+/* Personal: the secret word is one of you */
+const LOOP_QP = [
+  'Would this person survive a zombie apocalypse?', 'What\u2019s this person\u2019s worst habit?', 'Describe their rizz in one word.', 'What would they spend $1 million on?',
+  'What would their OnlyFans be about?', 'What\u2019s in their search history?', 'Rate their cooking from 1 to 10.', 'What\u2019s their villain origin story?',
+  'Who in this call would they hook up with?', 'How would they get arrested?', 'What would they be famous for?', 'What\u2019s their go-to drunk food?',
+  'What would they name their kid?', 'How long would they last on Love Island?', 'What\u2019s their walk-up song?', 'Red flag or green flag?',
+  'What do they do when nobody\u2019s watching?', 'What\u2019s their body count\u2026 of houseplants?', 'What would their wrestling name be?', 'How do they act after 3 drinks?'
+];
+
 /* --- the two new logos --- */
 const LIPS_SVG = '<svg viewBox="0 0 120 72" aria-hidden="true">' +
   '<path fill="#e8064a" stroke="#3a0016" stroke-width="3" stroke-linejoin="round" d="M4 36 C18 12 38 6 60 22 C82 6 102 12 116 36 C96 33 80 37 60 37 C40 37 24 33 4 36 Z"/>' +
@@ -7733,24 +7929,49 @@ function headSignHtml(size) {
     '</span></span>';
 }
 
+/* --- the Uhhhhh.. What? logo: a group chat you're not really in. A grey "Uhhhhh.." bubble with typing dots,
+   a big blue "What?" bubble, a confused face, and a read receipt. --- */
+const LOOP_FACE = '<svg class="lf-svg" viewBox="0 0 120 120" aria-hidden="true">' +
+  '<circle cx="60" cy="62" r="50" fill="#ffd84a" stroke="#0b1230" stroke-width="5"/>' +
+  '<path d="M26 44 C34 46 42 46 50 42" stroke="#0b1230" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M70 30 C80 24 90 26 96 34" stroke="#0b1230" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+  '<circle cx="40" cy="58" r="11" fill="#fff" stroke="#0b1230" stroke-width="4"/><circle cx="82" cy="52" r="15" fill="#fff" stroke="#0b1230" stroke-width="4"/>' +
+  '<circle class="lf-eye" cx="43" cy="61" r="5" fill="#0b1230"/><circle class="lf-eye" cx="78" cy="56" r="6.5" fill="#0b1230"/>' +
+  '<path d="M38 90 C46 84 54 94 62 88 C70 82 78 92 86 86" stroke="#0b1230" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+  '<path d="M88 104 C96 106 104 100 104 92" stroke="#ff8a2b" stroke-width="0" fill="none"/>' +
+  '<g class="lf-q"><path d="M100 4 C112 4 118 12 114 20 C111 26 104 26 104 33" stroke="#2f7bff" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="104" cy="42" r="3.6" fill="#2f7bff"/></g></svg>';
+function loopSignHtml(size) {
+  size = size || 'md';
+  if (size === 'sm') return '<span class="loop-logo sm" role="img" aria-label="Uhhhhh.. What?"><span class="ll-sm-a">Uhhhhh..</span><span class="ll-sm-b">What?</span></span>';
+  return '<span class="loop-logo ' + size + '" role="img" aria-label="Uhhhhh.. What?">' +
+    '<span class="ll-core" aria-hidden="true">' +
+      '<span class="ll-gc"><em class="ll-dot"></em>THE GROUP CHAT <i>(you\u2019re not in it)</i></span>' +
+      '<span class="ll-uh"><span class="ll-uhw">Uhhhhh..</span><em class="ll-typing"><i></i><i></i><i></i></em></span>' +
+      '<span class="ll-what"><span class="b">What?</span><span class="f">What?</span></span>' +
+      '<em class="ll-read">Read 3:12 AM</em>' +
+      '<em class="ll-face">' + LOOP_FACE + '</em>' +
+      '<em class="ll-q q1">?</em><em class="ll-q q2">?</em><em class="ll-q q3">??</em>' +
+    '</span></span>';
+}
+
 /* ======================= THE LYING SLUTS + TWO IDIOTS ONE BRAIN: the shared engine ======================= */
 /* Two phone-first party games. Everyone plays on their phone, the TV shows the show, the host phone runs it.
    Nobody races to buzz, so the screen-share delay on a Discord call doesn't matter. */
-const XG_TYPES = ['fib', 'mind', 'head'];
+const XG_TYPES = ['fib', 'mind', 'head', 'loop'];
 const isX = () => !!(S && XG_TYPES.includes(S.settings.gameType));
 const isFib = () => !!(S && S.settings.gameType === 'fib');
 const isMind = () => !!(S && S.settings.gameType === 'mind');
-const XG_SHORT = { fib: 'The Lying Sluts', mind: 'Two Idiots One Brain', head: 'Time for Head' };
-const XG_FULL = { fib: 'The Lying Sluts', mind: 'The Great Mega Mind Matching Extravaganza of Two Idiots and One Brain', head: 'Time for Head' };
-const XG_SUB = { fib: 'Lie to your friends. Find the truth.', mind: 'Think alike. Win together.', head: 'Your phone is your headband. Who are you?' };
+const XG_SHORT = { fib: 'The Lying Sluts', mind: 'Two Idiots One Brain', head: 'Time for Head', loop: 'Uhhhhh.. What?' };
+const XG_FULL = { fib: 'The Lying Sluts', mind: 'The Great Mega Mind Matching Extravaganza of Two Idiots and One Brain', head: 'Time for Head', loop: 'Uhhhhh.. What?' };
+const XG_SUB = { fib: 'Lie to your friends. Find the truth.', mind: 'Think alike. Win together.', head: 'Your phone is your headband. Who are you?', loop: 'Everybody knows the secret word\u2026 except one of you.' };
 // seconds for each step: Normal, or Long for a Discord call
 const XT = {
-  normal: { about: 90, pick: 15, write: 50, vote: 30, mwrite: 45, jinx: 7, like: 20, meld: 25, intro: 6, tally: 7, wheel: 7, step: 3.1, mreveal: 9, mshow: 4, hwrite: 90, hready: 12, htalk: 60, hdbl: 90, hhot: 90, hshow: 6 },
-  long: { about: 150, pick: 25, write: 80, vote: 45, mwrite: 70, jinx: 10, like: 30, meld: 40, intro: 7, tally: 8, wheel: 8, step: 3.3, mreveal: 11, mshow: 4.5, hwrite: 120, hready: 15, htalk: 75, hdbl: 110, hhot: 120, hshow: 7 }
+  normal: { about: 90, pick: 15, write: 50, vote: 30, mwrite: 45, jinx: 7, like: 20, meld: 25, intro: 6, tally: 7, wheel: 7, step: 3.1, mreveal: 9, mshow: 4, hwrite: 90, hready: 12, htalk: 60, hdbl: 90, hhot: 90, hshow: 6, ldeal: 15, lans: 45, lshow: 25, lvote: 30, lhot: 25, lvote2: 20, lrev: 8, llast: 25, lres: 9 },
+  long: { about: 150, pick: 25, write: 80, vote: 45, mwrite: 70, jinx: 10, like: 30, meld: 40, intro: 7, tally: 8, wheel: 8, step: 3.3, mreveal: 11, mshow: 4.5, hwrite: 120, hready: 15, htalk: 75, hdbl: 110, hhot: 120, hshow: 7, ldeal: 20, lans: 60, lshow: 35, lvote: 45, lhot: 30, lvote2: 25, lrev: 9, llast: 35, lres: 10 }
 };
 function xDefaults(t) {
   return t === 'fib' ? { src: 'mix', timer: 'long', defib: true, shame: true }
     : t === 'head' ? { src: 'mix', timer: 'long', dbl: true, hot: true }
+    : t === 'loop' ? { src: 'mix', timer: 'long', dbl2: true, nobody: true, hotseat: true, life: true }
     : { src: 'mix', timer: 'long', showdown: true, bestie: true, bomb: true, jinx: true, wheel: true };
 }
 function xFresh() { return { phase: 'idle', sk: 0, gid: uid(), score: {}, round: 0, mult: 1, dl: 0, dur: 0, paused: 0, tk: '' }; }
@@ -7769,6 +7990,7 @@ const xS = () => S[S.settings.gameType];
 function xImpl() {
   const t = S.settings.gameType;
   if (t === 'fib') return { view: fibView, tag: fibTag, up: fibTimeUp, next: fibNext, begin: fibBegin, proc: fibProcess, pres: fibPresence, secret: fibSecret, rmq: fibRmQ, say: fibSay, rules: fibRulesHtml };
+  if (t === 'loop') return { view: loopView, tag: loopTag, up: loopTimeUp, next: loopNext, begin: loopBegin, proc: loopProcess, pres: loopPresence, secret: loopSecret, rmq: loopRmQ, say: loopSay, rules: loopRulesHtml };
   if (t === 'head') return { view: headView, tag: headTag, up: headTimeUp, next: headNext, begin: headBegin, proc: headProcess, pres: headPresence, secret: headSecret, rmq: headRmQ, say: headSay, rules: headRulesHtml };
   return { view: mindView, tag: mindTag, up: mindTimeUp, next: mindNext, begin: mindBegin, proc: mindProcess, pres: mindPresence, secret: mindSecret, rmq: mindRmQ, say: mindSay, rules: mindRulesHtml };
 }
@@ -7954,7 +8176,7 @@ function xWheelHtml() {
 
 /* --- the TV --- */
 let xLastKey = '';
-function xSignHtml(t, size) { return t === 'mind' ? mindSignHtml(size) : t === 'head' ? headSignHtml(size) : fibSignHtml(size); }
+function xSignHtml(t, size) { return t === 'mind' ? mindSignHtml(size) : t === 'head' ? headSignHtml(size) : t === 'loop' ? loopSignHtml(size) : fibSignHtml(size); }
 function anySignHtml(size) { return isX() ? xSignHtml(S.settings.gameType, size) : isFeud() ? feudSignHtml(size) : p3SignHtml(size); }
 function xClockHtml() {
   const g = xG();
@@ -8003,7 +8225,7 @@ function xTick() {
   const left = Math.max(0, Math.ceil((g.dl - Date.now()) / 1000));
   const el = document.querySelector('#xstage .xg-clock');
   if (el) { const b = el.querySelector('b'); if (b && b.textContent !== String(left)) b.textContent = left; el.style.setProperty('--p', g.dur ? Math.min(1, left / g.dur).toFixed(3) : 0); el.classList.toggle('low', left <= 5); }
-  if (left !== xLastSec) { xLastSec = left; if (left > 0 && left <= 5 && ['write', 'vote', 'about', 'pick', 'like', 'jinx', 'meld', 'turn', 'hot'].includes(g.phase)) SFX.clockTick(); }
+  if (left !== xLastSec) { xLastSec = left; if (left > 0 && left <= 5 && ['write', 'vote', 'about', 'pick', 'like', 'jinx', 'meld', 'turn', 'hot', 'deal', 'ans', 'vote2', 'last'].includes(g.phase)) SFX.clockTick(); }
   if (Date.now() >= g.dl && !busy) { g.dl = 0; xImpl().up(); }
 }
 setInterval(xTick, 250);
@@ -8059,14 +8281,16 @@ function xSetupHtml() {
   const t = S.settings.gameType, s = xS();
   const seg = (k, v, l) => '<button class="xseg' + (s[k] === v ? ' on' : '') + '" data-act="xSet" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + (s[k] === v) + '">' + l + '</button>';
   const tog = (k, l, help) => '<label class="xtog"><button class="xseg' + (s[k] ? ' on' : '') + '" data-act="xSet" data-k="' + k + '" data-v="' + (s[k] ? '0' : '1') + '" aria-pressed="' + !!s[k] + '">' + (s[k] ? 'On' : 'Off') + '</button><span><b>' + l + '</b> ' + help + '</span></label>';
-  const rem = t === 'head'
+  const rem = t === 'loop'
+    ? tog('dbl2', 'Double Trouble.', 'One round has 2 people out of the loop, and they don\u2019t know about each other.') + tog('nobody', 'Nobody\u2019s Out.', 'One round, secretly, nobody is out. Vote Nobody to score.') + tog('hotseat', 'Hot Seat.', 'Whoever gets the most votes defends themselves, then everyone votes again.') + tog('life', 'Lifeline.', 'If you\u2019re out, spend 300 for a secret hint.')
+    : t === 'head'
     ? tog('dbl', 'Double Header.', 'Lap 3: everyone wears 2 cards at once. Double points.') + tog('hot', 'Hot Heads finale.', 'Everyone gets a new card and guesses at the same time. First right: +3,000.')
     : t === 'fib'
     ? tog('defib', 'The Defibrillator.', 'Once per game, 400 points: your phone wipes out every choice except one lie and the truth.') + tog('shame', 'Wheel of Shame.', 'After rounds 1 and 2, last place spins.')
     : tog('showdown', 'Mind Meld Showdown.', 'The final: the two who matched most try to type the same word.') + tog('bestie', 'Bestie Bet.', 'Secretly pick who you\u2019ll match most. Right = double, both pick each other = Soulmates.') + tog('bomb', 'Bomb Word.', 'Every prompt hides a word that costs 300. Only the host phone sees it.') + tog('jinx', 'Jinx.', 'Two people match a word: first to tap JINX takes the points.') + tog('wheel', 'Brain Wheel.', 'After rounds 1 and 2, last place spins.');
   return '<section><h3>' + esc(XG_SHORT[t]) + '</h3>' +
-    '<p class="help" style="margin:0 0 6px">' + (t === 'head' ? 'Cards' : 'Questions') + '</p><div class="xsegs">' + seg('src', 'general', 'General') + seg('src', 'personal', 'Personal') + seg('src', 'mix', 'Mix') + '</div>' +
-    '<p class="help" style="margin:4px 0 12px">' + (t === 'head' ? 'General: extra spicy cards (animals, food, famous people, bad decisions\u2026). Personal: everyone first writes 3 cards for the next player: people you know, things they did, inside jokes.' : t === 'fib' ? 'General: weird facts that are really true. Personal: everyone confesses something about themselves first, then the others lie about it.' : 'General: spicy prompts. Personal: prompts about the players, like \u201cWords that describe Donny\u2019s rizz.\u201d') + ' Mix does both.</p>' +
+    '<p class="help" style="margin:0 0 6px">' + (t === 'head' ? 'Cards' : t === 'loop' ? 'Words' : 'Questions') + '</p><div class="xsegs">' + seg('src', 'general', 'General') + seg('src', 'personal', 'Personal') + seg('src', 'mix', 'Mix') + '</div>' +
+    '<p class="help" style="margin:4px 0 12px">' + (t === 'loop' ? 'General: extra spicy words (nightstand stuff, bad decisions, date spots\u2026). Personal: the secret word is one of you.' : t === 'head' ? 'General: extra spicy cards (animals, food, famous people, bad decisions\u2026). Personal: everyone first writes 3 cards for the next player: people you know, things they did, inside jokes.' : t === 'fib' ? 'General: weird facts that are really true. Personal: everyone confesses something about themselves first, then the others lie about it.' : 'General: spicy prompts. Personal: prompts about the players, like \u201cWords that describe Donny\u2019s rizz.\u201d') + ' Mix does both.</p>' +
     '<p class="help" style="margin:0 0 6px">Timers</p><div class="xsegs">' + seg('timer', 'normal', 'Normal') + seg('timer', 'long', 'Long for Discord') + '</div>' +
     '<p class="help" style="margin:4px 0 12px">Every step ends early as soon as everyone is in.</p>' +
     '<p class="help" style="margin:0 0 6px">Remixes</p><div class="xtogs">' + rem + '</div></section>';
@@ -9379,6 +9603,318 @@ function headRulesHtml() {
     '<section><h3>The laps</h3><ul><li><b>Lap 1</b> and <b>Lap 2:</b> everyone gets one turn each.</li><li>\ud83e\udd2f <b>Lap 3, Double Header:</b> everyone wears 2 cards at once. Pick which one you\u2019re asking about. Double points.</li><li>Then everyone sees what was on their heads.</li><li>\ud83d\udd25 <b>Hot Heads finale:</b> new cards, everyone guesses at the same time. First right +3,000, second +2,000, third +1,000, everyone else +500.</li></ul></section>';
 }
 
+/* ======================= UHHHHH.. WHAT? ======================= */
+/* Out of the Loop for a Discord call. Every phone shows the secret word except whoever is out of the loop.
+   Everyone answers silly questions about it, the TV shows the answers like a group chat, then everyone votes on who
+   had no clue. Whoever was out gets a Last Chance to pick the word. 5 rounds, the last one counts double.
+   Remixes: Double Trouble (one round has 2 people out), Nobody's Out (one round nobody is), Hot Seat, Lifeline. */
+const LOOP_VOTE = 500, LOOP_SAFE = 1000, LOOP_GUESS = 500, LOOP_STEAL = 1000, LOOP_NOBODY = 500, LOOP_LIFE = 300, LOOP_QS = 3, LOOP_ROUNDS = 5, LOOP_OPTS = 8;
+const isLoop = () => !!(S && S.settings.gameType === 'loop');
+const loopCur = () => xG().cur || null;
+function loopBegin() {
+  const s = xS();
+  act(() => {
+    const g = s.g = xFresh(), ids = S.players.map(p => p.id), n = ids.length;
+    ids.forEach(id => { g.score[id] = 0; });
+    g.ord = shuffle(ids); g.oi = 0;
+    const kinds = Array(LOOP_ROUNDS).fill('one');
+    if (s.dbl2 && n >= 4) kinds[2] = 'two';
+    if (s.nobody && n >= 3) { const can = [1, 3].filter(i => kinds[i] === 'one'); kinds[can[Math.floor(Math.random() * can.length)]] = 'none'; }
+    g.plan = kinds.map((k, i) => ({ k, src: n < 3 ? 'g' : s.src === 'general' ? 'g' : s.src === 'personal' ? 'p' : (i % 2 ? 'p' : 'g') }));
+    g.st = {}; ids.forEach(id => { g.st[id] = { safe: 0, caught: 0, right: 0, sus: 0, outs: 0, steal: 0 }; });
+    loopIntro(1);
+  });
+  SFX.fanfare(); cannons(70);
+}
+function loopIntro(r) { const g = xG(); g.round = r; g.mult = r >= LOOP_ROUNDS ? 2 : 1; xStep('intro'); xTimer('intro'); }
+function loopPick(list, tag, n) {
+  const s = xS();
+  let left = list.map((_, i) => i).filter(i => !s.used[tag + i]);
+  if (left.length < n) { Object.keys(s.used).forEach(k => { if (k.startsWith(tag) && /^\d+$/.test(k.slice(tag.length))) delete s.used[k]; }); left = list.map((_, i) => i); }
+  const out = shuffle(left).slice(0, n);
+  out.forEach(i => { s.used[tag + i] = 1; });
+  return out.map(i => list[i]);
+}
+// a new round: who's out, the secret word, the questions
+function loopDeal() {
+  const g = xG(), r = g.round, pl = g.plan[r - 1] || { k: 'one', src: 'g' }, ids = S.players.map(p => p.id).filter(id => g.ord.includes(id));
+  const want = pl.k === 'two' ? 2 : pl.k === 'none' ? 0 : 1, outs = [];
+  for (let i = 0; i < want && ids.length; i++) { let tries = 0, id; do { id = g.ord[g.oi++ % g.ord.length]; tries++; } while ((outs.includes(id) || !player(id)) && tries < 20); if (player(id) && !outs.includes(id)) outs.push(id); }
+  let cat, word, opts, wpid = '';
+  if (pl.src === 'p') {
+    const ps = shuffle(S.players.slice()), w = ps[0];
+    cat = 'One of us'; word = w.name; wpid = w.id; opts = shuffle(ps.map(p => p.name)).slice(0, LOOP_OPTS);
+    if (!opts.includes(word)) opts[0] = word;
+  } else {
+    const c = loopPick(LOOP_CATS, 'c', 1)[0]; cat = c[0];
+    const ws = shuffle(c[1].slice()); word = ws[0]; opts = shuffle(ws.slice(0, LOOP_OPTS));
+  }
+  const qs = loopPick(pl.src === 'p' ? LOOP_QP : LOOP_QG, pl.src === 'p' ? 'qp' : 'qg', LOOP_QS);
+  outs.forEach(id => { g.st[id].outs++; });
+  g.cur = { r, kind: pl.k, src: pl.src, cat, word, wpid, opts, outs, qs, qi: 0, ans: [{}, {}, {}], seen: {}, done: {}, votes: {}, v1: null, hot: [], life: {}, hint: {}, last: {}, res: null };
+  xStep('deal'); xTimer('ldeal');
+}
+function loopAsk(i) { const c = loopCur(); c.qi = i; c.done = {}; xStep('ans'); xTimer('lans'); }
+const loopClip = (s, n) => String(s == null ? '' : s).replace(/\s+/g, ' ').trim().slice(0, n);
+function loopProcess() {
+  const g = xG(), c = loopCur(), ph = xFromPhones();
+  if (!c) return;
+  let ch = false, big = false;
+  // Lifeline: someone who's out buys a hint, any time before the vote
+  Object.keys(ph).forEach(pid => { if (xS().life && ph[pid].x.life && c.outs.includes(pid) && !c.life[pid] && ['deal', 'ans', 'show'].includes(g.phase)) big = true; });
+  const apply = () => {
+    Object.keys(ph).forEach(pid => {
+      const x = ph[pid].x;
+      if (xS().life && x.life && c.outs.includes(pid) && !c.life[pid] && ['deal', 'ans', 'show'].includes(g.phase)) {
+        c.life[pid] = 1; xAdd(pid, -LOOP_LIFE);
+        c.hint[pid] = c.src === 'p' ? 'It\u2019s a person whose name starts with \u201c' + c.word.charAt(0).toUpperCase() + '\u201d.' : 'It starts with \u201c' + c.word.charAt(0).toUpperCase() + '\u201d and has ' + c.word.replace(/[^A-Za-z0-9]/g, '').length + ' letters.';
+        ch = true;
+      }
+      if (g.phase === 'deal' && x.ok && !c.seen[pid]) { c.seen[pid] = 1; ch = true; }
+      if (g.phase === 'ans' && typeof x.a === 'string') { const t = loopClip(x.a, 60); if (t && c.ans[c.qi][pid] !== t) { c.ans[c.qi][pid] = t; ch = true; } if (x.d && t && !c.done[pid]) { c.done[pid] = 1; ch = true; } }
+      if ((g.phase === 'vote' || g.phase === 'vote2') && typeof x.v === 'string' && (player(x.v) || (x.v === 'nobody' && xS().nobody)) && x.v !== pid && c.votes[pid] !== x.v) { c.votes[pid] = x.v; ch = true; }
+      if (g.phase === 'vote2' && x.d && !c.done[pid]) { c.done[pid] = 1; ch = true; }
+      if (g.phase === 'last' && c.outs.includes(pid) && Number.isInteger(x.p) && c.opts[x.p] != null && c.last[pid] == null) { c.last[pid] = x.p; ch = true; }
+    });
+  };
+  if (big) act(apply); else { apply(); if (ch) { save(); render(); } }
+  if (ch) SFX.click();
+  const need = xOnline();
+  if (!need.length) return;
+  if (g.phase === 'deal' && need.every(id => c.seen[id])) loopAsk0();
+  else if (g.phase === 'ans' && need.every(id => c.done[id])) loopShow();
+  else if (g.phase === 'vote' && need.every(id => c.votes[id])) loopAfterVote();
+  else if (g.phase === 'vote2' && need.every(id => c.done[id])) loopReveal();
+  else if (g.phase === 'last' && c.outs.filter(id => need.includes(id)).every(id => c.last[id] != null)) loopLastDone();
+}
+function loopAsk0() { act(() => loopAsk(0)); SFX.reveal(); }
+function loopShow() { const g = xG(); if (g.phase !== 'ans') return; act(() => { xStep('show'); xTimer('lshow'); }); SFX.reveal(); }
+function loopVote() { act(() => { const c = loopCur(); c.votes = {}; c.done = {}; xStep('vote'); xTimer('lvote'); }); SFX.drumroll(0.8); }
+// the votes are in: Hot Seat first if it's on, otherwise straight to the reveal
+function loopTally(c) {
+  const n = {};
+  Object.values(c.votes).forEach(v => { if (v !== 'nobody') n[v] = (n[v] || 0) + 1; });
+  return n;
+}
+function loopAfterVote() {
+  const g = xG(), c = loopCur();
+  if (g.phase !== 'vote') return;
+  const n = loopTally(c), mx = Math.max(0, ...Object.values(n));
+  if (xS().hotseat && mx > 0) {
+    act(() => { c.hot = Object.keys(n).filter(id => n[id] === mx).slice(0, 2); c.v1 = Object.assign({}, c.votes); xStep('hot'); xTimer('lhot'); });
+    SFX.doom(); flash('bad'); return;
+  }
+  loopReveal();
+}
+function loopVote2() { act(() => { const c = loopCur(); c.done = {}; xStep('vote2'); xTimer('lvote2'); }); SFX.drumroll(0.6); }
+// the reveal: who was out (or nobody), and the points for the votes
+function loopReveal() {
+  const g = xG(), c = loopCur();
+  if (!['vote', 'vote2'].includes(g.phase)) return;
+  let fx = '';
+  act(() => {
+    const m = g.mult || 1, n = loopTally(c), mx = Math.max(0, ...Object.values(n)), gains = {}, notes = [];
+    const add = (id, k) => { gains[id] = (gains[id] || 0) + k; xAdd(id, k); };
+    Object.keys(n).forEach(id => { if (!c.outs.includes(id) && n[id] === mx && mx > 0 && g.st[id]) g.st[id].sus++; });
+    if (c.kind === 'none' || !c.outs.length) {
+      Object.keys(c.votes).forEach(id => { if (c.votes[id] === 'nobody') { add(id, LOOP_NOBODY * m); if (g.st[id]) g.st[id].right++; } });
+      notes.push('NOBODY was out of the loop. You all just roasted each other for nothing.');
+      fx = 'none';
+    } else {
+      const caught = {};
+      c.outs.forEach(id => { caught[id] = mx > 0 && n[id] === mx; });
+      Object.keys(c.votes).forEach(id => { if (c.outs.includes(c.votes[id]) && !c.outs.includes(id)) { add(id, LOOP_VOTE * m); if (g.st[id]) g.st[id].right++; } });
+      c.outs.forEach(id => { if (caught[id]) { g.st[id].caught++; notes.push(xName(id) + ' got caught!'); } else { add(id, LOOP_SAFE * m); g.st[id].safe++; notes.push(xName(id) + ' got away with it!'); } });
+      c.caught = caught;
+      fx = c.outs.some(id => caught[id]) ? 'caught' : 'safe';
+    }
+    c.res = { gains, notes, n, mx };
+    xStep('reveal'); xTimer('lrev');
+  });
+  if (fx === 'caught') { SFX.yay(); stamp('CAUGHT!', 'gold'); cannons(60); }
+  else if (fx === 'none') { SFX.doom(); stamp('NOBODY!', 'bad'); }
+  else { SFX.sad(); stamp('GOT AWAY!', 'bad'); }
+}
+function loopLast() { act(() => { xStep('last'); xTimer('llast'); }); SFX.drumroll(1); }
+// the Last Chance: whoever was out picks the word. Caught and right = they snatch it back
+function loopLastDone() {
+  const g = xG(), c = loopCur();
+  if (g.phase !== 'last') return;
+  let fx = '';
+  act(() => {
+    const m = g.mult || 1, r = c.res, add = (id, k) => { r.gains[id] = (r.gains[id] || 0) + k; xAdd(id, k); };
+    c.outs.forEach(id => {
+      const p = c.last[id], right = p != null && c.opts[p] === c.word;
+      if (!right) { r.notes.push(xName(id) + (p == null ? ' didn\u2019t pick anything.' : ' guessed \u201c' + c.opts[p] + '\u201d. Wrong!')); return; }
+      if (c.caught && c.caught[id]) {
+        add(id, LOOP_STEAL * m); g.st[id].steal++;
+        Object.keys(c.votes).forEach(v => { if (c.votes[v] === id && !c.outs.includes(v)) add(v, -LOOP_VOTE * m); });
+        r.notes.push(xName(id) + ' named the word and SNATCHED IT BACK! Everyone who voted for them loses their points.');
+        fx = 'steal';
+      } else { add(id, LOOP_GUESS * m); r.notes.push(xName(id) + ' named the word too! +' + fmt(LOOP_GUESS * m)); if (!fx) fx = 'right'; }
+    });
+    xStep('result'); xTimer('lres');
+  });
+  if (fx === 'steal') { SFX.steal ? SFX.steal() : SFX.powerup(); stamp('SNATCHED IT!', 'gold'); flash('gold'); }
+  else if (fx === 'right') { SFX.yay(); } else SFX.reveal();
+}
+function loopResult() { act(() => { xStep('result'); xTimer('lres'); }); SFX.reveal(); }
+function loopAfterRound() {
+  const g = xG();
+  if (g.round >= LOOP_ROUNDS) { act(() => { xStep('over'); xNoTimer(); }); SFX.fanfare(); SFX.applause(4); cannons(120); return; }
+  act(() => loopIntro(g.round + 1)); SFX.reveal();
+}
+function loopNext() {
+  const g = xG(), c = loopCur();
+  switch (g.phase) {
+    case 'intro': act(() => loopDeal()); SFX.whoosh(); return;
+    case 'deal': loopAsk0(); return;
+    case 'ans': loopShow(); return;
+    case 'show': if (c.qi + 1 < c.qs.length) { act(() => loopAsk(c.qi + 1)); SFX.whoosh(); } else loopVote(); return;
+    case 'vote': loopAfterVote(); return;
+    case 'hot': loopVote2(); return;
+    case 'vote2': loopReveal(); return;
+    case 'reveal': if (c.outs.length) loopLast(); else loopResult(); return;
+    case 'last': loopLastDone(); return;
+    case 'result': loopAfterRound(); return;
+  }
+}
+function loopTimeUp() { loopNext(); }
+A.loopVoteNow = () => { const g = xG(); if (!isLoop() || g.phase !== 'show') return; loopVote(); };
+
+/* --- the TV --- */
+function loopTag() {
+  const g = xG();
+  if (g.phase === 'idle' || g.phase === 'over') return '';
+  const r = g.round || 1, c = loopCur();
+  const base = 'Round ' + r + ' of ' + LOOP_ROUNDS + ' \u00b7 ' + xMultName(g.mult || 1);
+  if (g.phase === 'ans' || g.phase === 'show') return base + ' \u00b7 Question ' + (c.qi + 1) + ' of ' + c.qs.length;
+  if (g.phase === 'hot') return 'Hot Seat';
+  if (g.phase === 'last') return 'Last Chance';
+  return base;
+}
+// a chat bubble with the sender's face and name, like a group chat
+function loopBubble(pid, text, cls, i) {
+  const p = player(pid);
+  return '<div class="lp-msg ' + (cls || '') + '" style="--pc:' + safeColor(p ? p.color : '#888') + ';--i:' + (i || 0) + '">' + (p ? avatar(p, 'sm') : '') + '<div class="lp-bub"><b>' + esc(p ? p.name : '') + '</b><span>' + esc(text) + '</span></div></div>';
+}
+function loopCatHtml(c) { return '<div class="lp-cat xin"><p>The category</p><h2>' + esc(c.cat) + '</h2></div>'; }
+function loopView() {
+  const g = xG(), c = loopCur(), s = xS();
+  switch (g.phase) {
+    case 'idle': return { html: xLobbyHtml() };
+    case 'intro': {
+      const r = g.round || 1;
+      const lines = r === 1 ? ['Every phone shows a <b>secret word</b>, except whoever is <b>out of the loop</b>. They get nothing. They have to bluff.', 'Answer ' + LOOP_QS + ' silly questions about the word. The answers pop up here like a group chat.', 'Then vote: who had no clue? Right vote: <b>+' + fmt(LOOP_VOTE) + '</b>. Get away with it: <b>+' + fmt(LOOP_SAFE) + '</b>.', '<b>Last Chance:</b> whoever was out picks the word from ' + LOOP_OPTS + '. Caught and right? They <b>snatch it back</b>.'].concat(s.life ? ['\ud83d\udedf <b>Lifeline:</b> if you\u2019re out, buy a secret hint for ' + LOOP_LIFE + '.'] : [], s.hotseat ? ['\ud83d\udd25 <b>Hot Seat:</b> whoever gets the most votes has to defend themselves, then everyone votes again.'] : [], s.nobody ? ['\ud83d\udc40 Some rounds\u2026 maybe nobody is out. Vote <b>Nobody</b> if you think so.'] : [], s.dbl2 ? ['\ud83d\udc6f Some rounds\u2026 maybe two people are out, and they don\u2019t know it.'] : [])
+        : r >= LOOP_ROUNDS ? ['The last round. Everything counts <b>double</b>.'] : ['Somebody is out of the loop' + (s.nobody || s.dbl2 ? '\u2026 or are they?' : '.')];
+      return { html: xIntroHtml('Round ' + r, r >= LOOP_ROUNDS ? 'Double points' : 'Single points', lines) };
+    }
+    case 'deal': return { html: '<section class="lp-deal">' + loopCatHtml(c) + '<div class="lp-phone xin" aria-hidden="true"><i></i><b>?</b></div><h2 class="xg-h">Check your phone</h2><p class="xg-lead">Everybody has the secret word\u2026 except whoever is out of the loop' + (s.nobody || s.dbl2 ? '. Or maybe not.' : '.') + ' Tap <b>Got it</b>.</p><div class="row center"><button class="btn primary big" data-act="xNext">Everyone\u2019s ready</button></div></section>', done: Object.keys(c.seen), key: 'deal' };
+    case 'ans': {
+      const n = Object.keys(c.done).length;
+      return { html: '<section class="lp-ask">' + loopCatHtml(c) + '<div class="lp-q xin"><p>Question ' + (c.qi + 1) + ' of ' + c.qs.length + '</p><h2>' + esc(c.qs[c.qi]) + '</h2></div><div class="lp-typing xin"><span class="lp-dots"><i></i><i></i><i></i></span> ' + (n ? n + ' answer' + (n === 1 ? '' : 's') + ' in' : 'Everyone is typing\u2026') + '</div><div class="row center"><button class="btn primary big" data-act="xNext">Show the answers</button></div></section>', done: Object.keys(c.done), key: 'ans' + c.qi };
+    }
+    case 'show': {
+      const a = c.ans[c.qi] || {}, ids = shuffle(Object.keys(a).filter(player));
+      const chat = ids.map((id, i) => loopBubble(id, a[id], i % 2 ? 'r' : '', i)).join('') || '<p class="lp-none">Nobody answered. Wow.</p>';
+      return { html: '<section class="lp-show"><div class="lp-q sm"><p>Question ' + (c.qi + 1) + ' of ' + c.qs.length + ' \u00b7 ' + esc(c.cat) + '</p><h2>' + esc(c.qs[c.qi]) + '</h2></div><div class="lp-chat">' + chat + '</div><p class="xg-lead">Who sounds like they have no idea what they\u2019re talking about?</p><div class="row center">' + (c.qi + 1 < c.qs.length ? '<button class="btn big" data-act="loopVoteNow">Vote now</button><button class="btn primary big" data-act="xNext">Next question</button>' : '<button class="btn primary big" data-act="xNext">Time to vote</button>') + '</div></section>', key: 'show' + c.qi };
+    }
+    case 'vote': case 'vote2': {
+      const recap = c.qs.map((q, i) => '<div class="lp-rq"><p>' + esc(q) + '</p>' + S.players.map(p => c.ans[i] && c.ans[i][p.id] ? '<span style="--pc:' + safeColor(p.color) + '">' + avatar(p, 'sm') + esc(c.ans[i][p.id]) + '</span>' : '').join('') + '</div>').join('');
+      const done = g.phase === 'vote' ? Object.keys(c.votes) : Object.keys(c.done);
+      return { html: '<section class="lp-vote"><h2 class="xg-h xin">' + (g.phase === 'vote2' ? 'Final vote! Change your mind?' : 'Who\u2019s out of the loop?') + '</h2><p class="xg-lead">Vote on your phone.' + (s.nobody ? ' Think nobody is? Vote <b>Nobody</b>.' : '') + '</p><div class="lp-recap">' + recap + '</div></section>', done, key: g.phase };
+    }
+    case 'hot': {
+      const n = loopTally(c);
+      const seats = c.hot.map(id => { const p = player(id); return p ? '<div class="lp-seat xin" style="--pc:' + safeColor(p.color) + '">' + avatar(p, 'xl') + '<b>' + esc(p.name) + '</b><i>' + (n[id] || 0) + ' vote' + (n[id] === 1 ? '' : 's') + '</i></div>' : ''; }).join('');
+      return { html: '<section class="lp-hot"><p class="xg-kicker">\ud83d\udd25 The Hot Seat \ud83d\udd25</p><div class="lp-seats">' + seats + '</div><h2 class="xg-h">Defend yourself' + (c.hot.length > 1 ? 'ves' : '') + '!</h2><p class="xg-lead">You have until the clock runs out to talk your way out of it. Then everyone votes one more time.</p><div class="row center"><button class="btn primary big" data-act="xNext">Final vote</button></div></section>', key: 'hot' };
+    }
+    case 'reveal': case 'last': case 'result': return loopRevealView();
+    case 'over': return { html: xOverHtml(loopAwardsHtml()) };
+  }
+  return { html: '' };
+}
+function loopRevealView() {
+  const g = xG(), c = loopCur(), r = c.res || { gains: {}, notes: [], n: {}, mx: 0 };
+  const bars = S.players.map(p => {
+    const vs = Object.keys(c.votes).filter(v => c.votes[v] === p.id), out = c.outs.includes(p.id);
+    return '<div class="lp-bar' + (out ? ' out' : '') + (out && c.caught && c.caught[p.id] ? ' caught' : '') + '" style="--pc:' + safeColor(p.color) + '">' + avatar(p) + '<b>' + esc(p.name) + '</b><span class="lp-vs">' + vs.map(v => avatar(player(v), 'sm')).join('') + '</span>' + (out ? '<i class="lp-tag">OUT OF THE LOOP</i>' : '') + '</div>';
+  }).join('');
+  const nob = Object.keys(c.votes).filter(v => c.votes[v] === 'nobody');
+  const nobody = xS().nobody ? '<div class="lp-bar nob' + (c.kind === 'none' ? ' out caught' : '') + '"><span class="lp-nob">\ud83e\udd37</span><b>Nobody</b><span class="lp-vs">' + nob.map(v => avatar(player(v), 'sm')).join('') + '</span>' + (c.kind === 'none' ? '<i class="lp-tag">CORRECT</i>' : '') + '</div>' : '';
+  const head = c.kind === 'none' ? '<h2 class="xg-h xin">NOBODY was out of the loop!</h2>' : '<h2 class="xg-h xin">' + c.outs.map(id => esc(xName(id))).join(' and ') + (c.outs.length > 1 ? ' were' : ' was') + ' out of the loop!</h2>';
+  let mid = '';
+  if (g.phase === 'last') mid = '<div class="lp-last xin"><p class="xg-kicker">Last Chance</p><p class="xg-lead">Can ' + c.outs.map(id => '<b>' + esc(xName(id)) + '</b>').join(' and ') + ' name the secret word? ' + (c.caught && c.outs.some(id => c.caught[id]) ? 'Get it right and they snatch the points back.' : '') + '</p><div class="lp-opts">' + c.opts.map((o, i) => '<span class="' + (Object.values(c.last).includes(i) ? 'picked' : '') + '">' + esc(o) + '</span>').join('') + '</div></div>';
+  if (g.phase === 'result') mid = '<div class="lp-word xin"><p>The secret word was</p><h2>' + esc(c.word) + '</h2><i>' + esc(c.cat) + '</i></div>' + (c.outs.length ? '<div class="lp-opts res">' + c.opts.map((o, i) => '<span class="' + (o === c.word ? 'win' : '') + (Object.values(c.last).includes(i) && o !== c.word ? ' wrong' : '') + '">' + esc(o) + '</span>').join('') + '</div>' : '');
+  const notes = r.notes.map(t => '<p class="lp-note">' + esc(t) + '</p>').join('');
+  const pts = '<ol class="mind-pts lp-pts">' + S.players.slice().sort((a, b) => (r.gains[b.id] || 0) - (r.gains[a.id] || 0)).map(p => { const n = r.gains[p.id] || 0; return '<li style="--pc:' + safeColor(p.color) + '">' + avatar(p, 'sm') + '<span>' + esc(p.name) + '</span><b class="' + (n < 0 ? 'neg' : n > 0 ? 'pos' : '') + '">' + (n ? signed(n) : '0') + '</b></li>'; }).join('') + '</ol>';
+  const btn = g.phase === 'reveal' ? (c.outs.length ? 'Last Chance' : 'Next') : g.phase === 'last' ? 'Show the word' : g.round >= LOOP_ROUNDS ? 'See who won' : 'Next round';
+  return { html: '<section class="lp-rev">' + head + '<div class="lp-revrow"><div class="lp-bars">' + bars + nobody + '</div><aside class="lp-side">' + mid + notes + pts + '</aside></div><div class="row center"><button class="btn primary big" data-act="xNext">' + btn + '</button></div></section>', done: g.phase === 'last' ? Object.keys(c.last) : null, key: g.phase + Object.keys(c.last).length };
+}
+function loopLiarWhy(st) {
+  const t = (n, w) => n + ' time' + (n === 1 ? '' : 's');
+  const parts = [];
+  if (st.safe) parts.push('Got away with it ' + t(st.safe));
+  if (st.steal) parts.push((parts.length ? 'snatched it back ' : 'Snatched it back ') + t(st.steal));
+  return parts.join(', ');
+}
+function loopAwardsHtml() {
+  const g = xG(), ids = S.players.map(p => p.id).filter(id => g.st && g.st[id]);
+  if (!ids.length) return '';
+  const best = f => { const v = ids.map(f), m = Math.max(...v); return m > 0 ? ids.filter((id, i) => v[i] === m) : []; };
+  const aw = (title, list, why) => list.length ? '<div class="xg-award"><p>' + title + '</p>' + list.slice(0, 2).map(id => avatar(player(id), 'sm') + '<b>' + esc(xName(id)) + '</b>').join(' ') + '<i>' + why + '</i></div>' : '';
+  const liar = best(id => g.st[id].safe * 2 + g.st[id].steal), det = best(id => g.st[id].right), sus = best(id => g.st[id].sus);
+  return '<div class="xg-awards">' + aw('Smooth Liar', liar, liar.length ? loopLiarWhy(g.st[liar[0]]) : '') + aw('Detective', det, det.length ? g.st[det[0]].right + ' right vote' + (g.st[det[0]].right === 1 ? '' : 's') : '') + aw('Always Sus', sus, sus.length ? 'Most votes ' + g.st[sus[0]].sus + ' time' + (g.st[sus[0]].sus === 1 ? '' : 's') + ' while in the loop' : '') + '</div>';
+}
+/* --- what the phones get --- */
+function loopPresence() {
+  const g = xG(), c = loopCur(), o = {};
+  if (!c || ['idle', 'intro', 'over'].includes(g.phase)) return o;
+  o.lp = { cat: c.cat, w: c.word, wp: c.wpid || '', outs: c.outs, qi: c.qi, nq: c.qs.length, q: c.qs[c.qi] || '', nob: xS().nobody ? 1 : 0, life: xS().life ? 1 : 0, lu: Object.keys(c.life), hint: c.hint };
+  if (g.phase === 'deal') o.done = Object.keys(c.seen);
+  if (g.phase === 'ans') o.done = Object.keys(c.done);
+  if (g.phase === 'show') o.lp.ans = c.ans[c.qi] || {};
+  if (g.phase === 'vote') o.done = Object.keys(c.votes);
+  if (g.phase === 'vote2') { o.done = Object.keys(c.done); o.lp.v1 = c.v1 || {}; }
+  if (g.phase === 'hot') o.lp.hot = c.hot;
+  if (['last', 'result'].includes(g.phase)) { o.lp.opts = c.opts; o.lp.last = c.last; }
+  if (['reveal', 'last', 'result'].includes(g.phase) && c.res) { o.lp.gains = c.res.gains; o.lp.caught = c.caught || {}; o.lp.none = c.kind === 'none' ? 1 : 0; }
+  return o;
+}
+/* --- the host phone --- */
+function loopRmQ() { const g = xG(), c = loopCur(); return c && ['ans', 'show'].includes(g.phase) ? { text: c.qs[c.qi], shown: true, tag: loopTag() } : null; }
+function loopSecret() {
+  const g = xG(), c = loopCur(), out = [];
+  if (!c || ['idle', 'intro', 'over'].includes(g.phase)) return out;
+  out.push('Secret word: ' + c.word + ' (' + c.cat + ')');
+  out.push(c.outs.length ? 'Out of the loop: ' + c.outs.map(xName).join(' and ') : 'Nobody is out of the loop this round. Keep a straight face.');
+  Object.keys(c.hint).forEach(id => out.push(xName(id) + ' bought a Lifeline.'));
+  return out;
+}
+function loopSay() {
+  const g = xG(), c = loopCur();
+  switch (g.phase) {
+    case 'idle': return 'Wait until everyone\u2019s phone is in, then tap Start the game.';
+    case 'intro': return 'Round ' + g.round + '. Read the card, then tap Let\u2019s go.';
+    case 'deal': return 'Read the category out loud: \u201c' + c.cat + '.\u201d Everyone checks their phone.';
+    case 'ans': return 'Read the question out loud: \u201c' + c.qs[c.qi] + '\u201d';
+    case 'show': return 'Read the answers out loud like a group chat. Roast the weird ones.';
+    case 'vote': return 'Everyone votes for who\u2019s out of the loop.';
+    case 'hot': return 'Hot Seat! Make them defend themselves.';
+    case 'vote2': return 'Final vote. Anyone changing their mind?';
+    case 'reveal': return 'The big reveal. Tap Last Chance.';
+    case 'last': return 'Whoever was out picks the secret word.';
+    case 'result': return 'Tap Next round.';
+    case 'over': return 'That\u2019s the game!';
+  }
+  return '';
+}
+function loopRulesHtml() {
+  return '<section><h3>Each round</h3><ul><li>The TV shows a category. Every phone shows the <b>secret word</b>, except whoever is <b>out of the loop</b>. Their phone just says so.</li><li>Everyone answers ' + LOOP_QS + ' silly questions about the word on their phone. Whoever is out has to bluff.</li><li>The answers pop up on the TV like a group chat. Then everyone votes: who had no clue?</li><li><b>Last Chance:</b> whoever was out picks the secret word from ' + LOOP_OPTS + ' options.</li><li><b>Personal</b> rounds: the secret word is <b>one of you</b>.</li></ul></section>' +
+    '<section><h3>Points</h3><ul><li>Vote for whoever was out: <b>+' + fmt(LOOP_VOTE) + '</b>.</li><li>Out of the loop and nobody caught you: <b>+' + fmt(LOOP_SAFE) + '</b>. Name the word too: <b>+' + fmt(LOOP_GUESS) + '</b> more.</li><li>Caught, but you name the word: you <b>snatch it back</b> (+' + fmt(LOOP_STEAL) + ') and everyone who voted for you loses their points.</li><li>Round ' + LOOP_ROUNDS + ' counts double.</li></ul></section>' +
+    '<section><h3>The remixes</h3><ul><li>\ud83d\udc6f <b>Double Trouble:</b> one round has 2 people out of the loop, and they don\u2019t know about each other.</li><li>\ud83d\udc40 <b>Nobody\u2019s Out:</b> one round, secretly, nobody is out. Vote <b>Nobody</b> to score +' + fmt(LOOP_NOBODY) + '.</li><li>\ud83d\udd25 <b>Hot Seat:</b> whoever gets the most votes has to defend themselves, then everyone votes again.</li><li>\ud83d\udedf <b>Lifeline:</b> if you\u2019re out, spend ' + LOOP_LIFE + ' for a secret hint (the first letter).</li></ul></section>';
+}
+
 /* ======================= THE PHONES for The Lying Sluts and Two Idiots One Brain ======================= */
 /* The phone screen lives in its own box (#bzX) so typing never gets wiped when the host's screen updates. */
 const xpFresh = (k, t) => ({ k, t, key: '', end: 0, pz: 0, ab: null, abSent: 0, cat: null, lie: '', lieSent: '', lieOpen: 1, lfm: 0, vote: null, likes: [], df: 0, words: [], done: 0, bestie: '', jx: [], lk: [], lkDone: 0, meld: '', spin: 0, tg: '' });
@@ -9408,12 +9944,13 @@ function renderXPhone(v) {
   document.body.classList.toggle('fib', !!(x && x.t === 'fib'));
   document.body.classList.toggle('mind', !!(x && x.t === 'mind'));
   document.body.classList.toggle('head', !!(x && x.t === 'head'));
+  document.body.classList.toggle('loop', !!(x && x.t === 'loop'));
   if (!x) { if (el && !el.hidden) { el.hidden = true; el.innerHTML = ''; } XP.key = ''; return; }
   if (!el) { el = document.createElement('div'); el.id = 'bzX'; el.className = 'bzx'; const b = $('#buzzer'); b.parentNode.insertBefore(el, b.nextSibling); }
   el.hidden = false;
   if (XP.k !== x.k) XP = xpFresh(x.k, x.t);
   XP.end = x.end || 0; XP.pz = x.pz || 0;
-  const view = x.t === 'fib' ? fibPhone(v, x) : x.t === 'head' ? headPhone(v, x) : mindPhone(v, x);
+  const view = x.t === 'fib' ? fibPhone(v, x) : x.t === 'head' ? headPhone(v, x) : x.t === 'loop' ? loopPhone(v, x) : mindPhone(v, x);
   if (view.key !== XP.key) {
     el.innerHTML = '<div class="bzx-in">' + view.html + '</div><ol class="bz-scores bzx-sc"></ol>';
     XP.key = view.key;
@@ -9789,6 +10326,85 @@ A.xhAnsTo = d => {
   const el = $('#bzX'), v = buzzView(); if (el && v && v.xg && v.xg.hh) xhHotDraw(el, v.xg, v.me.id);
 };
 
+/* ======================= UHHHHH.. WHAT? on the phone ======================= */
+const xlFresh = rk => ({ rk, a: '', sent: '', open: 1, ok: 0, life: 0, v: '', d: 0, p: null });
+let XL = xlFresh('');
+function xlSend(extra) { xpSend(Object.assign(XL.life ? { life: 1 } : {}, extra || {})); }
+// the top of the phone: your secret word, or the bad news
+function xlCard(L, me, x, big) {
+  const out = (L.outs || []).includes(me);
+  if (out) {
+    const canLife = L.life && !(L.lu || []).includes(me) && !XL.life && ['deal', 'ans', 'show'].includes(x.ph), hint = L.hint && L.hint[me];
+    return '<div class="xl-out' + (big ? ' big' : '') + '"><b>YOU\u2019RE OUT OF THE LOOP</b><p>Category: <b>' + esc(L.cat) + '</b></p>' + (big ? '<p>Everyone else knows the word. Blend in. Answer like you know.</p>' : '') +
+      (hint ? '<p class="xl-hint">\ud83d\udedf ' + esc(hint) + '</p>' : canLife ? '<button class="btn xl-life" data-act="xlLife">\ud83d\udedf Lifeline: a secret hint (\u2212' + LOOP_LIFE + ')</button>' : XL.life ? '<p class="xl-hint">\ud83d\udedf Getting your hint\u2026</p>' : '') + '</div>';
+  }
+  const meW = L.wp && L.wp === me;
+  return '<div class="xl-word' + (big ? ' big' : '') + '"><i>' + esc(L.cat) + '</i><b>' + (meW ? 'YOU \ud83d\ude33' : esc(L.w)) + '</b>' + (big ? '<p>' + (meW ? 'The secret word is <b>you</b>. Answer about yourself.' : 'Don\u2019t say it! Somebody doesn\u2019t know it.') + '</p>' : '') + '</div>';
+}
+function loopPhone(v, x) {
+  const me = v.me.id, c = xpCommon(v, x);
+  if (c) return c;
+  const L = x.lp;
+  if (!L) return { key: XP.k + ':?', html: xpMsg('Watch the TV!', '') };
+  const rk = x.gid + ':' + x.r;
+  if (XL.rk !== rk) XL = xlFresh(rk);
+  if (XL.life && (L.lu || []).includes(me)) XL.life = 0;
+  const out = (L.outs || []).includes(me), done = Array.isArray(x.done) && x.done.includes(me), lifeKey = (L.hint && L.hint[me] ? 'h' : '') + XL.life;
+  const ckey = XP.k + ':' + lifeKey + ':';
+  if (x.ph === 'deal') {
+    const ok = done || XL.ok;
+    return { key: ckey + 'd' + ok, html: xlCard(L, me, x, true) + (ok ? xpMsg('Got it!', 'Waiting for everyone else.') : '<button class="btn primary big xp-big" data-act="xlOk">Got it</button>') };
+  }
+  if (x.ph === 'ans') {
+    if (XL.ak !== XP.k) { XL.ak = XP.k; XL.a = ''; XL.sent = ''; XL.open = 1; }
+    const st = XL.sent && !XL.open ? (done ? 'ok' : 'wait') : 'form';
+    if (st !== 'form') return { key: ckey + 'a' + st, html: xlCard(L, me, x) + '<div class="xp-q"><p class="xp-cat">Question ' + (L.qi + 1) + ' of ' + L.nq + '</p><p class="xp-qt">' + esc(L.q) + '</p></div>' + xpMsg(st === 'ok' ? 'Locked in!' : 'Sending\u2026', 'You said: <b>\u201c' + esc(XL.sent) + '\u201d</b>', '<button class="btn ghost" data-act="xlEdit">Change it</button>') };
+    return {
+      key: ckey + 'a' + st,
+      html: xlCard(L, me, x) + '<div class="xp-card"><p class="xp-cat">Question ' + (L.qi + 1) + ' of ' + L.nq + ' ' + xpClockHtml() + '</p><h2 class="xp-h xl-q">' + esc(L.q) + '</h2>' +
+        '<input class="input xp-in" id="xlAns" maxlength="60" autocomplete="off" enterkeyhint="send" placeholder="' + (out ? 'Bluff it\u2026' : 'Your answer') + '"><p class="ferr" id="xlErr" aria-live="polite"></p><button class="btn primary big xp-big" data-act="xlAns">Send</button></div>',
+      after: el => { const i = el.querySelector('#xlAns'); if (!i) return; i.value = XL.a || ''; i.addEventListener('input', () => { XL.a = i.value; }); i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); A.xlAns(); } }); setTimeout(() => { try { i.focus({ preventScroll: true }); } catch (e) { /* fine */ } }, 30); }
+    };
+  }
+  if (x.ph === 'show') {
+    const a = L.ans || {};
+    return { key: ckey + 's' + Object.keys(a).length, html: xlCard(L, me, x) + '<div class="xp-q"><p class="xp-qt">' + esc(L.q) + '</p></div><div class="xl-chat">' + Object.keys(a).map(id => '<p class="' + (id === me ? 'me' : '') + '"><b>' + esc(xpName(id)) + '</b>' + esc(a[id]) + '</p>').join('') + '</div><p class="xp-help">Who sounds clueless?</p>' };
+  }
+  if (x.ph === 'vote' || x.ph === 'vote2') {
+    if (x.ph === 'vote2' && !XL.v2) { XL.v2 = 1; XL.d = 0; if (L.v1 && L.v1[me]) XL.v = L.v1[me]; }
+    if (x.ph === 'vote' && XL.v2) { XL.v2 = 0; }
+    const others = xpPlayers().filter(p => p.id !== me), fin = x.ph === 'vote2';
+    const opts = others.map(p => '<button class="xl-v' + (XL.v === p.id ? ' on' : '') + '" data-act="xlVote" data-id="' + esc(p.id) + '">' + avatar(p, 'sm') + '<span>' + esc(p.name) + '</span></button>').join('') + (L.nob ? '<button class="xl-v nob' + (XL.v === 'nobody' ? ' on' : '') + '" data-act="xlVote" data-id="nobody"><span class="xl-shrug">\ud83e\udd37</span><span>Nobody\u2019s out!</span></button>' : '');
+    return { key: ckey + 'v' + x.ph + XL.v + (fin ? (done || XL.d ? 'd' : '') : ''), html: xlCard(L, me, x) + '<div class="xp-card"><h2 class="xp-h">' + (fin ? 'Final vote!' : 'Who\u2019s out of the loop?') + ' ' + xpClockHtml() + '</h2>' + (fin ? '<p class="xp-lead">' + (done || XL.d ? 'Locked in. You can still change it.' : 'Keep your vote or change it.') + '</p>' : '') + '<div class="xl-vs">' + opts + '</div>' + (fin && XL.v && !(done || XL.d) ? '<button class="btn primary big xp-big" data-act="xlKeep">Keep my vote</button>' : '') + '</div>' };
+  }
+  if (x.ph === 'hot') {
+    const hot = L.hot || [], mine = hot.includes(me);
+    return { key: ckey + 'h' + mine, html: mine ? '<div class="xl-hot"><b>\ud83d\udd25 HOT SEAT \ud83d\udd25</b><p>Everyone thinks it\u2019s you. Defend yourself, out loud, right now.</p></div>' + xlCard(L, me, x) : xlCard(L, me, x) + xpMsg('\ud83d\udd25 Hot Seat', hot.map(id => esc(xpName(id))).join(' and ') + (hot.length > 1 ? ' have' : ' has') + ' to defend ' + (hot.length > 1 ? 'themselves' : 'it') + '. Grill them.') };
+  }
+  if (x.ph === 'reveal' || x.ph === 'last' || x.ph === 'result') {
+    const n = (L.gains && L.gains[me]) || 0, caught = L.caught && L.caught[me];
+    if (x.ph === 'last' && out) {
+      const picked = XL.p != null ? XL.p : (L.last && L.last[me] != null ? L.last[me] : null);
+      return { key: ckey + 'l' + picked, html: '<div class="xl-out"><b>LAST CHANCE</b><p>' + (caught ? 'You got caught. Name the word and you snatch the points back!' : 'You got away with it. Name the word for +' + LOOP_GUESS + ' more.') + '</p><p>Category: <b>' + esc(L.cat) + '</b></p></div><div class="xl-opts">' + (L.opts || []).map((o, i) => '<button class="xl-o' + (picked === i ? ' on' : '') + '" data-act="xlPick" data-i="' + i + '"' + (picked != null ? ' disabled' : '') + '>' + esc(o) + '</button>').join('') + '</div>' };
+    }
+    const msg = x.ph === 'result' ? 'The word was <b>\u201c' + esc(L.w) + '\u201d</b>. ' : '';
+    const head = L.none ? 'Nobody was out!' : out ? (caught ? 'You got caught!' : 'You got away with it!') : 'Watch the TV!';
+    return { key: ckey + 'r' + x.ph + n, html: xpMsg(head, msg + 'This round: <b class="' + (n < 0 ? 'neg' : 'pos') + '">' + (n ? signed(n) : '0') + '</b>' + (x.ph === 'last' && !out ? '<br>' + (L.outs || []).map(id => esc(xpName(id))).join(' and ') + ' is guessing the word\u2026' : '')) };
+  }
+  return { key: XP.k + ':?', html: xpMsg('Watch the TV!', '') };
+}
+A.xlOk = () => { XL.ok = 1; xlSend({ ok: 1 }); SFX.pick(); renderBuzzer(); };
+A.xlLife = () => { if (XL.life) return; XL.life = 1; xlSend(XL.sent && !XL.open ? { a: XL.sent, d: 1 } : XL.ok ? { ok: 1 } : {}); SFX.powerup(); renderBuzzer(); };
+A.xlAns = () => {
+  const i = $('#xlAns'), e = $('#xlErr'), t = i ? String(i.value).replace(/\s+/g, ' ').trim().slice(0, 60) : '';
+  if (!t) { if (e) e.textContent = 'Type an answer first.'; return; }
+  XL.a = t; XL.sent = t; XL.open = 0; xlSend({ a: t, d: 1 }); SFX.pick(); try { if (navigator.vibrate) navigator.vibrate(20); } catch (err) { /* fine */ } renderBuzzer();
+};
+A.xlEdit = () => { XL.open = 1; XL.a = XL.sent; renderBuzzer(); };
+A.xlVote = d => { XL.v = d.id; const fin = (buzzView().xg || {}).ph === 'vote2'; if (fin) XL.d = 1; xlSend(fin ? { v: d.id, d: 1 } : { v: d.id }); SFX.pick(); try { if (navigator.vibrate) navigator.vibrate(20); } catch (e) { /* fine */ } renderBuzzer(); };
+A.xlKeep = () => { if (!XL.v) return; XL.d = 1; xlSend({ v: XL.v, d: 1 }); SFX.pick(); renderBuzzer(); };
+A.xlPick = d => { if (XL.p != null) return; XL.p = Number(d.i); xlSend({ p: XL.p }); SFX.pick(); renderBuzzer(); };
+
 /* --- music for the two new games: The Lying Sluts gets a slow late-night groove, Two Idiots One Brain a goofy bounce --- */
 const XFIB_PROG = [{ r: 33, ch: [60, 64, 67, 71] }, { r: 38, ch: [60, 64, 65, 69] }, { r: 29, ch: [57, 60, 64, 67] }, { r: 28, ch: [59, 62, 67, 68] }];
 const XFIB_LEAD = [76, 74, 72, 71, 72, 69, 67, 69];
@@ -9823,11 +10439,28 @@ function headStepAt(step, t) {
   if (bar === 1 && (s === 10 || s === 11 || s === 12)) tone(mtof(p.ch[s - 10] + 12), 0.12, { t: at, type: 'square', lp: 3000, vol: 0.03, dest: d });
   if (bar === 3 && s === 12) tone(400, 0.4, { t: at, to: 1200, slide: 0.35, type: 'sine', vol: 0.05, dest: d });
 }
+// Uhhhhh.. What?: a sneaky pizzicato groove, like everyone's whispering about you
+const XLOOP_PROG = [{ r: 38, ch: [62, 65, 69] }, { r: 34, ch: [58, 62, 65] }, { r: 36, ch: [60, 64, 67] }, { r: 33, ch: [57, 61, 64] }];
+const XLOOP_MEL = [74, 77, 76, 74, 72, 74, 69, 0];
+function loopStepAt(step, t) {
+  const d = musicGain, bar = Math.floor(step / 16) % 4, s = step % 16, p = XLOOP_PROG[bar], at = t + (s % 2 ? STEP * 0.1 : 0);
+  if (s % 4 === 0) tone(mtof(p.r + (s === 8 ? 7 : s === 12 ? 12 : 0)), 0.13, { t: at, type: 'triangle', lp: 900, vol: 0.2, attack: 0.003, dest: d });
+  if (s === 4 || s === 12) { noise(0.05, { t: at, f: 1900, q: 3, vol: 0.12, dest: d }); noise(0.03, { t: at + 0.012, ft: 'highpass', f: 5000, vol: 0.05, dest: d }); }
+  if (s === 2 || s === 6 || s === 10 || s === 14) p.ch.forEach((n, i) => tone(mtof(n), 0.07, { t: at + i * 0.012, type: 'triangle', vol: 0.03, attack: 0.002, dest: d }));
+  if (bar % 2 === 1 && s % 2 === 0) { const n = XLOOP_MEL[s / 2]; if (n) tone(mtof(n), 0.09, { t: at, type: 'square', lp: 2600, vol: 0.022, attack: 0.002, dest: d }); }
+  if (bar === 3 && s === 15) { tone(1318, 0.12, { t: at, type: 'sine', vol: 0.03, dest: d }); tone(1760, 0.18, { t: at + 0.08, type: 'sine', vol: 0.025, dest: d }); }
+}
 
 /* --- the sounds when you switch to these two games on the title screen --- */
 // The Lying Sluts: velvet curtain swish + record scratch, then a bass drop, a sleazy sax slide, a kiss and a wolf whistle
 // Two Idiots One Brain: a hydraulic lab door with computer beeps, then power-up beeps, a ray gun zap, a crackle, a boing and computer chatter
 function xDoorSnd(t) {
+  if (t === 'loop') {
+    // keyboard typing, then a message whoosh
+    for (let i = 0; i < 6; i++) noise(0.025, { at: i * 0.065 + Math.random() * 0.02, ft: 'highpass', f: 2800 + Math.random() * 1500, vol: 0.14 });
+    tone(420, 0.18, { at: 0.42, to: 1400, slide: 0.16, type: 'sine', vol: 0.12 });
+    return;
+  }
   if (t === 'head') {
     // tick, tock, then a big slimy squelch
     tone(1900, 0.03, { type: 'square', lp: 4000, vol: 0.06 }); tone(1400, 0.03, { at: 0.16, type: 'square', lp: 4000, vol: 0.06 });
@@ -9849,6 +10482,14 @@ function xDoorSnd(t) {
   noise(0.12, { at: 0.42, ft: 'lowpass', f: 320, vol: 0.3 });
 }
 function xLandSnd(t) {
+  if (t === 'loop') {
+    // two message pings, then a cartoon "huh?"
+    tone(1318, 0.18, { type: 'sine', vol: 0.16 }); tone(1760, 0.3, { at: 0.11, type: 'sine', vol: 0.14 });
+    tone(1318, 0.16, { at: 0.42, type: 'sine', vol: 0.13 }); tone(1760, 0.28, { at: 0.53, type: 'sine', vol: 0.12 });
+    tone(196, 0.22, { at: 0.95, to: 175, slide: 0.15, type: 'triangle', vol: 0.3, vib: 9, vibDepth: 8 });
+    tone(220, 0.42, { at: 1.2, to: 392, slide: 0.36, type: 'triangle', vol: 0.3, vib: 7, vibDepth: 10 });
+    return;
+  }
   if (t === 'head') {
     // the alarm clock goes off, a slime splat, a slide whistle and a boing
     for (let i = 0; i < 14; i++) tone(i % 2 ? 2350 : 2800, 0.045, { at: i * 0.05, type: 'square', lp: 5200, vol: 0.05 });
@@ -9877,6 +10518,7 @@ function xLandSnd(t) {
   for (let i = 0; i < 10; i++) tone(600 + Math.floor(Math.random() * 9) * 220, 0.035, { at: 0.95 + i * 0.045, type: 'square', lp: 4000, vol: 0.028 });
 }
 function xOpenSnd(t) {
+  if (t === 'loop') { tone(880, 0.08, { to: 1320, slide: 0.06, type: 'sine', vol: 0.14 }); noise(0.2, { ft: 'highpass', f: 2500, vol: 0.08, attack: 0.02 }); return; }
   if (t === 'head') { noise(0.36, { ft: 'lowpass', f: 400, fto: 1500, vol: 0.24 }); tone(180, 0.2, { to: 420, slide: 0.16, vol: 0.12, vib: 20, vibDepth: 40 }); return; }
   if (t === 'fib') { noise(0.45, { ft: 'lowpass', f: 600, fto: 2200, vol: 0.2, attack: 0.05 }); return; }
   noise(0.3, { ft: 'highpass', f: 3000, vol: 0.16, attack: 0.02 });
@@ -9888,9 +10530,10 @@ const GAME_SAY = {
   feud: 'The Official Unofficial Super Best Totally Awesome Extremely Amazing Ultra Mega Deluxe Vibe and Feud',
   fib: 'The Lying Sluts',
   mind: 'The Great Mega Mind Matching Extravaganza of Two Idiots and One Brain',
-  head: 'Time for Head'
+  head: 'Time for Head',
+  loop: 'Uhhhhh... What?'
 };
-const welcomeLine = () => 'Welcome to ' + (GAME_SAY[S.settings.gameType] || 'the show') + '.';
+const welcomeLine = () => { const n = GAME_SAY[S.settings.gameType] || 'the show'; return 'Welcome to ' + n + (/[?!.]$/.test(n) ? '' : '.'); };
 // a British voice: the best male UK English voice the device has, then any UK voice, then any English voice
 function britVoice() {
   const ss = window.speechSynthesis;
@@ -9985,7 +10628,7 @@ function titleHtml(still) {
   const fe = isFeud(), xt = isX() ? S.settings.gameType : '', sub = xt ? XG_SUB[xt] : fe ? (S.feud.mode === 'teams' ? fSides().map(s => s.name).join(' vs ') : 'Free for all') : String(S.board.title || '').replace(/^\s*p3\s*trivia\s*/i, '').trim();
   return '<div class="ts-inner' + (still ? ' still' : '') + '">' +
     '<p class="ts-presents">Whylo P Presents\u2026</p>' +
-    '<div class="ts-type" role="group" aria-label="Game type">' + [['trivia', 'P3 Trivia'], ['feud', 'Vibe and Feud'], ['fib', 'The Lying Sluts'], ['mind', 'Two Idiots One Brain'], ['head', 'Time for Head']].map(x => '<button data-act="setGameType" data-t="' + x[0] + '" aria-pressed="' + (S.settings.gameType === x[0]) + '">' + x[1] + '</button>').join('') + '</div>' +
+    '<div class="ts-type" role="group" aria-label="Game type">' + [['trivia', 'P3 Trivia'], ['feud', 'Vibe and Feud'], ['fib', 'The Lying Sluts'], ['mind', 'Two Idiots One Brain'], ['head', 'Time for Head'], ['loop', 'Uhhhhh.. What?']].map(x => '<button data-act="setGameType" data-t="' + x[0] + '" aria-pressed="' + (S.settings.gameType === x[0]) + '">' + x[1] + '</button>').join('') + '</div>' +
     (xt ? '<div class="ts-sign xsign ' + xt + '">' + xSignHtml(xt, 'lg') + '</div>' : '<div class="ts-sign' + (fe ? ' vf marquee" data-gap="30" data-inset="10" data-bs="10"' : ' p3"') + '>' + (fe ? feudSignHtml('lg', true) : p3SignHtml('lg')) + '</div>') +
     (sub ? '<p class="ts-sub">' + esc(sub) + '</p>' : '') +
     (fe && S.feud.mode === 'teams' ? '<button class="ts-rename" data-act="fTeamEdit">Rename the teams</button>' : '') +
@@ -10073,7 +10716,7 @@ function applyGameType(t, pop) {
 }
 let modeBusy = false;
 A.setGameType = d => {
-  const t = ['feud', 'fib', 'mind', 'head'].includes(d.t) ? d.t : 'trivia';
+  const t = ['feud', 'fib', 'mind', 'head', 'loop'].includes(d.t) ? d.t : 'trivia';
   if (S.settings.gameType === t || modeBusy) return;
   const dr = $('#modeDoors');
   if (!dr || reduced) { if (XG_TYPES.includes(t)) xLandSnd(t); else SFX.pick(); applyGameType(t, false); return; }
@@ -10105,7 +10748,7 @@ function start(data) {
   if (!liveStarted) { liveStarted = true; connectLive(); }
 }
 const hot = window.hostApp && window.hostApp.hot;
-if (hot && typeof hot.snapshot === 'function') { try { hot.snapshot(() => ({ S: { board: S.board, players: S.players, settings: S.settings, game: S.game, feud: S.feud, fg: S.fg, fib: S.fib, mind: S.mind, head: S.head }, screen })); } catch (e) { /* optional */ } }
+if (hot && typeof hot.snapshot === 'function') { try { hot.snapshot(() => ({ S: { board: S.board, players: S.players, settings: S.settings, game: S.game, feud: S.feud, fg: S.fg, fib: S.fib, mind: S.mind, head: S.head, loop: S.loop }, screen })); } catch (e) { /* optional */ } }
 if (hot && typeof hot.ready === 'function') hot.ready(start); else start((hot && hot.data) || {});
 })();
 </script>
