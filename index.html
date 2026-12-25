@@ -2480,13 +2480,18 @@ small.hm-ar{font-size:15px!important;color:#5a2a12!important;font-weight:700}
 .hm-pen small{max-width:260px;overflow-wrap:anywhere}
 .hm-same{appearance:none;cursor:pointer;font:inherit;font-size:11px;font-weight:800;color:#7a5a46;background:transparent;border:2px dashed #b89a80;border-radius:999px;padding:2px 10px;margin-top:2px}
 .hm-same:hover{background:#fff4d6;color:#231815;border-color:#231815}
-.hm-pen.herd .hm-same{display:none}
+.hm-pen.herd:not(.solo) .hm-same{display:none}
 .xm-ar{font-size:19px!important;line-height:1.4;margin-top:4px!important;opacity:.92}
 .xm-tr{font-size:14px;color:#ffd0e4;font-weight:700}
 
 .hm-pick{display:flex;flex-wrap:wrap;gap:16px 34px;justify-content:center;padding:14px 22px;border-radius:20px;background:rgba(35,24,21,.55);border:3px solid #f2c14e}
 .hm-pick p{margin:0 0 6px;font-family:'Bungee',sans-serif;font-size:14px;color:#f2c14e;text-align:center}
 .hm-pick .xsegs{justify-content:center}
+/* Reverse: be different */
+.hm-rev{display:inline-block;padding:2px 10px;margin-right:6px;border-radius:999px;background:#ff4fa3;color:#fff;letter-spacing:.06em}
+.hm-pen.copy{opacity:.78;filter:saturate(.7)}
+.hm-pen.copy.pig{opacity:1;filter:none}
+.hm-bell.cp{background:#5b6275;color:#fff}
 
 </style></head><body>
 
@@ -8628,7 +8633,7 @@ function xDefaults(t) {
   return t === 'fib' ? { src: 'mix', timer: 'long', defib: true, shame: true }
     : t === 'head' ? { src: 'mix', timer: 'long', dbl: true, hot: true }
     : t === 'loop' ? { src: 'mix', timer: 'long', dbl2: true, nobody: true, hotseat: true, life: true }
-    : t === 'herd' ? { src: 'mix', timer: 'long', cash: true, clean: false }
+    : t === 'herd' ? { src: 'mix', timer: 'long', cash: true, clean: false, rev: false }
     : { src: 'mix', timer: 'long', showdown: true, bestie: true, bomb: true, jinx: true, wheel: true };
 }
 function xFresh() { return { phase: 'idle', sk: 0, gid: uid(), score: {}, round: 0, mult: 1, dl: 0, dur: 0, paused: 0, tk: '' }; }
@@ -8952,7 +8957,7 @@ function xSetupHtml() {
   return '<section><h3>' + esc(XG_SHORT[t]) + '</h3>' +
     '<p class="help" style="margin:0 0 6px">' + (t === 'head' ? 'Cards' : t === 'loop' ? 'Words' : t === 'herd' ? 'Questions about the players' : 'Questions') + '</p><div class="xsegs">' + (t === 'herd' ? seg('src', 'general', 'None') + seg('src', 'mix', 'Some') + seg('src', 'personal', 'All') : seg('src', 'general', 'General') + seg('src', 'personal', 'Personal') + seg('src', 'mix', 'Mix')) + '</div>' +
     '<p class="help" style="margin:4px 0 12px">' + (t === 'herd' ? 'None: only regular questions. Some: about 1 in 3 is about you all, like \u201cWho here is always late?\u201d All: every question is about you all.' : t === 'loop' ? 'General: extra spicy words (nightstand stuff, bad decisions, date spots\u2026). Personal: the secret word is one of you.' : t === 'head' ? 'General: extra spicy cards (animals, food, famous people, bad decisions\u2026). Personal: everyone first writes 3 cards for the next player: people you know, things they did, inside jokes.' : t === 'fib' ? 'General: weird facts that are really true. Personal: everyone confesses something about themselves first, then the others lie about it.' : 'General: spicy prompts. Personal: prompts about the players, like \u201cWords that describe Donny\u2019s rizz.\u201d') + ' Mix does both.</p>' +
-    (t === 'herd' ? '<p class="help" style="margin:0 0 6px">Spice</p><div class="xsegs">' + ['0', '1'].map(v => '<button class="xseg' + (!!s.clean === (v === '1') ? ' on' : '') + '" data-act="xSet" data-k="clean" data-v="' + v + '" aria-pressed="' + (!!s.clean === (v === '1')) + '">' + (v === '1' ? 'Clean' : 'Extra spicy') + '</button>').join('') + '</div><p class="help" style="margin:4px 0 12px">Clean: no sex, drinking or swearing. Good with family. Both decks are in English and Arabic.</p>' : '') +
+    (t === 'herd' ? '<p class="help" style="margin:0 0 6px">Spice</p><div class="xsegs">' + ['0', '1'].map(v => '<button class="xseg' + (!!s.clean === (v === '1') ? ' on' : '') + '" data-act="xSet" data-k="clean" data-v="' + v + '" aria-pressed="' + (!!s.clean === (v === '1')) + '">' + (v === '1' ? 'Clean' : 'Extra spicy') + '</button>').join('') + '</div><p class="help" style="margin:4px 0 12px">Clean: no sex, drinking or swearing. Good with family. Both decks are in English and Arabic.</p><p class="help" style="margin:0 0 6px">Mode</p><div class="xsegs">' + ['0', '1'].map(v => '<button class="xseg' + (!!s.rev === (v === '1') ? ' on' : '') + '" data-act="xSet" data-k="rev" data-v="' + v + '" aria-pressed="' + (!!s.rev === (v === '1')) + '">' + (v === '1' ? '\ud83d\udd04 Reverse' : 'Normal') + '</button>').join('') + '</div><p class="help" style="margin:4px 0 12px">Reverse: be different. Nobody else said it? A cow. Matched anyone? No cow, and someone in the biggest herd gets the Pig.</p>' : '') +
     '<p class="help" style="margin:0 0 6px">Timers</p><div class="xsegs">' + seg('timer', 'normal', 'Normal') + seg('timer', 'long', 'Long for Discord') + '</div>' +
     '<p class="help" style="margin:4px 0 12px">Every step ends early as soon as everyone is in.</p>' +
     '<p class="help" style="margin:0 0 6px">Remixes</p><div class="xtogs">' + rem + '</div></section>';
@@ -10672,8 +10677,23 @@ function herdGroup(c) {
   }).sort((a, b) => b.pids.length - a.pids.length || a.a.localeCompare(b.a));
 }
 // work out the cows and the Pig for this question, from the scores before it (so a merge can redo it)
+// Reverse: you want to be different. Nobody else said it? A cow. Matched anyone? Nothing, and the Pig goes to someone in the biggest herd
+const herdRev = () => !!xS().rev;
+const herdHash = t => { let h = 7; for (const ch of String(t)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
+function herdScoreRev(g, c, groups, m) {
+  const matched = groups.filter(x => x.pids.length >= 2), uniq = groups.filter(x => x.pids.length === 1), gain = {};
+  uniq.forEach(x => { gain[x.pids[0]] = m; });
+  let pig = '';
+  if (matched.length) { const top = matched[0].pids.length, cand = matched.filter(x => x.pids.length === top).flatMap(x => x.pids).sort(); pig = cand[herdHash(c.text + '|' + cand.join(',')) % cand.length]; }
+  g.score = Object.assign({}, c.base);
+  S.players.forEach(p => { if (g.score[p.id] == null) g.score[p.id] = 0; });
+  Object.keys(gain).forEach(id => { g.score[id] = (g.score[id] || 0) + gain[id]; });
+  g.pig = pig || c.pigBefore || '';
+  c.res = { groups, herd: -1, rev: 1, tie: false, gain, pig, from: pig && c.pigBefore && c.pigBefore !== pig ? c.pigBefore : '', none: !uniq.length };
+}
 function herdScore() {
   const g = xG(), c = herdCur(), groups = herdGroup(c), m = c.cash ? HERD_CASH : 1;
+  if (herdRev()) { herdScoreRev(g, c, groups, m); return; }
   const top = groups.length ? groups[0].pids.length : 0, nTop = groups.filter(x => x.pids.length === top).length;
   const herd = top >= 2 && nTop === 1 ? 0 : -1;
   const solos = groups.filter(x => x.pids.length === 1);
@@ -10698,7 +10718,7 @@ function herdReveal(force) {
   let fx = {};
   act(() => { herdScore(); xStep('herd'); xTimer('hherd'); fx = c.res; });
   if (fx.pig) { setTimeout(() => herdOink(), 900); }
-  if (fx.herd === 0) { SFX.yay(); if (c.cash) { stamp('CASH COW!', 'gold'); cannons(80); } }
+  if (fx.herd === 0 || (fx.rev && Object.keys(fx.gain || {}).length)) { SFX.yay(); if (c.cash) { stamp('CASH COW!', 'gold'); cannons(80); } }
   else SFX.sad();
 }
 A.herdMerge = d => {
@@ -10715,7 +10735,8 @@ function herdLog() {
   const g = xG(), c = herdCur();
   if (!c || !c.res || c.logged) return;
   c.logged = 1;
-  if (c.res.herd === 0) c.res.groups[0].pids.forEach(id => { if (g.st[id]) g.st[id].herd++; });
+  if (c.res.rev) c.res.groups.filter(x => x.pids.length >= 2).forEach(x => x.pids.forEach(id => { if (g.st[id]) g.st[id].herd++; }));
+  else if (c.res.herd === 0) c.res.groups[0].pids.forEach(id => { if (g.st[id]) g.st[id].herd++; });
   if (c.res.pig && g.st[c.res.pig]) g.st[c.res.pig].pig++;
   c.res.groups.filter(x => x.pids.length === 1).forEach(x => { if (g.st[x.pids[0]]) g.st[x.pids[0]].solo++; });
   g.log.push({ q: c.text, herd: c.res.herd === 0 ? c.res.groups[0].a : '', pig: c.res.pig });
@@ -10776,27 +10797,30 @@ function herdTag() {
   const g = xG();
   if (g.phase === 'idle' || g.phase === 'over' || g.phase === 'intro') return '';
   const c = herdCur();
-  return 'Question ' + (g.qi + 1) + ' of ' + HERD_MAXQ + ' \u00b7 First to ' + HERD_WIN + ' cows' + (c && c.cash ? ' \u00b7 \ud83d\udcb0 Cash Cow' : '') + (xS().clean ? ' \u00b7 Clean' : '');
+  return 'Question ' + (g.qi + 1) + ' of ' + HERD_MAXQ + ' \u00b7 First to ' + HERD_WIN + ' cows' + (c && c.cash ? ' \u00b7 \ud83d\udcb0 Cash Cow' : '') + (xS().clean ? ' \u00b7 Clean' : '') + (herdRev() ? ' \u00b7 \ud83d\udd04 Reverse' : '');
 }
 const herdPigBadge = () => '<i class="hd-pigb" title="Has the Pig">' + HERD_PIG + '</i>';
 function herdView() {
   const g = xG(), c = herdCur(), s = xS();
   const badge = g.pig ? { [g.pig]: herdPigBadge() } : null;
   switch (g.phase) {
-    case 'idle': return { html: xLobbyHtml().replace('<div class="row center">', herdLobbyPick() + '<div class="row center">'), key: 'idle' + s.src + (s.clean ? 'c' : '') };
-    case 'intro': return { html: xIntroHtml('Think like the herd', 'First to ' + HERD_WIN + ' cows', ['A question shows up. Everyone types <b>one</b> answer. Don\u2019t be clever. Say what <b>everyone else</b> will say.', 'The <b>biggest herd</b> gets a cow each \ud83d\udc04. A tie for the biggest? Nobody does.', 'If you\u2019re the <b>only one</b> who matched nobody, you get <b>the Pig</b> \ud83d\udc37. You keep it until someone else is the odd one out, and <b>you can\u2019t win while you have it</b>.', 'First to <b>' + HERD_WIN + ' cows</b> without the Pig wins. Or the most cows after ' + HERD_MAXQ + ' questions.'].concat(s.cash ? ['\ud83d\udcb0 <b>Cash Cow:</b> some questions are worth <b>2 cows</b>.'] : [], s.clean ? ['\ud83e\uddfc <b>Clean questions</b> tonight. No sex, drinking or swearing.'] : [])), badge };
+    case 'idle': return { html: xLobbyHtml().replace('<div class="row center">', herdLobbyPick() + '<div class="row center">'), key: 'idle' + s.src + (s.clean ? 'c' : '') + (s.rev ? 'r' : '') };
+    case 'intro': if (s.rev) return { html: xIntroHtml('\ud83d\udd04 Reverse: be different', 'First to ' + HERD_WIN + ' cows', ['A question shows up. Everyone types <b>one</b> answer. This time <b>don\u2019t</b> say what everyone else says.', 'If <b>nobody else</b> said your answer, you get a cow \ud83d\udc04.', 'Matched <b>anyone</b>? No cow. And someone from the <b>biggest herd</b> gets <b>the Pig</b> \ud83d\udc37. <b>You can\u2019t win while you have it.</b>', 'First to <b>' + HERD_WIN + ' cows</b> without the Pig wins. Or the most cows after ' + HERD_MAXQ + ' questions.'].concat(s.cash ? ['\ud83d\udcb0 <b>Cash Cow:</b> some questions are worth <b>2 cows</b>.'] : [], s.clean ? ['\ud83e\uddfc <b>Clean questions</b> tonight. No sex, drinking or swearing.'] : [])), badge };
+      return { html: xIntroHtml('Think like the herd', 'First to ' + HERD_WIN + ' cows', ['A question shows up. Everyone types <b>one</b> answer. Don\u2019t be clever. Say what <b>everyone else</b> will say.', 'The <b>biggest herd</b> gets a cow each \ud83d\udc04. A tie for the biggest? Nobody does.', 'If you\u2019re the <b>only one</b> who matched nobody, you get <b>the Pig</b> \ud83d\udc37. You keep it until someone else is the odd one out, and <b>you can\u2019t win while you have it</b>.', 'First to <b>' + HERD_WIN + ' cows</b> without the Pig wins. Or the most cows after ' + HERD_MAXQ + ' questions.'].concat(s.cash ? ['\ud83d\udcb0 <b>Cash Cow:</b> some questions are worth <b>2 cows</b>.'] : [], s.clean ? ['\ud83e\uddfc <b>Clean questions</b> tonight. No sex, drinking or swearing.'] : [])), badge };
     case 'ask': {
       const n = Object.keys(c.done).length;
-      return { html: '<section class="hm-ask">' + (c.cash ? '<div class="hm-cash xin">\ud83d\udcb0 CASH COW \u00b7 worth ' + HERD_CASH + ' cows</div>' : '') + '<div class="hm-q xin"><p>Question ' + (g.qi + 1) + (c.src === 'p' ? ' \u00b7 about you' : '') + '</p><h2>' + esc(c.text) + '</h2>' + (c.ar && arsOn() ? '<h3 class="hm-ar" lang="ar" dir="rtl">' + esc(c.ar) + '</h3>' : '') + '</div><p class="xg-lead">Type <b>one</b> answer on your phone, in English or Arabic. Say what everyone else will say.</p><p class="xg-lead hm-ar" lang="ar" dir="rtl">اكتب جواب واحد على تلفونك. قول اللي رح يقولوه الكل.</p><p class="hm-count">' + n + ' of ' + S.players.length + ' in</p>' + (g.pig ? '<p class="hm-pignow">' + herdPigBadge() + '<b>' + esc(xName(g.pig)) + '</b> has the Pig. Don\u2019t be next.</p>' : '') + (c.hold ? '<p class="hm-count">Translating the Arabic answers\u2026</p>' : '') + '<div class="row center"><button class="btn primary big" data-act="xNext">Show the herd</button></div></section>', done: Object.keys(c.done), key: 'ask' + c.i + (c.hold ? 'h' : ''), badge };
+      return { html: '<section class="hm-ask">' + (c.cash ? '<div class="hm-cash xin">\ud83d\udcb0 CASH COW \u00b7 worth ' + HERD_CASH + ' cows</div>' : '') + '<div class="hm-q xin"><p>Question ' + (g.qi + 1) + (c.src === 'p' ? ' \u00b7 about you' : '') + '</p><h2>' + esc(c.text) + '</h2>' + (c.ar && arsOn() ? '<h3 class="hm-ar" lang="ar" dir="rtl">' + esc(c.ar) + '</h3>' : '') + '</div>' + (s.rev ? '<p class="xg-lead"><b class="hm-rev">\ud83d\udd04 REVERSE</b> Type <b>one</b> answer on your phone. Say something <b>nobody else</b> will say.</p><p class="xg-lead hm-ar" lang="ar" dir="rtl">اكتب جواب واحد. قول شي ما حدا غيرك رح يقوله.</p>' : '<p class="xg-lead">Type <b>one</b> answer on your phone, in English or Arabic. Say what everyone else will say.</p><p class="xg-lead hm-ar" lang="ar" dir="rtl">اكتب جواب واحد على تلفونك. قول اللي رح يقولوه الكل.</p>') + '<p class="hm-count">' + n + ' of ' + S.players.length + ' in</p>' + (g.pig ? '<p class="hm-pignow">' + herdPigBadge() + '<b>' + esc(xName(g.pig)) + '</b> has the Pig. Don\u2019t be next.</p>' : '') + (c.hold ? '<p class="hm-count">Translating the Arabic answers\u2026</p>' : '') + '<div class="row center"><button class="btn primary big" data-act="xNext">Show the herd</button></div></section>', done: Object.keys(c.done), key: 'ask' + c.i + (c.hold ? 'h' : ''), badge };
     }
     case 'herd': {
       const r = c.res || { groups: [], gain: {} };
       const pens = r.groups.map((gr, i) => {
-        const big = i === 0 && r.herd === 0, solo = gr.pids.length === 1, pig = solo && r.pig === gr.pids[0];
-        return '<div class="hm-pen' + (big ? ' herd' : '') + (pig ? ' pig' : '') + (solo ? ' solo' : '') + '" style="--i:' + i + '">' + (big ? '<i class="hm-bell">THE HERD \u00b7 +' + (c.cash ? HERD_CASH : 1) + ' \ud83d\udc04</i>' : '') + (pig ? '<i class="hm-bell pg">THE PIG \ud83d\udc37</i>' : '') + '<b class="hm-a" dir="auto">' + esc(gr.a) + '</b>' + (gr.ar && gr.ar !== gr.a ? '<small class="hm-ar" lang="ar" dir="rtl">' + esc(gr.ar) + '</small>' : '') + (gr.all.length ? '<small dir="auto">' + gr.all.slice(0, 3).map(esc).join(' \u00b7 ') + '</small>' : '') + (i > 0 ? '<button class="hm-same" data-act="herdMerge" data-a="0" data-b="' + i + '" title="Count it with the biggest herd">= same as \u201c' + esc(r.groups[0].a) + '\u201d</button>' : '') + '<span class="hm-ps">' + gr.pids.map(id => avatar(player(id), 'sm')).join('') + '</span><em class="hm-n">' + gr.pids.length + '</em></div>';
+        const solo = gr.pids.length === 1, big = r.rev ? solo : i === 0 && r.herd === 0, pig = r.rev ? gr.pids.includes(r.pig) : solo && r.pig === gr.pids[0];
+        const bell = r.rev ? (solo ? '<i class="hm-bell">ONE OF A KIND \u00b7 +' + (c.cash ? HERD_CASH : 1) + ' \ud83d\udc04</i>' : pig ? '<i class="hm-bell pg">COPYCATS \u00b7 \ud83d\udc37 ' + esc(xName(r.pig)) + '</i>' : '<i class="hm-bell cp">COPYCATS \u00b7 no cows</i>') : (big ? '<i class="hm-bell">THE HERD \u00b7 +' + (c.cash ? HERD_CASH : 1) + ' \ud83d\udc04</i>' : '') + (pig ? '<i class="hm-bell pg">THE PIG \ud83d\udc37</i>' : '');
+        return '<div class="hm-pen' + (big ? ' herd' : '') + (pig ? ' pig' : '') + (solo ? ' solo' : '') + (r.rev && !solo ? ' copy' : '') + '" style="--i:' + i + '">' + bell + '<b class="hm-a" dir="auto">' + esc(gr.a) + '</b>' + (gr.ar && gr.ar !== gr.a ? '<small class="hm-ar" lang="ar" dir="rtl">' + esc(gr.ar) + '</small>' : '') + (gr.all.length ? '<small dir="auto">' + gr.all.slice(0, 3).map(esc).join(' \u00b7 ') + '</small>' : '') + (i > 0 ? (r.rev ? r.groups.slice(0, i).slice(-3) : [r.groups[0]]).map(t => '<button class="hm-same" data-act="herdMerge" data-a="' + r.groups.indexOf(t) + '" data-b="' + i + '" title="Count these as the same answer">= same as \u201c' + esc(t.a) + '\u201d</button>').join('') : '') + '<span class="hm-ps">' + gr.pids.map(id => avatar(player(id), 'sm')).join('') + '</span><em class="hm-n">' + gr.pids.length + '</em></div>';
       }).join('') || '<p class="hm-none">Nobody answered. Udderly stupid.</p>';
-      const msg = r.herd === 0 ? '<b>' + esc(r.groups[0].a) + '</b> wins it. ' + r.groups[0].pids.map(id => esc(xName(id))).join(', ') + ' get' + (r.groups[0].pids.length === 1 ? 's' : '') + ' ' + (c.cash ? HERD_CASH + ' cows' : 'a cow') + '!' : r.tie ? 'A tie for the biggest herd. <b>No cows!</b>' : 'No herd at all. Nobody matched anybody. <b>No cows!</b>';
-      const pigMsg = r.pig ? '<div class="hm-pigmsg xin">' + HERD_PIG + '<p><b>OINK!</b> ' + esc(xName(r.pig)) + ' was the only one who matched nobody' + (r.from ? ' and takes the Pig from ' + esc(xName(r.from)) : '') + '. ' + (r.from || !c.pigBefore ? 'No winning while you hold it!' : '') + '</p></div>' : g.pig ? '<p class="hm-pignow">' + herdPigBadge() + esc(xName(g.pig)) + ' still has the Pig.</p>' : '';
+      const uq = r.rev ? r.groups.filter(x => x.pids.length === 1).map(x => x.pids[0]) : [];
+      const msg = r.rev ? (uq.length ? uq.map(id => esc(xName(id))).join(', ') + (uq.length === 1 ? ' was' : ' were') + ' one of a kind: ' + (c.cash ? '+' + HERD_CASH + ' cows' : '+1 cow') + (uq.length === 1 ? '!' : ' each!') : 'Everybody matched somebody. <b>No cows!</b>') : r.herd === 0 ? '<b>' + esc(r.groups[0].a) + '</b> wins it. ' + r.groups[0].pids.map(id => esc(xName(id))).join(', ') + ' get' + (r.groups[0].pids.length === 1 ? 's' : '') + ' ' + (c.cash ? HERD_CASH + ' cows' : 'a cow') + '!' : r.tie ? 'A tie for the biggest herd. <b>No cows!</b>' : 'No herd at all. Nobody matched anybody. <b>No cows!</b>';
+      const pigMsg = r.pig ? '<div class="hm-pigmsg xin">' + HERD_PIG + '<p><b>OINK!</b> ' + esc(xName(r.pig)) + (r.rev ? ' copied somebody (biggest herd)' : ' was the only one who matched nobody') + (r.from ? ' and takes the Pig from ' + esc(xName(r.from)) : '') + '. ' + (r.from || !c.pigBefore ? 'No winning while you hold it!' : '') + '</p></div>' : g.pig ? '<p class="hm-pignow">' + herdPigBadge() + esc(xName(g.pig)) + ' still has the Pig.</p>' : '';
       const rm = '';
       return { html: '<section class="hm-herd"><div class="hm-q sm"><p>Question ' + (g.qi + 1) + (c.cash ? ' \u00b7 \ud83d\udcb0 Cash Cow' : '') + '</p><h2>' + esc(c.text) + '</h2>' + (c.ar && arsOn() ? '<h3 class="hm-ar" lang="ar" dir="rtl">' + esc(c.ar) + '</h3>' : '') + '</div><div class="hm-pens">' + pens + '</div><p class="hm-msg xin">' + msg + '</p>' + pigMsg + '<div class="row center"><button class="btn primary big" data-act="xNext">Next question</button></div></section>', key: 'herd' + c.i + ':' + c.merges.length, rm, badge };
     }
@@ -10808,7 +10832,8 @@ function herdView() {
 function herdLobbyPick() {
   const s = xS(), b = (k, v, l, on) => '<button class="xseg' + (on ? ' on' : '') + '" data-act="xSet" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + on + '">' + l + '</button>';
   return '<div class="hm-pick"><div><p>Questions about the players</p><div class="xsegs">' + b('src', 'general', 'None', s.src === 'general') + b('src', 'mix', 'Some', s.src === 'mix') + b('src', 'personal', 'All', s.src === 'personal') + '</div></div>' +
-    '<div><p>Spice</p><div class="xsegs">' + b('clean', '0', 'Extra spicy', !s.clean) + b('clean', '1', 'Clean', !!s.clean) + '</div></div></div>';
+    '<div><p>Spice</p><div class="xsegs">' + b('clean', '0', 'Extra spicy', !s.clean) + b('clean', '1', 'Clean', !!s.clean) + '</div></div>' +
+    '<div><p>Mode</p><div class="xsegs">' + b('rev', '0', 'Normal: match the herd', !s.rev) + b('rev', '1', '\ud83d\udd04 Reverse: be different', !!s.rev) + '</div></div></div>';
 }
 function herdOverHtml() {
   const g = xG(), ranked = S.players.slice().sort((a, b) => herdCows(b.id) - herdCows(a.id) || (a.id === g.pig) - (b.id === g.pig));
@@ -10817,7 +10842,7 @@ function herdOverHtml() {
   const best = f => { const ids = S.players.map(p => p.id), v = ids.map(f), m = Math.max(...v); return m > 0 ? ids.filter((id, i) => v[i] === m) : []; };
   const aw = (title, list, why) => list.length ? '<div class="xg-award"><p>' + title + '</p>' + list.slice(0, 2).map(id => avatar(player(id), 'sm') + '<b>' + esc(xName(id)) + '</b>').join(' ') + '<i>' + why + '</i></div>' : '';
   const sheep = best(id => st(id).herd), hog = best(id => st(id).pig), lone = best(id => st(id).solo);
-  const awards = '<div class="xg-awards">' + aw('Sheep of the Year', sheep, sheep.length ? 'In the herd ' + st(sheep[0]).herd + ' times' : '') + aw('Biggest Pig', hog, hog.length ? 'Got the Pig ' + st(hog[0]).pig + ' time' + (st(hog[0]).pig === 1 ? '' : 's') : '') + aw('Lone Weirdo', lone, lone.length ? 'Matched nobody ' + st(lone[0]).solo + ' time' + (st(lone[0]).solo === 1 ? '' : 's') : '') + '</div>';
+  const awards = '<div class="xg-awards">' + (xS().rev ? aw('Biggest Copycat', sheep, sheep.length ? 'Matched somebody ' + st(sheep[0]).herd + ' times' : '') : aw('Sheep of the Year', sheep, sheep.length ? 'In the herd ' + st(sheep[0]).herd + ' times' : '')) + aw('Biggest Pig', hog, hog.length ? 'Got the Pig ' + st(hog[0]).pig + ' time' + (st(hog[0]).pig === 1 ? '' : 's') : '') + aw(xS().rev ? 'Most Original' : 'Lone Weirdo', lone, lone.length ? 'Matched nobody ' + st(lone[0]).solo + ' time' + (st(lone[0]).solo === 1 ? '' : 's') : '') + '</div>';
   return '<section class="xg-over xin"><p class="xg-kicker">That\u2019s the game!</p><h2 class="xg-big">' + (w.length ? esc(w.map(p => p.name).join(' & ')) + (w.length > 1 ? ' win!' : ' wins!') : 'Nobody wins!') + '</h2>' +
     '<div class="xg-champs">' + w.map(p => '<span class="xg-champ"><i class="xg-crown">' + CROWN + '</i>' + avatar(p) + '</span>').join('') + '</div>' +
     (g.pig ? '<p class="hm-pignow">' + herdPigBadge() + '<b>' + esc(xName(g.pig)) + '</b> ended the game holding the Pig. Shame.</p>' : '') +
@@ -10827,9 +10852,9 @@ function herdOverHtml() {
 /* --- what the phones get --- */
 function herdPresence() {
   const g = xG(), c = herdCur(), s = xS(), o = { pig: g.pig || '' };
-  if (g.phase === 'idle') o.hset = 'Questions about the players: ' + (s.src === 'general' ? 'none' : s.src === 'personal' ? 'all' : 'some') + ' \u00b7 ' + (s.clean ? 'Clean' : 'Extra spicy');
-  if (c && g.phase === 'ask') { o.hq = { i: g.qi, t: c.text, ar: arsOn() ? c.ar || '' : '', cash: c.cash ? 1 : 0 }; o.done = Object.keys(c.done); const tr = {}; Object.keys(c.ans).forEach(id => { const e = herdEn(c.ans[id]); if (e) tr[id] = e; }); o.htr = tr; }
-  if (c && g.phase === 'herd' && c.res) { o.hq = { i: g.qi, t: c.text, ar: arsOn() ? c.ar || '' : '', cash: c.cash ? 1 : 0 }; o.hr = { g: c.res.groups.slice(0, 12).map(x => ({ a: x.a, p: x.pids })), herd: c.res.herd, tie: c.res.tie ? 1 : 0, pig: c.res.pig || '', gain: c.res.gain }; }
+  if (g.phase === 'idle') o.hset = 'Questions about the players: ' + (s.src === 'general' ? 'none' : s.src === 'personal' ? 'all' : 'some') + ' \u00b7 ' + (s.clean ? 'Clean' : 'Extra spicy') + (s.rev ? ' \u00b7 \ud83d\udd04 Reverse' : '');
+  if (c && g.phase === 'ask') { o.hq = { i: g.qi, t: c.text, ar: arsOn() ? c.ar || '' : '', cash: c.cash ? 1 : 0, rev: herdRev() ? 1 : 0 }; o.done = Object.keys(c.done); const tr = {}; Object.keys(c.ans).forEach(id => { const e = herdEn(c.ans[id]); if (e) tr[id] = e; }); o.htr = tr; }
+  if (c && g.phase === 'herd' && c.res) { o.hq = { i: g.qi, t: c.text, ar: arsOn() ? c.ar || '' : '', cash: c.cash ? 1 : 0 }; o.hr = { g: c.res.groups.slice(0, 12).map(x => ({ a: x.a, p: x.pids })), herd: c.res.herd, tie: c.res.tie ? 1 : 0, pig: c.res.pig || '', gain: c.res.gain, rev: c.res.rev ? 1 : 0 }; }
   if (g.phase === 'over') o.hw = (g.win && g.win.length ? g.win : herdWinners(true));
   o.self = 1;
   return o;
@@ -10855,6 +10880,7 @@ function herdSay() {
 function herdRulesHtml() {
   return '<section><h3>Think like the herd</h3><ul><li>A question shows up, like \u201cName a pizza topping.\u201d Everyone types <b>one</b> answer on their phone.</li><li>The point is to say what <b>everyone else</b> says. The TV puts matching answers into herds. Typos and plurals count as the same.</li><li>The <b>biggest herd</b> gets a cow each. If two herds tie for biggest, nobody gets a cow.</li><li>Answer in <b>English or Arabic</b>. Arabic answers get translated, so \u201c\u0628\u064a\u062a\u0632\u0627\u201d counts as \u201cpizza.\u201d</li><li>Two answers that mean the same thing (\u201ccheese\u201d and \u201cextra cheese\u201d)? Whoever has the TV can tap <b>= same as</b> to put them in one herd.</li><li>No host needed: it reveals by itself when time\u2019s up (or as soon as everyone\u2019s in) and moves on by itself.</li></ul></section>' +
     '<section><h3>The Pig \ud83d\udc37</h3><ul><li>If you\u2019re the <b>only one</b> whose answer matched nobody, you get the Pig.</li><li>You keep it until someone else is the odd one out. You can still win cows, but <b>you can\u2019t win the game while you have the Pig</b>.</li><li>Two or more people matched nobody? Nobody gets the Pig.</li></ul></section>' +
+    '<section><h3>\ud83d\udd04 Reverse (in the lobby)</h3><ul><li>The whole game flips: you want to be <b>different</b>.</li><li>Nobody else said your answer? <b>+1 cow</b>.</li><li>Matched anyone? No cow, and someone from the <b>biggest herd</b> gets the Pig.</li></ul></section>' +
     '<section><h3>Winning</h3><ul><li>First to <b>' + HERD_WIN + ' cows</b> without the Pig wins.</li><li>Nobody there after ' + HERD_MAXQ + ' questions? Most cows wins (not the Pig).</li><li>\ud83d\udcb0 <b>Cash Cow:</b> some questions are worth <b>2 cows</b>.</li><li><b>Personal</b> questions are about you all, like \u201cWho here has the worst rizz?\u201d</li><li>\ud83e\uddfc <b>Clean</b> (in Options): a family-friendly deck with no sex, drinking or swearing.</li></ul></section>';
 }
 // the Pig grunts
@@ -11473,14 +11499,19 @@ function herdPhone(v, x) {
     if (XM.sent && !XM.open) return { key: XP.k + ':s' + (done ? 1 : 0) + pigMe + (tr || ''), html: qh + xpMsg(done ? 'Locked in!' : 'Sending\u2026', 'You said: <b dir="auto">\u201c' + esc(XM.sent) + '\u201d</b>' + (tr ? '<br><span class="xm-tr">= \u201c' + esc(tr) + '\u201d in English</span>' : ''), '<button class="btn ghost" data-act="xmEdit">Change it</button>') + pigNote };
     return {
       key: XP.k + ':f' + pigMe,
-      html: qh + '<div class="xp-card"><h2 class="xp-h">One answer ' + xpClockHtml() + '</h2><p class="xp-lead">Say what <b>everyone else</b> will say. English or Arabic.</p><input class="input xp-in" id="xmAns" maxlength="40" autocomplete="off" enterkeyhint="send" dir="auto" placeholder="Your answer · جوابك"><p class="ferr" id="xmErr" aria-live="polite"></p><button class="btn primary big xp-big" data-act="xmAns">Lock it in</button></div>' + pigNote,
+      html: qh + '<div class="xp-card"><h2 class="xp-h">One answer ' + xpClockHtml() + '</h2><p class="xp-lead">' + (q.rev ? '\ud83d\udd04 <b>Reverse!</b> Say something <b>nobody else</b> will say.' : 'Say what <b>everyone else</b> will say.') + ' English or Arabic.</p><input class="input xp-in" id="xmAns" maxlength="40" autocomplete="off" enterkeyhint="send" dir="auto" placeholder="Your answer · جوابك"><p class="ferr" id="xmErr" aria-live="polite"></p><button class="btn primary big xp-big" data-act="xmAns">Lock it in</button></div>' + pigNote,
       after: el => { const i = el.querySelector('#xmAns'); if (!i) return; i.value = XM.a || ''; i.addEventListener('input', () => { XM.a = i.value; }); i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); A.xmAns(); } }); setTimeout(() => { try { i.focus({ preventScroll: true }); } catch (e) { /* fine */ } }, 30); }
     };
   }
   if (x.ph === 'herd' && x.hr) {
     const r = x.hr, gs = r.g || [], mine = gs.findIndex(gr => (gr.p || []).includes(me)), gain = (r.gain && r.gain[me]) || 0;
     let head, sub;
-    if (r.pig === me) { head = 'OINK! You got the Pig'; sub = 'You were the only one who matched nobody.'; }
+    if (r.rev) {
+      if (r.pig === me) { head = 'OINK! You got the Pig'; sub = 'You copied somebody, and you were in the biggest herd.'; }
+      else if (gain) { head = 'One of a kind! +' + gain + ' \ud83d\udc04'; sub = 'Nobody else said it.'; }
+      else if (mine < 0) { head = 'You didn\u2019t answer'; sub = ''; }
+      else { head = 'Copycat! No cow'; sub = 'Somebody else said it too.'; }
+    } else if (r.pig === me) { head = 'OINK! You got the Pig'; sub = 'You were the only one who matched nobody.'; }
     else if (gain) { head = 'You\u2019re in the herd! +' + gain + ' \ud83d\udc04'; sub = ''; }
     else if (r.tie) { head = 'A tie. No cows!'; sub = 'Two herds tied for the biggest.'; }
     else if (mine < 0) { head = 'You didn\u2019t answer'; sub = ''; }
