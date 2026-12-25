@@ -2540,7 +2540,7 @@ small.hm-ar{font-size:15px!important;color:#5a2a12!important;font-weight:700}
 /* neon tube letters: a hollow tube, a white-hot core, a glow, and every letter flickers on its own */
 .bx-sign{margin:0;font-weight:400;line-height:1;white-space:nowrap}
 .bx-n{display:inline-block;font-family:'Tilt Neon',sans-serif;text-transform:uppercase;--c:#ff3df0;--g:#ff1fb0;--core:#ffe3fb}
-.bx-l{display:inline-block;font-weight:400;color:color-mix(in srgb,var(--c) 12%,transparent);-webkit-text-stroke:.03em var(--core);filter:drop-shadow(0 0 3px var(--c)) drop-shadow(0 0 10px var(--c)) drop-shadow(0 0 28px var(--g));animation:bxFlicker 7s var(--f) linear infinite}
+.bx-l{display:inline-block;font-weight:400;color:color-mix(in srgb,var(--c) 34%,#2a0c4a);-webkit-text-stroke:.03em var(--core);filter:drop-shadow(0 0 3px var(--c)) drop-shadow(0 0 10px var(--c)) drop-shadow(0 0 28px var(--g));animation:bxFlicker 7s var(--f) linear infinite}
 .bx-bx{--c:#ffd21f;--g:#ff8a00;--core:#fff6cf}
 .bx-bx .bx-l:nth-child(2){animation-name:bxFlickerBad;animation-duration:4.6s}
 .bx-bx .bx-l:nth-child(3){animation-duration:8.3s}
@@ -2556,8 +2556,8 @@ small.hm-ar{font-size:15px!important;color:#5a2a12!important;font-weight:700}
 .bx-stage .bx-inw{position:absolute;left:545px;top:110px;width:400px;height:150px}
 .bx-in{display:inline-block;font-family:'Neonderthaw',cursive;color:#effdff;text-shadow:0 0 3px #fff,0 0 10px #38e8ff,0 0 26px #1fb8ff,0 0 48px #1fb8ff;animation:bxFlicker 9s 3s linear infinite}
 .bx-stage .bx-in{font-size:150px;transform:rotate(-6deg);animation:bxFlick 1.2s .55s both,bxFlicker 9s 3s linear infinite}
-.bx-stage .bx-inw .bx-swoosh{left:-30px;top:118px;width:420px;height:60px}
-.bx-stage .bx-inw .bx-swoosh path{stroke:#5ff3ff;filter:drop-shadow(0 0 6px #38e8ff) drop-shadow(0 0 16px #1fb8ff)}
+.bx-stage .bx-swoosh.all{z-index:0;left:318px;top:216px;width:1140px;height:80px;animation:bxFlicker 10s 6s linear infinite}
+.bx-stage .bx-swoosh.all path{stroke:url(#bxSwG);stroke-width:7;filter:drop-shadow(0 0 5px rgba(255,255,255,.6)) drop-shadow(0 0 12px #b56bff) drop-shadow(0 0 26px #5f7bff)}
 .bx-stage .bx-bx{position:absolute;left:905px;top:30px;font-size:280px;animation:bxFlick 1.2s .8s both}
 .bx-sign.sm{display:flex;align-items:baseline;gap:.15em;font-size:clamp(26px,3vw,40px)}
 .bx-sign.sm .bx-l{filter:drop-shadow(0 0 3px var(--c)) drop-shadow(0 0 8px var(--g))}
@@ -2693,6 +2693,8 @@ small.hm-ar{font-size:15px!important;color:#5a2a12!important;font-weight:700}
 .ts-back:hover,.ts-back:focus-visible{border-color:#fff;box-shadow:0 0 14px rgba(255,255,255,.6);outline:none}
 
 @media (prefers-reduced-motion:reduce){.bx-floor,.bx-dot,.bx-arm,.bx.ready .bx-jack,.bx.ready .bx-go,.pk-play{animation:none}}
+
+.bx-stage .bx-pw,.bx-stage .bx-inw,.bx-stage .bx-bx{z-index:1}
 
 </style></head><body>
 
@@ -11455,8 +11457,8 @@ function boxNeon(cls, t) { return '<span class="bx-n ' + cls + '">' + t.split(''
 function boxLogoHtml(small) {
   if (small) return '<h1 class="bx-sign sm" aria-label="P in the Box">' + boxNeon('bx-p', 'P') + '<span class="bx-in">in the</span>' + boxNeon('bx-bx', 'BOX') + '</h1>';
   return '<h1 class="bx-sign" aria-label="P in the Box"><span class="bx-pw">' + BX_CROWN + boxNeon('bx-p', 'P') + '</span>' +
-    '<span class="bx-inw"><span class="bx-in">in the</span><svg class="bx-swoosh" viewBox="0 0 400 60" aria-hidden="true"><path d="M8 40 C120 18 260 10 392 22"/></svg></span>' +
-    boxNeon('bx-bx', 'BOX') + '</h1>';
+    '<span class="bx-inw"><span class="bx-in">in the</span></span>' + boxNeon('bx-bx', 'BOX') +
+    '<svg class="bx-swoosh all" viewBox="0 0 1140 80" aria-hidden="true"><defs><linearGradient id="bxSwG" x1="0" x2="1"><stop offset="0" stop-color="#ff5ff2"/><stop offset=".5" stop-color="#5ff3ff"/><stop offset="1" stop-color="#ffd84a"/></linearGradient></defs><path d="M12 52 C300 14 800 8 1128 44"/></svg></h1>';
 }
 // the scene: modern and clean. Slow color clouds, a spotlight, floating neon shapes and a glossy floor
 function boxSceneSvg() {
