@@ -2315,6 +2315,112 @@ body.xg.loop .bz-top .sign{border-color:var(--xa)}
 .xl-o[disabled]:not(.on){opacity:.5}
 .lp-pts li span:not(.av){text-align:left}
 
+/* ===== Udderly Stupid: a goofy barn (barn red planks, cow print, hay, grass) ===== */
+.herd-logo{position:relative;display:inline-grid;font-size:clamp(44px,6vw,80px);line-height:1;padding:.25em .9em .45em;isolation:isolate}
+.herd-logo.lg{font-size:clamp(50px,7.4vw,100px)}
+.hg-core{position:relative;display:grid;justify-items:center;gap:.04em}
+.hg-plank{position:relative;display:inline-block;padding:.12em .7em .16em;border-radius:.12em;transform:rotate(-4deg);background:repeating-linear-gradient(180deg,#a8662f 0 .16em,#94572a .16em .2em,#b5733a .2em .34em),#a8662f;border:.06em solid #3a2210;box-shadow:inset 0 .04em 0 rgba(255,255,255,.25),0 .08em 0 #3a2210,0 .2em .5em rgba(0,0,0,.45)}
+.hg-plank span{font-family:'Bungee',sans-serif;font-size:.56em;letter-spacing:.06em;color:#fff4d6;text-shadow:.05em .05em 0 #3a2210,-.02em -.02em 0 #3a2210}
+.hg-nail{position:absolute;top:50%;width:.12em;height:.12em;margin-top:-.06em;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4f4f4,#777);box-shadow:0 0 0 .02em #3a2210}
+.hg-nail.a{left:.2em}.hg-nail.b{right:.2em}
+.hg-stupid{position:relative;display:inline-block;font-family:'Titan One',sans-serif;font-size:1.32em;letter-spacing:.02em;transform:rotate(2deg);margin-top:-.02em}
+.hg-stupid .b{position:absolute;inset:0;color:#231815;-webkit-text-stroke:.16em #231815;text-shadow:.05em .07em 0 #231815,.09em .11em 0 #c8322b}
+.hg-stupid .f{position:relative;display:block;color:transparent;-webkit-background-clip:text;background-clip:text;
+  background:radial-gradient(ellipse 22% 30% at 18% 30%,#231815 60%,transparent 62%),radial-gradient(ellipse 16% 22% at 46% 70%,#231815 60%,transparent 62%),radial-gradient(ellipse 18% 26% at 74% 26%,#231815 60%,transparent 62%),radial-gradient(ellipse 12% 18% at 92% 72%,#231815 60%,transparent 62%),radial-gradient(ellipse 10% 14% at 6% 82%,#231815 60%,transparent 62%),linear-gradient(180deg,#fff 0%,#fff4e8 70%,#f3dcc4 100%);-webkit-background-clip:text;background-clip:text}
+.hl-cow{position:absolute;width:1.5em;left:-1.2em;bottom:-.28em;z-index:3;animation:hgChew 1.8s ease-in-out infinite;transform-origin:50% 90%}
+.hl-cow svg,.hl-pig svg{width:100%;height:auto;display:block;filter:drop-shadow(0 .05em 0 rgba(35,24,21,.8))}
+@keyframes hgChew{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(6deg) translateY(-.04em)}}
+.cow-eye{animation:hgCross 2.6s ease-in-out infinite}
+@keyframes hgCross{0%,40%,100%{transform:translate(0,0)}50%,80%{transform:translate(1px,2px)}}
+.cow-tongue{animation:hgTongue 1.8s ease-in-out infinite;transform-origin:70px 102px}
+@keyframes hgTongue{50%{transform:rotate(-10deg) scaleY(1.1)}}
+.hl-pig{position:absolute;width:.78em;right:-.7em;top:.05em;z-index:3;animation:hgPeek 2.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes hgPeek{0%,100%{transform:rotate(12deg) translateY(0)}50%{transform:rotate(-6deg) translateY(-.08em)}}
+.hg-grass{position:absolute;left:-.2em;right:-.2em;bottom:-.32em;height:.34em;z-index:2;background:radial-gradient(circle at 8% 100%,#4caf50 0 .16em,transparent .17em) 0 0/.36em 100% repeat-x,linear-gradient(180deg,transparent 40%,#3d9a41 40%);border-radius:0 0 .2em .2em;filter:drop-shadow(0 .03em 0 #1f5a22)}
+.hg-moo,.hg-oink{position:absolute;font-style:normal;font-family:'Bungee',sans-serif;font-size:.24em;color:#fff4d6;background:#231815;border-radius:.6em;padding:.25em .6em;animation:llFloat 2.4s ease-in-out infinite}
+.hg-moo{left:-1.6em;top:-.6em;transform:rotate(-10deg)}
+.hg-oink{right:-3.1em;top:-.72em;background:#ff8fc0;color:#4a1030;transform:rotate(10deg);animation-delay:.9s}
+.herd-logo.sm{display:inline-flex;align-items:center;gap:6px;font-size:18px;padding:0}
+.herd-logo.sm .hl-cow{position:static;width:1.9em}
+.hg-sm{display:grid;line-height:.95}
+.hg-sm .u{font-family:'Bungee',sans-serif;font-size:.6em;color:#f2c14e;letter-spacing:.06em}
+.hg-sm .s{font-family:'Titan One',sans-serif;font-size:1.05em;color:#fff;text-shadow:.06em .07em 0 #231815}
+
+/* --- the title screen and the doors --- */
+html:has(body.herd){background-color:#1c0907}
+body.herd{background:repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 3px,transparent 3px 86px),radial-gradient(1200px 760px at 50% 30%,#8a2a22 0%,#4d1410 60%,#1c0907 100%) fixed}
+body.herd .lights,body.herd .valance{display:none}
+body.herd .title-screen{background:linear-gradient(180deg,transparent 90%,rgba(61,154,65,.22) 90%,rgba(31,90,34,.4) 100%),repeating-linear-gradient(90deg,rgba(0,0,0,.2) 0 3px,transparent 3px 86px),radial-gradient(900px 560px at 50% 36%,rgba(242,193,78,.28),transparent 70%),radial-gradient(1100px 720px at 50% 42%,rgba(140,40,30,.4),rgba(28,9,7,.94) 82%)}
+body.herd .ts-type{border-color:#f2c14e;background:rgba(40,12,8,.7)}
+body.herd .ts-type button[aria-pressed="true"]{background:linear-gradient(180deg,#fff4d6,#f2c14e);color:#231815;box-shadow:0 3px 0 #8a5a2b}
+body.herd .ts-sub{color:#fff4d6;border-color:#ff8fc0}
+body.herd .ts-presents{text-shadow:0 0 4px #fff,0 0 12px #f2c14e,0 0 26px #ff8fc0}
+body.herd .ts-btn.primary{background:linear-gradient(180deg,#fff4d6,#f2c14e 50%,#d99a1f);border-color:#231815;color:#231815;box-shadow:0 6px 0 #5a3412,0 0 30px rgba(242,193,78,.35)}
+.ts-sign.xsign.herd{padding:24px 60px 18px}
+.mode-doors.to-herd i{background:repeating-linear-gradient(90deg,#7a2620 0 40px,#6a1f1a 40px 44px,#8a2a22 44px 84px),#7a2620}
+.mode-doors.to-herd .md-l{box-shadow:inset -6px 0 0 #fff4d6,12px 0 40px rgba(0,0,0,.6)}
+.mode-doors.to-herd .md-r{box-shadow:inset 6px 0 0 #fff4d6,-12px 0 40px rgba(0,0,0,.6)}
+.mode-doors.to-herd .md-logo{background:none;box-shadow:none;padding:16px 60px 20px}
+.hs-pre-sign .herd-logo{font-size:clamp(42px,5.6vw,76px)}
+
+/* --- the TV --- */
+.xstage.herd{--xa:#f2c14e;--xb:#ff8fc0;--xg:rgba(242,193,78,.4);--xi:#fff8ec;--xd:#e8c9b4;--xp:rgba(48,16,12,.9);--xp2:rgba(80,26,20,.92);--xl:rgba(242,193,78,.4);
+  background:linear-gradient(180deg,transparent 86%,rgba(61,154,65,.35) 86%),repeating-linear-gradient(90deg,rgba(0,0,0,.2) 0 3px,transparent 3px 86px),radial-gradient(1300px 760px at 50% 22%,#8a2a22 0%,#4d1410 58%,#1c0907 100%)}
+.xstage.herd .xg-top{background:repeating-linear-gradient(180deg,#a8662f 0 14px,#94572a 14px 17px),#a8662f;border-bottom:4px solid #231815;box-shadow:0 4px 0 #231815}
+.xstage.herd .xg-top .btn{background:#fff4d6;border-color:#231815;color:#231815}
+.xstage.herd .xg-tag span{background:#231815;border-color:#f2c14e;color:#f2c14e;font-family:'Bungee',sans-serif;letter-spacing:.03em;font-size:clamp(11px,1.1vw,15px)}
+.xstage.herd .xg-clock b{background:#231815}
+.xstage.herd .xg-strip{background:linear-gradient(180deg,#3d9a41,#1f5a22);border-top:4px solid #231815}
+.xstage.herd .xg-chip{background:#231815}
+.xstage.herd .btn.primary{background:linear-gradient(180deg,#fff4d6,#f2c14e 50%,#d99a1f);color:#231815;border-color:#231815;box-shadow:0 5px 0 #5a3412,0 0 22px rgba(242,193,78,.35)}
+.xstage.herd .xg-big,.xstage.herd .xg-h{font-family:'Titan One',sans-serif;color:#fff;text-shadow:0 4px 0 #231815,0 0 30px rgba(242,193,78,.5)}
+.xstage.herd .xg-kicker{color:#f2c14e}
+.xstage.herd .xg-lines,.xstage.herd .xg-award,.xstage.herd .xg-lp{background:rgba(48,16,12,.92);border-color:#f2c14e}
+.xrules.herd h3{color:#f2c14e}
+.hd-pigb{display:inline-block;width:26px;height:24px;vertical-align:middle;font-style:normal;margin-left:4px;animation:hgPeek 1.6s ease-in-out infinite}
+.hd-pigb svg{width:100%;height:100%}
+.xg-chip .hd-pigb{position:absolute;top:-22px;right:-10px;width:38px;height:34px;filter:drop-shadow(0 2px 0 #231815)}
+.hm-ask,.hm-herd{display:grid;justify-items:center;gap:clamp(12px,2vh,20px);width:100%;max-width:1300px;margin:auto 0;text-align:center}
+.hm-q{display:grid;gap:6px;padding:16px 34px 20px;border-radius:24px;background:#fff8ec;color:#231815;border:4px solid #231815;box-shadow:0 8px 0 #231815,0 20px 50px rgba(0,0,0,.45);max-width:1000px;position:relative}
+.hm-q::before{content:'';position:absolute;inset:6px;border-radius:18px;border:3px dashed rgba(35,24,21,.25);pointer-events:none}
+.hm-q p{margin:0;font-family:'Bungee',sans-serif;font-size:clamp(13px,1.3vw,17px);color:#c8322b;letter-spacing:.06em}
+.hm-q h2{margin:0;font-family:'Titan One',sans-serif;font-weight:400;font-size:clamp(34px,4.6vw,66px);line-height:1.1}
+.hm-q.sm h2{font-size:clamp(24px,3vw,40px)}
+.hm-cash{font-family:'Bungee',sans-serif;font-size:clamp(18px,2.2vw,28px);color:#231815;background:linear-gradient(180deg,#fff7b0,#f2c14e);border:4px solid #231815;border-radius:999px;padding:6px 24px;box-shadow:0 5px 0 #231815,0 0 40px rgba(242,193,78,.6);animation:hmCash 1.2s ease-in-out infinite alternate}
+@keyframes hmCash{to{transform:scale(1.06) rotate(-2deg)}}
+.hm-count{margin:0;font-family:'Bungee',sans-serif;color:#f2c14e;font-size:20px}
+.hm-pignow{margin:0;display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:clamp(16px,1.6vw,20px);color:#ffd0e4}
+.hm-pens{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:flex-end;width:100%}
+.hm-pen{position:relative;display:grid;justify-items:center;gap:8px;min-width:150px;max-width:300px;padding:18px 18px 14px;border-radius:18px;background:#fff8ec;color:#231815;border:4px solid #231815;box-shadow:0 6px 0 #231815;animation:lpPop .45s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i)*.22s)}
+.xstage.same .hm-pen{animation:none}
+.hm-pen.herd{min-width:260px;padding:30px 26px 18px;background:linear-gradient(180deg,#fff,#fff4d6);box-shadow:0 8px 0 #231815,0 0 0 6px #f2c14e,0 0 60px rgba(242,193,78,.6);transform:scale(1.06)}
+.hm-pen.pig{background:#ffd0e4;box-shadow:0 6px 0 #231815,0 0 0 5px #ff8fc0,0 0 40px rgba(255,143,192,.6)}
+.hm-pen.solo:not(.pig){opacity:.85}
+.hm-bell{position:absolute;top:-16px;left:50%;translate:-50% 0;white-space:nowrap;font-style:normal;font-family:'Bungee',sans-serif;font-size:14px;color:#231815;background:#f2c14e;border:3px solid #231815;border-radius:999px;padding:3px 12px}
+.hm-bell.pg{background:#ff8fc0}
+.hm-a{font-family:'Titan One',sans-serif;font-weight:400;font-size:clamp(20px,2.2vw,30px);line-height:1.1;overflow-wrap:anywhere}
+.hm-pen.herd .hm-a{font-size:clamp(28px,3vw,42px)}
+.hm-pen small{font-size:13px;color:#7a5a46;font-weight:700}
+.hm-ps{display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+.hm-n{position:absolute;bottom:-12px;right:-10px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:'Bungee',sans-serif;font-size:16px;background:#231815;color:#f2c14e;border:3px solid #f2c14e}
+.hm-msg{margin:0;font-size:clamp(18px,2vw,26px);font-weight:700}
+.hm-pigmsg{display:flex;align-items:center;gap:14px;padding:10px 22px 10px 14px;border-radius:22px;background:#ffd0e4;color:#4a1030;border:4px solid #4a1030;box-shadow:0 6px 0 #4a1030}
+.hm-pigmsg svg{width:84px;height:auto;animation:hmPigDrop .7s cubic-bezier(.2,1.6,.4,1) both,hgPeek 1.6s .7s ease-in-out infinite}
+@keyframes hmPigDrop{0%{transform:translateY(-120px) rotate(-30deg);opacity:0}100%{transform:none;opacity:1}}
+.hm-pigmsg p{margin:0;font-size:clamp(17px,1.8vw,24px);font-weight:700;text-align:left}
+.hm-pigmsg b{font-family:'Titan One',sans-serif;font-weight:400}
+.hm-none{color:var(--xd);font-size:20px}
+
+/* --- the phones --- */
+body.herd{--xa:#f2c14e;--xb:#ff8fc0;--xg:rgba(242,193,78,.4);--xd:#e8c9b4;--xp:rgba(48,16,12,.88);--xl:rgba(242,193,78,.4)}
+body.xg.herd .bz-top .sign{border-color:var(--xa)}
+.xm-cash{margin:0 0 4px!important;font-family:'Bungee',sans-serif;color:#231815;background:#f2c14e;border-radius:999px;padding:3px 10px;display:inline-block;font-size:13px}
+.xm-pig{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:18px;background:#ffd0e4;color:#4a1030;border:3px solid #4a1030;margin-top:10px}
+.xm-pig svg{width:56px;height:auto;flex:none}
+.xm-pig p{margin:0;font-weight:700}
+.xm-pig.big{justify-content:center;background:none;border:0;margin:0}
+.xm-pig.big svg{width:130px;animation:hmPigDrop .7s cubic-bezier(.2,1.6,.4,1) both}
+
 </style></head><body>
 
 <div class="lights" aria-hidden="true"><i class="beam l"></i><i class="beam r"></i></div>
@@ -2657,6 +2763,7 @@ function musicStepAt(step, t) {
   if (S && isMind()) { mindStepAt(step, t); return; }
   if (S && isHead()) { headStepAt(step, t); return; }
   if (S && isLoop()) { loopStepAt(step, t); return; }
+  if (S && isHerd()) { herdStepAt(step, t); return; }
   if (S && isFeud()) { feudStepAt(step, t); return; }
   const bar = Math.floor(step / 16) % PROG.length, s = step % 16, p = PROG[bar], next = PROG[(bar + 1) % PROG.length], d = musicGain;
   const swing = s % 4 === 2 ? STEP * 0.33 : 0, at = t + swing;
@@ -2674,7 +2781,7 @@ function musicStepAt(step, t) {
 }
 function musicTick() {
   if (!actx || !musicGain) return;
-  while (musicNext < actx.currentTime + 0.3) { musicStepAt(musicStep, musicNext); musicNext += musicTense ? STEP * 0.8 : S && isFeud() ? STEP * 0.86 : S && isFib() ? STEP * 1.1 : S && isMind() ? STEP * 0.9 : S && isHead() ? STEP * 0.84 : S && isLoop() ? STEP * 1.05 : STEP; musicStep = (musicStep + 1) % (16 * PROG.length); }
+  while (musicNext < actx.currentTime + 0.3) { musicStepAt(musicStep, musicNext); musicNext += musicTense ? STEP * 0.8 : S && isFeud() ? STEP * 0.86 : S && isFib() ? STEP * 1.1 : S && isMind() ? STEP * 0.9 : S && isHead() ? STEP * 0.84 : S && isLoop() ? STEP * 1.05 : S && isHerd() ? STEP * 0.82 : STEP; musicStep = (musicStep + 1) % (16 * PROG.length); }
 }
 function startMusic() {
   if (!musicOn || !soundOn || musicTimer || mode !== 'host' || document.hidden) return;
@@ -3049,7 +3156,7 @@ function normSettings(s) {
     roomCode: typeof s.roomCode === 'string' ? s.roomCode.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12) : '',
     avDone: Array.isArray(s.avDone) ? s.avDone.map(String).slice(0, 20) : [],
     voiceLines: s.voiceLines !== false,
-    gameType: ['feud', 'fib', 'mind', 'head', 'loop'].includes(s.gameType) ? s.gameType : 'trivia',
+    gameType: ['feud', 'fib', 'mind', 'head', 'loop', 'herd'].includes(s.gameType) ? s.gameType : 'trivia',
     vlMap: (() => {
       const out = {}, m = s.vlMap && typeof s.vlMap === 'object' ? s.vlMap : {};
       VL.forEach(c => { if (VL_EVENTS.some(e => e[0] === m[c.id]) && m[c.id] !== c.ev) out[c.id] = m[c.id]; });
@@ -3059,7 +3166,7 @@ function normSettings(s) {
 }
 function fromData(d) {
   d = d || {};
-  const st = { board: normBoard(d.board), players: normPlayers(d.players), settings: normSettings(d.settings), game: freshGame(), feud: normFeud(d.feud), fg: normFg(d.fg), fib: normX('fib', d.fib), mind: normX('mind', d.mind), head: normX('head', d.head), loop: normX('loop', d.loop), ui: { editing: false, overlay: null } };
+  const st = { board: normBoard(d.board), players: normPlayers(d.players), settings: normSettings(d.settings), game: freshGame(), feud: normFeud(d.feud), fg: normFg(d.fg), fib: normX('fib', d.fib), mind: normX('mind', d.mind), head: normX('head', d.head), loop: normX('loop', d.loop), herd: normX('herd', d.herd), ui: { editing: false, overlay: null } };
   // MD's new logo, zoomed in on the letters: swapped in once
   if (!st.settings.avDone.includes('md-logo-4')) {
     const md = st.players.find(p => /^(md|mdf1|mad ?dawgs?)$/i.test(p.name.trim())) || st.players.find(p => p.color.toLowerCase() === '#e8262d');
@@ -3094,7 +3201,7 @@ function load() {
   return fromData({});
 }
 function save() {
-  try { localStorage.setItem(KEY, JSON.stringify({ board: S.board, players: S.players, settings: S.settings, game: S.game, feud: S.feud, fg: S.fg, fib: S.fib, mind: S.mind, head: S.head, loop: S.loop })); } catch (e) { /* storage unavailable: game still works in memory */ }
+  try { localStorage.setItem(KEY, JSON.stringify({ board: S.board, players: S.players, settings: S.settings, game: S.game, feud: S.feud, fg: S.fg, fib: S.fib, mind: S.mind, head: S.head, loop: S.loop, herd: S.herd })); } catch (e) { /* storage unavailable: game still works in memory */ }
 }
 
 const player = id => S.players.find(p => p.id === id);
@@ -3966,7 +4073,7 @@ function render() { if (mode === 'buzzer') { renderBuzzer(); return; } if (mode 
 function renderMain() {
   if (mode !== 'host') return;
   document.body.classList.toggle('feud', isFeud());
-  document.body.classList.toggle('fib', isFib()); document.body.classList.toggle('mind', isMind()); document.body.classList.toggle('head', isHead()); document.body.classList.toggle('loop', isLoop());
+  document.body.classList.toggle('fib', isFib()); document.body.classList.toggle('mind', isMind()); document.body.classList.toggle('head', isHead()); document.body.classList.toggle('loop', isLoop()); document.body.classList.toggle('herd', isHerd());
   renderX();
   if (isX()) { document.body.classList.remove('danger', 'showtime'); musicTense = false; S.ui.editing = false; syncHost(); return; }
   if (!isFeud()) { document.body.classList.remove('danger'); musicTense = false; }
@@ -7590,7 +7697,7 @@ function renderRemote() {
       '<div class="rm-foot"><button class="rm-btn ghost" data-act="rmTap" data-k="undo"' + (p.undo ? '' : ' disabled') + '>Undo last step</button></div>';
   }
   document.body.classList.toggle('feud', !!(p && p.game === 'feud'));
-  document.body.classList.toggle('fib', !!(p && p.game === 'fib')); document.body.classList.toggle('mind', !!(p && p.game === 'mind')); document.body.classList.toggle('head', !!(p && p.game === 'head')); document.body.classList.toggle('loop', !!(p && p.game === 'loop'));
+  document.body.classList.toggle('fib', !!(p && p.game === 'fib')); document.body.classList.toggle('mind', !!(p && p.game === 'mind')); document.body.classList.toggle('head', !!(p && p.game === 'head')); document.body.classList.toggle('loop', !!(p && p.game === 'loop')); document.body.classList.toggle('herd', !!(p && p.game === 'herd'));
   // keep the scroll position while it redraws
   const y = window.scrollY;
   el.innerHTML = '<div class="rm">' + top + body + '</div>';
@@ -7810,6 +7917,34 @@ const LOOP_QP = [
   'What do they do when nobody\u2019s watching?', 'What\u2019s their body count\u2026 of houseplants?', 'What would their wrestling name be?', 'How do they act after 3 drinks?'
 ];
 
+/* ======================= UDDERLY STUPID: the questions ======================= */
+/* Questions with one answer most people say. The point is to say what everyone else says. */
+const HERD_QG = [
+  'Name a pizza topping.', 'Name something you\u2019d find in a frat house.', 'What\u2019s the best fast food place?', 'Name something people do on a first date.',
+  'Name a famous rapper.', 'What\u2019s the hottest accent?', 'Name something you\u2019d find in a nightstand.', 'Name a reason to call in sick.',
+  'What\u2019s the best alcohol to get drunk on?', 'Name a body part people get pierced.', 'Name a dating app.', 'Name something that comes in a pair.',
+  'Name a stripper name.', 'Name a famous wrestler.', 'Name a cereal.', 'Name a video game console.', 'Name an animal people are scared of.',
+  'What\u2019s the worst thing to find in your bed?', 'Name something you do in the shower besides shower.', 'Name a word for being drunk.',
+  'Name a fruit that looks dirty.', 'Name a place people hook up.', 'Name something you hide from your parents.', 'What\u2019s the best day of the week?',
+  'Name a Kardashian.', 'Name a superhero.', 'Name a curse word.', 'Name a word for butt.', 'Name a word for boobs.', 'Name a reason people get dumped.',
+  'Name a drink you order at the club.', 'Name a city to party in.', 'Name a red flag on a first date.', 'Name a cartoon character who doesn\u2019t wear pants.',
+  'What\u2019s the most annoying sound?', 'Name a famous dog.', 'Name a breakfast food.', 'What\u2019s the worst smell?', 'Name an excuse for being late.',
+  'Name a famous YouTuber.', 'Name a car brand.', 'Name a pet name for your partner.', 'Name a hangover cure.', 'Name a cocktail.',
+  'Name something that\u2019s always sticky.', 'Name something people lie about on dating apps.', 'Name a Disney princess.', 'Name something you need in a zombie apocalypse.',
+  'Name a reason you\u2019d get kicked out of a bar.', 'Name a sport with balls.', 'Name a body part people shave.', 'Name a famous pig.', 'Name a famous cow.',
+  'What do you yell when you stub your toe?', 'Name a sex position.', 'Name something you\u2019d bring to a one-night stand.', 'Name a state nobody wants to live in.',
+  'Name a snack you eat high.', 'Name something you do at 3 AM.', 'Name the best Taco Bell item.', 'Name a holiday you get drunk on.', 'Name a famous Italian food.'
+];
+/* Personal: about the players. {n} is a player's name */
+const HERD_QP = [
+  'Who in this call would survive the longest in jail?', 'Who here has the worst rizz?', 'Who here dies first in a horror movie?', 'Who here takes the longest to text back?',
+  'Who here would start an OnlyFans first?', 'Who here is most likely to get arrested this year?', 'Who here has the most toxic ex?', 'Who here wins in a fight?',
+  'Who here is the worst driver?', 'Who here gets married first?', 'Who here is the biggest liar?', 'Who here would sell everyone out for $1,000?',
+  'Who here has the weirdest search history?', 'Who here gets drunk the fastest?', 'Who here is the cheapest?', 'Who here is secretly the smartest?',
+  'What would {n} order at Taco Bell?', 'What\u2019s {n}\u2019s biggest red flag?', 'What\u2019s {n}\u2019s favorite curse word?', 'Where would {n} take someone on a first date?',
+  'What\u2019s {n}\u2019s go-to drink?', 'What would {n}\u2019s stripper name be?', 'What\u2019s {n} doing at 3 AM?', 'What game is {n} playing right now?'
+];
+
 /* --- the two new logos --- */
 const LIPS_SVG = '<svg viewBox="0 0 120 72" aria-hidden="true">' +
   '<path fill="#e8064a" stroke="#3a0016" stroke-width="3" stroke-linejoin="round" d="M4 36 C18 12 38 6 60 22 C82 6 102 12 116 36 C96 33 80 37 60 37 C40 37 24 33 4 36 Z"/>' +
@@ -7953,25 +8088,55 @@ function loopSignHtml(size) {
     '</span></span>';
 }
 
+/* --- the Udderly Stupid logo: a barn sign, STUPID in cow print, a goofy cross-eyed cow and the Pig peeking in --- */
+const HERD_PIG = '<svg class="pig-svg" viewBox="0 0 120 104" aria-hidden="true">' +
+  '<path d="M22 30 L16 4 L44 20 Z" fill="#ff8fc0" stroke="#4a1030" stroke-width="4" stroke-linejoin="round"/><path d="M98 30 L104 4 L76 20 Z" fill="#ff8fc0" stroke="#4a1030" stroke-width="4" stroke-linejoin="round"/>' +
+  '<ellipse cx="60" cy="56" rx="48" ry="40" fill="#ffb3d6" stroke="#4a1030" stroke-width="4.5"/>' +
+  '<ellipse cx="30" cy="66" rx="9" ry="6" fill="#ff7fb4" opacity=".7"/><ellipse cx="90" cy="66" rx="9" ry="6" fill="#ff7fb4" opacity=".7"/>' +
+  '<circle cx="40" cy="44" r="7" fill="#fff" stroke="#4a1030" stroke-width="3"/><circle cx="80" cy="44" r="7" fill="#fff" stroke="#4a1030" stroke-width="3"/><circle cx="41" cy="45" r="3.4" fill="#4a1030"/><circle cx="79" cy="45" r="3.4" fill="#4a1030"/>' +
+  '<ellipse cx="60" cy="68" rx="22" ry="15" fill="#ff8fc0" stroke="#4a1030" stroke-width="4"/><ellipse cx="52" cy="68" rx="4" ry="6" fill="#4a1030"/><ellipse cx="68" cy="68" rx="4" ry="6" fill="#4a1030"/>' +
+  '<path d="M46 88 C54 94 66 94 74 88" stroke="#4a1030" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
+const HERD_COW = '<svg class="cow-svg" viewBox="0 0 130 130" aria-hidden="true">' +
+  '<path d="M30 30 C18 22 14 10 20 4 C26 14 34 18 42 22 Z" fill="#fff4d6" stroke="#231815" stroke-width="4" stroke-linejoin="round"/><path d="M100 30 C112 22 116 10 110 4 C104 14 96 18 88 22 Z" fill="#fff4d6" stroke="#231815" stroke-width="4" stroke-linejoin="round"/>' +
+  '<ellipse cx="14" cy="46" rx="14" ry="8" fill="#fff" stroke="#231815" stroke-width="4" transform="rotate(-20 14 46)"/><ellipse cx="116" cy="46" rx="14" ry="8" fill="#fff" stroke="#231815" stroke-width="4" transform="rotate(20 116 46)"/>' +
+  '<path d="M26 40 C26 18 104 18 104 40 L108 84 C108 112 22 112 22 84 Z" fill="#fff" stroke="#231815" stroke-width="5" stroke-linejoin="round"/>' +
+  '<path d="M34 34 C44 30 50 40 44 48 C38 54 28 48 34 34 Z" fill="#231815"/><path d="M84 28 C96 26 102 36 96 42 C90 46 80 40 84 28 Z" fill="#231815"/><path d="M92 62 C100 60 104 70 98 74 C92 76 88 68 92 62 Z" fill="#231815"/>' +
+  '<circle cx="48" cy="56" r="10" fill="#fff" stroke="#231815" stroke-width="3.5"/><circle cx="80" cy="56" r="10" fill="#fff" stroke="#231815" stroke-width="3.5"/><circle class="cow-eye" cx="52" cy="57" r="4.5" fill="#231815"/><circle class="cow-eye" cx="76" cy="57" r="4.5" fill="#231815"/>' +
+  '<ellipse cx="65" cy="90" rx="34" ry="20" fill="#ff9ec7" stroke="#231815" stroke-width="4.5"/><ellipse cx="52" cy="88" rx="5" ry="7" fill="#7a2a4a"/><ellipse cx="78" cy="88" rx="5" ry="7" fill="#7a2a4a"/>' +
+  '<path class="cow-tongue" d="M66 104 C66 120 82 122 82 110 L80 102 Z" fill="#ff5c8a" stroke="#231815" stroke-width="3.5" stroke-linejoin="round"/>' +
+  '<path d="M44 112 L86 112" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/><path d="M58 112 L56 124 L74 124 L72 112 Z" fill="#f2c14e" stroke="#231815" stroke-width="3.5" stroke-linejoin="round"/><circle cx="65" cy="126" r="3" fill="#231815"/></svg>';
+function herdSignHtml(size) {
+  size = size || 'md';
+  if (size === 'sm') return '<span class="herd-logo sm" role="img" aria-label="Udderly Stupid"><em class="hl-cow">' + HERD_COW + '</em><span class="hg-sm"><span class="u">Udderly</span><span class="s">STUPID</span></span></span>';
+  return '<span class="herd-logo ' + size + '" role="img" aria-label="Udderly Stupid">' +
+    '<span class="hg-core" aria-hidden="true">' +
+      '<span class="hg-plank"><em class="hg-nail a"></em><em class="hg-nail b"></em><span>Udderly</span></span>' +
+      '<span class="hg-stupid"><span class="b">STUPID</span><span class="f">STUPID</span></span>' +
+      '<em class="hl-cow">' + HERD_COW + '</em><em class="hl-pig">' + HERD_PIG + '</em>' +
+      '<em class="hg-grass"></em><em class="hg-moo">MOO?</em><em class="hg-oink">oink</em>' +
+    '</span></span>';
+}
+
 /* ======================= THE LYING SLUTS + TWO IDIOTS ONE BRAIN: the shared engine ======================= */
 /* Two phone-first party games. Everyone plays on their phone, the TV shows the show, the host phone runs it.
    Nobody races to buzz, so the screen-share delay on a Discord call doesn't matter. */
-const XG_TYPES = ['fib', 'mind', 'head', 'loop'];
+const XG_TYPES = ['fib', 'mind', 'head', 'loop', 'herd'];
 const isX = () => !!(S && XG_TYPES.includes(S.settings.gameType));
 const isFib = () => !!(S && S.settings.gameType === 'fib');
 const isMind = () => !!(S && S.settings.gameType === 'mind');
-const XG_SHORT = { fib: 'The Lying Sluts', mind: 'Two Idiots One Brain', head: 'Time for Head', loop: 'Uhhhhh.. What?' };
-const XG_FULL = { fib: 'The Lying Sluts', mind: 'The Great Mega Mind Matching Extravaganza of Two Idiots and One Brain', head: 'Time for Head', loop: 'Uhhhhh.. What?' };
-const XG_SUB = { fib: 'Lie to your friends. Find the truth.', mind: 'Think alike. Win together.', head: 'Your phone is your headband. Who are you?', loop: 'Everybody knows the secret word\u2026 except one of you.' };
+const XG_SHORT = { fib: 'The Lying Sluts', mind: 'Two Idiots One Brain', head: 'Time for Head', loop: 'Uhhhhh.. What?', herd: 'Udderly Stupid' };
+const XG_FULL = { fib: 'The Lying Sluts', mind: 'The Great Mega Mind Matching Extravaganza of Two Idiots and One Brain', head: 'Time for Head', loop: 'Uhhhhh.. What?', herd: 'Udderly Stupid' };
+const XG_SUB = { fib: 'Lie to your friends. Find the truth.', mind: 'Think alike. Win together.', head: 'Your phone is your headband. Who are you?', loop: 'Everybody knows the secret word\u2026 except one of you.', herd: 'Think like the herd. Don\u2019t be the Pig.' };
 // seconds for each step: Normal, or Long for a Discord call
 const XT = {
-  normal: { about: 90, pick: 15, write: 50, vote: 30, mwrite: 45, jinx: 7, like: 20, meld: 25, intro: 6, tally: 7, wheel: 7, step: 3.1, mreveal: 9, mshow: 4, hwrite: 90, hready: 12, htalk: 60, hdbl: 90, hhot: 90, hshow: 6, ldeal: 15, lans: 45, lshow: 25, lvote: 30, lhot: 25, lvote2: 20, lrev: 8, llast: 25, lres: 9 },
-  long: { about: 150, pick: 25, write: 80, vote: 45, mwrite: 70, jinx: 10, like: 30, meld: 40, intro: 7, tally: 8, wheel: 8, step: 3.3, mreveal: 11, mshow: 4.5, hwrite: 120, hready: 15, htalk: 75, hdbl: 110, hhot: 120, hshow: 7, ldeal: 20, lans: 60, lshow: 35, lvote: 45, lhot: 30, lvote2: 25, lrev: 9, llast: 35, lres: 10 }
+  normal: { about: 90, pick: 15, write: 50, vote: 30, mwrite: 45, jinx: 7, like: 20, meld: 25, intro: 6, tally: 7, wheel: 7, step: 3.1, mreveal: 9, mshow: 4, hwrite: 90, hready: 12, htalk: 60, hdbl: 90, hhot: 90, hshow: 6, ldeal: 15, lans: 45, lshow: 25, lvote: 30, lhot: 25, lvote2: 20, lrev: 8, llast: 25, lres: 9, hans: 40, hherd: 15 },
+  long: { about: 150, pick: 25, write: 80, vote: 45, mwrite: 70, jinx: 10, like: 30, meld: 40, intro: 7, tally: 8, wheel: 8, step: 3.3, mreveal: 11, mshow: 4.5, hwrite: 120, hready: 15, htalk: 75, hdbl: 110, hhot: 120, hshow: 7, ldeal: 20, lans: 60, lshow: 35, lvote: 45, lhot: 30, lvote2: 25, lrev: 9, llast: 35, lres: 10, hans: 60, hherd: 20 }
 };
 function xDefaults(t) {
   return t === 'fib' ? { src: 'mix', timer: 'long', defib: true, shame: true }
     : t === 'head' ? { src: 'mix', timer: 'long', dbl: true, hot: true }
     : t === 'loop' ? { src: 'mix', timer: 'long', dbl2: true, nobody: true, hotseat: true, life: true }
+    : t === 'herd' ? { src: 'mix', timer: 'long', cash: true }
     : { src: 'mix', timer: 'long', showdown: true, bestie: true, bomb: true, jinx: true, wheel: true };
 }
 function xFresh() { return { phase: 'idle', sk: 0, gid: uid(), score: {}, round: 0, mult: 1, dl: 0, dur: 0, paused: 0, tk: '' }; }
@@ -7990,6 +8155,7 @@ const xS = () => S[S.settings.gameType];
 function xImpl() {
   const t = S.settings.gameType;
   if (t === 'fib') return { view: fibView, tag: fibTag, up: fibTimeUp, next: fibNext, begin: fibBegin, proc: fibProcess, pres: fibPresence, secret: fibSecret, rmq: fibRmQ, say: fibSay, rules: fibRulesHtml };
+  if (t === 'herd') return { view: herdView, tag: herdTag, up: herdTimeUp, next: herdNext, begin: herdBegin, proc: herdProcess, pres: herdPresence, secret: herdSecret, rmq: herdRmQ, say: herdSay, rules: herdRulesHtml };
   if (t === 'loop') return { view: loopView, tag: loopTag, up: loopTimeUp, next: loopNext, begin: loopBegin, proc: loopProcess, pres: loopPresence, secret: loopSecret, rmq: loopRmQ, say: loopSay, rules: loopRulesHtml };
   if (t === 'head') return { view: headView, tag: headTag, up: headTimeUp, next: headNext, begin: headBegin, proc: headProcess, pres: headPresence, secret: headSecret, rmq: headRmQ, say: headSay, rules: headRulesHtml };
   return { view: mindView, tag: mindTag, up: mindTimeUp, next: mindNext, begin: mindBegin, proc: mindProcess, pres: mindPresence, secret: mindSecret, rmq: mindRmQ, say: mindSay, rules: mindRulesHtml };
@@ -8176,7 +8342,7 @@ function xWheelHtml() {
 
 /* --- the TV --- */
 let xLastKey = '';
-function xSignHtml(t, size) { return t === 'mind' ? mindSignHtml(size) : t === 'head' ? headSignHtml(size) : t === 'loop' ? loopSignHtml(size) : fibSignHtml(size); }
+function xSignHtml(t, size) { return t === 'mind' ? mindSignHtml(size) : t === 'head' ? headSignHtml(size) : t === 'loop' ? loopSignHtml(size) : t === 'herd' ? herdSignHtml(size) : fibSignHtml(size); }
 function anySignHtml(size) { return isX() ? xSignHtml(S.settings.gameType, size) : isFeud() ? feudSignHtml(size) : p3SignHtml(size); }
 function xClockHtml() {
   const g = xG();
@@ -8194,12 +8360,12 @@ function xTop() {
       '<button class="btn ghost" data-act="openRules">How to play</button><button class="btn ghost" data-act="toTitle">Menu</button></div></header>';
 }
 // who's in: a chip per player with their score and whether they answered yet
-function xStrip(done, skip) {
+function xStrip(done, skip, badge) {
   const on = new Set(xOnline()), dn = new Set(done || []), sk = new Set(skip || []);
   return '<footer class="xg-strip">' + S.players.map(p => {
     const st = sk.has(p.id) ? 'skip' : dn.has(p.id) ? 'done' : on.has(p.id) ? 'wait' : 'off';
     const lab = st === 'done' ? 'In' : st === 'skip' ? 'Watching' : st === 'off' ? 'No phone' : done ? 'Thinking\u2026' : '';
-    return '<div class="xg-chip ' + st + '" style="--pc:' + safeColor(p.color) + '" data-pid="' + p.id + '">' + avatar(p, 'sm') + '<span class="xg-cn">' + esc(p.name) + '</span><b class="xg-cs' + (xScore(p.id) < 0 ? ' neg' : '') + '">' + fmt(xScore(p.id)) + '</b>' + (done && lab ? '<i class="xg-st">' + lab + '</i>' : '') + '</div>';
+    return '<div class="xg-chip ' + st + '" style="--pc:' + safeColor(p.color) + '" data-pid="' + p.id + '">' + avatar(p, 'sm') + '<span class="xg-cn">' + esc(p.name) + '</span><b class="xg-cs' + (xScore(p.id) < 0 ? ' neg' : '') + '">' + fmt(xScore(p.id)) + '</b>' + (done && lab ? '<i class="xg-st">' + lab + '</i>' : '') + (badge && badge[p.id] ? badge[p.id] : '') + '</div>';
   }).join('') + '</footer>';
 }
 function renderX() {
@@ -8213,7 +8379,7 @@ function renderX() {
   const key = t + ':' + g.gid + ':' + g.sk + ':' + (view.key || '');
   st.className = 'xstage ' + t + ' ph-' + g.phase + (key === xLastKey ? ' same' : '');
   xLastKey = key;
-  st.innerHTML = xTop() + '<main class="xg-main">' + view.html + '</main>' + xStrip(view.done, view.skip) + '<div class="rm-only" hidden>' + (view.rm || '') + '</div>';
+  st.innerHTML = xTop() + '<main class="xg-main">' + view.html + '</main>' + xStrip(view.done, view.skip, view.badge) + '<div class="rm-only" hidden>' + (view.rm || '') + '</div>';
   bulbify(st);
 }
 // the clock ticks on its own, and moves the game on when time is up
@@ -8225,7 +8391,7 @@ function xTick() {
   const left = Math.max(0, Math.ceil((g.dl - Date.now()) / 1000));
   const el = document.querySelector('#xstage .xg-clock');
   if (el) { const b = el.querySelector('b'); if (b && b.textContent !== String(left)) b.textContent = left; el.style.setProperty('--p', g.dur ? Math.min(1, left / g.dur).toFixed(3) : 0); el.classList.toggle('low', left <= 5); }
-  if (left !== xLastSec) { xLastSec = left; if (left > 0 && left <= 5 && ['write', 'vote', 'about', 'pick', 'like', 'jinx', 'meld', 'turn', 'hot', 'deal', 'ans', 'vote2', 'last'].includes(g.phase)) SFX.clockTick(); }
+  if (left !== xLastSec) { xLastSec = left; if (left > 0 && left <= 5 && ['write', 'vote', 'about', 'pick', 'like', 'jinx', 'meld', 'turn', 'hot', 'deal', 'ans', 'vote2', 'last', 'ask'].includes(g.phase)) SFX.clockTick(); }
   if (Date.now() >= g.dl && !busy) { g.dl = 0; xImpl().up(); }
 }
 setInterval(xTick, 250);
@@ -8281,7 +8447,9 @@ function xSetupHtml() {
   const t = S.settings.gameType, s = xS();
   const seg = (k, v, l) => '<button class="xseg' + (s[k] === v ? ' on' : '') + '" data-act="xSet" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + (s[k] === v) + '">' + l + '</button>';
   const tog = (k, l, help) => '<label class="xtog"><button class="xseg' + (s[k] ? ' on' : '') + '" data-act="xSet" data-k="' + k + '" data-v="' + (s[k] ? '0' : '1') + '" aria-pressed="' + !!s[k] + '">' + (s[k] ? 'On' : 'Off') + '</button><span><b>' + l + '</b> ' + help + '</span></label>';
-  const rem = t === 'loop'
+  const rem = t === 'herd'
+    ? tog('cash', 'Cash Cow.', 'Some questions are worth 2 cows.')
+    : t === 'loop'
     ? tog('dbl2', 'Double Trouble.', 'One round has 2 people out of the loop, and they don\u2019t know about each other.') + tog('nobody', 'Nobody\u2019s Out.', 'One round, secretly, nobody is out. Vote Nobody to score.') + tog('hotseat', 'Hot Seat.', 'Whoever gets the most votes defends themselves, then everyone votes again.') + tog('life', 'Lifeline.', 'If you\u2019re out, spend 300 for a secret hint.')
     : t === 'head'
     ? tog('dbl', 'Double Header.', 'Lap 3: everyone wears 2 cards at once. Double points.') + tog('hot', 'Hot Heads finale.', 'Everyone gets a new card and guesses at the same time. First right: +3,000.')
@@ -8290,7 +8458,7 @@ function xSetupHtml() {
     : tog('showdown', 'Mind Meld Showdown.', 'The final: the two who matched most try to type the same word.') + tog('bestie', 'Bestie Bet.', 'Secretly pick who you\u2019ll match most. Right = double, both pick each other = Soulmates.') + tog('bomb', 'Bomb Word.', 'Every prompt hides a word that costs 300. Only the host phone sees it.') + tog('jinx', 'Jinx.', 'Two people match a word: first to tap JINX takes the points.') + tog('wheel', 'Brain Wheel.', 'After rounds 1 and 2, last place spins.');
   return '<section><h3>' + esc(XG_SHORT[t]) + '</h3>' +
     '<p class="help" style="margin:0 0 6px">' + (t === 'head' ? 'Cards' : t === 'loop' ? 'Words' : 'Questions') + '</p><div class="xsegs">' + seg('src', 'general', 'General') + seg('src', 'personal', 'Personal') + seg('src', 'mix', 'Mix') + '</div>' +
-    '<p class="help" style="margin:4px 0 12px">' + (t === 'loop' ? 'General: extra spicy words (nightstand stuff, bad decisions, date spots\u2026). Personal: the secret word is one of you.' : t === 'head' ? 'General: extra spicy cards (animals, food, famous people, bad decisions\u2026). Personal: everyone first writes 3 cards for the next player: people you know, things they did, inside jokes.' : t === 'fib' ? 'General: weird facts that are really true. Personal: everyone confesses something about themselves first, then the others lie about it.' : 'General: spicy prompts. Personal: prompts about the players, like \u201cWords that describe Donny\u2019s rizz.\u201d') + ' Mix does both.</p>' +
+    '<p class="help" style="margin:4px 0 12px">' + (t === 'herd' ? 'General: extra spicy questions everyone has an answer to. Personal: questions about you all, like \u201cWho here has the worst rizz?\u201d' : t === 'loop' ? 'General: extra spicy words (nightstand stuff, bad decisions, date spots\u2026). Personal: the secret word is one of you.' : t === 'head' ? 'General: extra spicy cards (animals, food, famous people, bad decisions\u2026). Personal: everyone first writes 3 cards for the next player: people you know, things they did, inside jokes.' : t === 'fib' ? 'General: weird facts that are really true. Personal: everyone confesses something about themselves first, then the others lie about it.' : 'General: spicy prompts. Personal: prompts about the players, like \u201cWords that describe Donny\u2019s rizz.\u201d') + ' Mix does both.</p>' +
     '<p class="help" style="margin:0 0 6px">Timers</p><div class="xsegs">' + seg('timer', 'normal', 'Normal') + seg('timer', 'long', 'Long for Discord') + '</div>' +
     '<p class="help" style="margin:4px 0 12px">Every step ends early as soon as everyone is in.</p>' +
     '<p class="help" style="margin:0 0 6px">Remixes</p><div class="xtogs">' + rem + '</div></section>';
@@ -9915,6 +10083,233 @@ function loopRulesHtml() {
     '<section><h3>The remixes</h3><ul><li>\ud83d\udc6f <b>Double Trouble:</b> one round has 2 people out of the loop, and they don\u2019t know about each other.</li><li>\ud83d\udc40 <b>Nobody\u2019s Out:</b> one round, secretly, nobody is out. Vote <b>Nobody</b> to score +' + fmt(LOOP_NOBODY) + '.</li><li>\ud83d\udd25 <b>Hot Seat:</b> whoever gets the most votes has to defend themselves, then everyone votes again.</li><li>\ud83d\udedf <b>Lifeline:</b> if you\u2019re out, spend ' + LOOP_LIFE + ' for a secret hint (the first letter).</li></ul></section>';
 }
 
+/* ======================= UDDERLY STUPID ======================= */
+/* Herd Mentality for a Discord call. A question, everyone types ONE answer, and the point is to say what everyone
+   else says. The biggest herd gets a cow each (a tie for biggest: nobody does). If exactly one person matched nobody,
+   they get the Pig, and keep it until someone else is the odd one out. You can't win while you have the Pig.
+   First to 8 cows wins, or the most cows after 15 questions. Remix: Cash Cow (some questions are worth 2). */
+const HERD_WIN = 8, HERD_MAXQ = 15, HERD_CASH = 2;
+const isHerd = () => !!(S && S.settings.gameType === 'herd');
+const herdCur = () => xG().cur || null;
+const herdCows = pid => xScore(pid);
+function herdBegin() {
+  const s = xS();
+  act(() => {
+    const g = s.g = xFresh(), ids = S.players.map(p => p.id);
+    ids.forEach(id => { g.score[id] = 0; });
+    g.pig = ''; g.qi = -1; g.log = []; g.st = {}; ids.forEach(id => { g.st[id] = { herd: 0, pig: 0, solo: 0 }; });
+    const n = ids.length;
+    g.plan = Array.from({ length: HERD_MAXQ }, (_, i) => ({ src: n < 3 ? 'g' : s.src === 'general' ? 'g' : s.src === 'personal' ? 'p' : (i % 3 === 2 ? 'p' : 'g'), cash: false }));
+    if (s.cash) { const spots = shuffle([2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]).slice(0, 4); spots.forEach(i => { g.plan[i].cash = true; }); }
+    g.round = 1; g.mult = 1; xStep('intro'); xTimer('intro');
+  });
+  SFX.fanfare(); cannons(70);
+}
+function herdPickQ(src) {
+  const s = xS(), list = src === 'p' ? HERD_QP : HERD_QG, tag = src === 'p' ? 'hp' : 'hg';
+  let left = list.map((_, i) => i).filter(i => !s.used[tag + i]);
+  if (!left.length) { Object.keys(s.used).forEach(k => { if (k.startsWith(tag) && /^\d+$/.test(k.slice(tag.length))) delete s.used[k]; }); left = list.map((_, i) => i); }
+  const i = left[Math.floor(Math.random() * left.length)];
+  s.used[tag + i] = 1;
+  let t = list[i];
+  if (t.includes('{n}')) { const p = S.players[Math.floor(Math.random() * S.players.length)]; t = t.replace(/\{n\}/g, p ? p.name : 'Whylo'); }
+  return t;
+}
+function herdAsk() {
+  const g = xG();
+  g.qi++;
+  const pl = g.plan[g.qi] || { src: 'g', cash: false };
+  g.cur = { i: g.qi, text: herdPickQ(pl.src), src: pl.src, cash: pl.cash, ans: {}, done: {}, merges: [], res: null, base: Object.assign({}, g.score), pigBefore: g.pig };
+  g.round = g.qi + 1; g.mult = pl.cash ? HERD_CASH : 1;
+  xStep('ask'); xTimer('hans');
+}
+// group the answers into herds: typos and plurals count as the same, and so does anything the host merged
+function herdGroup(c) {
+  const ents = [];
+  Object.keys(c.ans).forEach(pid => { if (!player(pid)) return; const n = xNorm(c.ans[pid]); if (n) ents.push({ pid, t: c.ans[pid], n }); });
+  const par = ents.map((_, i) => i), root = i => { while (par[i] !== i) { par[i] = par[par[i]]; i = par[i]; } return i; };
+  const join = (a, b) => { const x = root(a), y = root(b); if (x !== y) par[y] = x; };
+  for (let i = 0; i < ents.length; i++) for (let j = i + 1; j < ents.length; j++) if (xSame(ents[i].n, ents[j].n)) join(i, j);
+  (c.merges || []).forEach(m => { const a = ents.findIndex(e => xSame(e.n, m[0])), b = ents.findIndex(e => xSame(e.n, m[1])); if (a >= 0 && b >= 0) join(a, b); });
+  const by = {};
+  ents.forEach((e, i) => { const r = root(i); (by[r] = by[r] || []).push(e); });
+  return Object.values(by).map(mem => {
+    const cnt = {}; mem.forEach(e => { const k = e.t.toLowerCase(); cnt[k] = (cnt[k] || 0) + 1; });
+    // the label: the spelling most people used, then the one closest to everyone else's (so a typo never names the herd)
+    const near = e => mem.reduce((n, o) => n + xLev(e.t.toLowerCase().replace(/[^a-z0-9]/g, ''), o.t.toLowerCase().replace(/[^a-z0-9]/g, '')), 0);
+    const best = mem.slice().sort((a, b) => (cnt[b.t.toLowerCase()] - cnt[a.t.toLowerCase()]) || near(a) - near(b) || a.t.length - b.t.length)[0];
+    return { a: best.t, n: best.n, pids: mem.map(e => e.pid), all: [...new Set(mem.map(e => e.t))] };
+  }).sort((a, b) => b.pids.length - a.pids.length || a.a.localeCompare(b.a));
+}
+// work out the cows and the Pig for this question, from the scores before it (so a merge can redo it)
+function herdScore() {
+  const g = xG(), c = herdCur(), groups = herdGroup(c), m = c.cash ? HERD_CASH : 1;
+  const top = groups.length ? groups[0].pids.length : 0, nTop = groups.filter(x => x.pids.length === top).length;
+  const herd = top >= 2 && nTop === 1 ? 0 : -1;
+  const solos = groups.filter(x => x.pids.length === 1);
+  const pig = groups.length >= 2 && solos.length === 1 ? solos[0].pids[0] : '';
+  const gain = {};
+  if (herd === 0) groups[0].pids.forEach(id => { gain[id] = m; });
+  g.score = Object.assign({}, c.base);
+  S.players.forEach(p => { if (g.score[p.id] == null) g.score[p.id] = 0; });
+  Object.keys(gain).forEach(id => { g.score[id] = (g.score[id] || 0) + gain[id]; });
+  g.pig = pig || c.pigBefore || '';
+  c.res = { groups, herd, tie: top >= 2 && nTop > 1, gain, pig, from: pig && c.pigBefore && c.pigBefore !== pig ? c.pigBefore : '', none: top < 2 };
+}
+function herdReveal() {
+  const g = xG(), c = herdCur();
+  if (g.phase !== 'ask' || !c) return;
+  let fx = {};
+  act(() => { herdScore(); xStep('herd'); xTimer('hherd'); fx = c.res; });
+  if (fx.pig) { setTimeout(() => herdOink(), 900); }
+  if (fx.herd === 0) { SFX.yay(); if (c.cash) { stamp('CASH COW!', 'gold'); cannons(80); } }
+  else SFX.sad();
+}
+A.herdMerge = d => {
+  const g = xG(), c = herdCur(), a = Number(d.a), b = Number(d.b);
+  if (!isHerd() || g.phase !== 'herd' || !c || !c.res) return;
+  const ga = c.res.groups[a], gb = c.res.groups[b];
+  if (!ga || !gb || a === b) return;
+  const pigWas = c.res.pig;
+  act(() => { c.merges.push([gb.n, ga.n]); herdScore(); xStep('herd'); xTimer('hherd'); });
+  SFX.powerup();
+  if (c.res.pig && c.res.pig !== pigWas) setTimeout(() => herdOink(), 400);
+};
+function herdLog() {
+  const g = xG(), c = herdCur();
+  if (!c || !c.res || c.logged) return;
+  c.logged = 1;
+  if (c.res.herd === 0) c.res.groups[0].pids.forEach(id => { if (g.st[id]) g.st[id].herd++; });
+  if (c.res.pig && g.st[c.res.pig]) g.st[c.res.pig].pig++;
+  c.res.groups.filter(x => x.pids.length === 1).forEach(x => { if (g.st[x.pids[0]]) g.st[x.pids[0]].solo++; });
+  g.log.push({ q: c.text, herd: c.res.herd === 0 ? c.res.groups[0].a : '', pig: c.res.pig });
+}
+// who can win: you need 8 cows and you can't be holding the Pig
+function herdWinners(final) {
+  const g = xG(), ids = S.players.map(p => p.id).filter(id => id !== g.pig);
+  const pool = final ? ids : ids.filter(id => herdCows(id) >= HERD_WIN);
+  if (!pool.length) return [];
+  const mx = Math.max(...pool.map(herdCows));
+  return pool.filter(id => herdCows(id) === mx);
+}
+function herdAfter() {
+  const g = xG();
+  act(() => {
+    herdLog();
+    const w = herdWinners(false);
+    if (w.length || g.qi + 1 >= HERD_MAXQ) { g.win = herdWinners(true); xStep('over'); xNoTimer(); }
+    else herdAsk();
+  });
+  if (xG().phase === 'over') { SFX.fanfare(); SFX.applause(4); cannons(120); } else SFX.whoosh();
+}
+function herdProcess() {
+  const g = xG(), c = herdCur(), ph = xFromPhones();
+  if (g.phase !== 'ask' || !c) return;
+  let ch = false;
+  Object.keys(ph).forEach(pid => {
+    const x = ph[pid].x;
+    if (typeof x.a === 'string') { const t = String(x.a).replace(/\s+/g, ' ').trim().slice(0, 40); if (t && c.ans[pid] !== t) { c.ans[pid] = t; ch = true; } if (t && x.d && !c.done[pid]) { c.done[pid] = 1; ch = true; } }
+  });
+  if (ch) { xQuiet(() => {}); SFX.click(); }
+  const need = xOnline();
+  if (need.length && need.every(id => c.done[id])) herdReveal();
+}
+function herdNext() {
+  const g = xG();
+  switch (g.phase) {
+    case 'intro': act(() => herdAsk()); SFX.reveal(); if (herdCur() && herdCur().cash) herdCashFx(); return;
+    case 'ask': herdReveal(); return;
+    case 'herd': herdAfter(); { const c = herdCur(); if (xG().phase === 'ask' && c && c.cash) herdCashFx(); } return;
+  }
+}
+function herdTimeUp() { herdNext(); }
+function herdCashFx() { setTimeout(() => { stamp('CASH COW! \u00d72', 'gold'); SFX.coin ? SFX.coin() : SFX.powerup(); }, 250); }
+
+/* --- the TV --- */
+function herdTag() {
+  const g = xG();
+  if (g.phase === 'idle' || g.phase === 'over' || g.phase === 'intro') return '';
+  const c = herdCur();
+  return 'Question ' + (g.qi + 1) + ' of ' + HERD_MAXQ + ' \u00b7 First to ' + HERD_WIN + ' cows' + (c && c.cash ? ' \u00b7 \ud83d\udcb0 Cash Cow' : '');
+}
+const herdPigBadge = () => '<i class="hd-pigb" title="Has the Pig">' + HERD_PIG + '</i>';
+function herdView() {
+  const g = xG(), c = herdCur(), s = xS();
+  const badge = g.pig ? { [g.pig]: herdPigBadge() } : null;
+  switch (g.phase) {
+    case 'idle': return { html: xLobbyHtml() };
+    case 'intro': return { html: xIntroHtml('Think like the herd', 'First to ' + HERD_WIN + ' cows', ['A question shows up. Everyone types <b>one</b> answer. Don\u2019t be clever. Say what <b>everyone else</b> will say.', 'The <b>biggest herd</b> gets a cow each \ud83d\udc04. A tie for the biggest? Nobody does.', 'If you\u2019re the <b>only one</b> who matched nobody, you get <b>the Pig</b> \ud83d\udc37. You keep it until someone else is the odd one out, and <b>you can\u2019t win while you have it</b>.', 'First to <b>' + HERD_WIN + ' cows</b> without the Pig wins. Or the most cows after ' + HERD_MAXQ + ' questions.'].concat(s.cash ? ['\ud83d\udcb0 <b>Cash Cow:</b> some questions are worth <b>2 cows</b>.'] : [])), badge };
+    case 'ask': {
+      const n = Object.keys(c.done).length;
+      return { html: '<section class="hm-ask">' + (c.cash ? '<div class="hm-cash xin">\ud83d\udcb0 CASH COW \u00b7 worth ' + HERD_CASH + ' cows</div>' : '') + '<div class="hm-q xin"><p>Question ' + (g.qi + 1) + (c.src === 'p' ? ' \u00b7 about you' : '') + '</p><h2>' + esc(c.text) + '</h2></div><p class="xg-lead">Type <b>one</b> answer on your phone. Say what everyone else will say.</p><p class="hm-count">' + n + ' of ' + S.players.length + ' in</p>' + (g.pig ? '<p class="hm-pignow">' + herdPigBadge() + '<b>' + esc(xName(g.pig)) + '</b> has the Pig. Don\u2019t be next.</p>' : '') + '<div class="row center"><button class="btn primary big" data-act="xNext">Show the herd</button></div></section>', done: Object.keys(c.done), key: 'ask' + c.i, badge };
+    }
+    case 'herd': {
+      const r = c.res || { groups: [], gain: {} };
+      const pens = r.groups.map((gr, i) => {
+        const big = i === 0 && r.herd === 0, solo = gr.pids.length === 1, pig = solo && r.pig === gr.pids[0];
+        return '<div class="hm-pen' + (big ? ' herd' : '') + (pig ? ' pig' : '') + (solo ? ' solo' : '') + '" style="--i:' + i + '">' + (big ? '<i class="hm-bell">THE HERD \u00b7 +' + (c.cash ? HERD_CASH : 1) + ' \ud83d\udc04</i>' : '') + (pig ? '<i class="hm-bell pg">THE PIG \ud83d\udc37</i>' : '') + '<b class="hm-a">' + esc(gr.a) + '</b>' + (gr.all.length > 1 ? '<small>' + gr.all.filter(x => x !== gr.a).slice(0, 3).map(esc).join(' \u00b7 ') + '</small>' : '') + '<span class="hm-ps">' + gr.pids.map(id => avatar(player(id), 'sm')).join('') + '</span><em class="hm-n">' + gr.pids.length + '</em></div>';
+      }).join('') || '<p class="hm-none">Nobody answered. Udderly stupid.</p>';
+      const msg = r.herd === 0 ? '<b>' + esc(r.groups[0].a) + '</b> wins it. ' + r.groups[0].pids.map(id => esc(xName(id))).join(', ') + ' get' + (r.groups[0].pids.length === 1 ? 's' : '') + ' ' + (c.cash ? HERD_CASH + ' cows' : 'a cow') + '!' : r.tie ? 'A tie for the biggest herd. <b>No cows!</b>' : 'No herd at all. Nobody matched anybody. <b>No cows!</b>';
+      const pigMsg = r.pig ? '<div class="hm-pigmsg xin">' + HERD_PIG + '<p><b>OINK!</b> ' + esc(xName(r.pig)) + ' was the only one who matched nobody' + (r.from ? ' and takes the Pig from ' + esc(xName(r.from)) : '') + '. ' + (r.from || !c.pigBefore ? 'No winning while you hold it!' : '') + '</p></div>' : g.pig ? '<p class="hm-pignow">' + herdPigBadge() + esc(xName(g.pig)) + ' still has the Pig.</p>' : '';
+      let rm = '';
+      r.groups.forEach((gr, i) => { if (i === 0) return; if (rm.split('<button').length < 12) rm += xRmBtn('herdMerge', 'Same thing: count \u201c' + gr.a + '\u201d with \u201c' + r.groups[0].a + '\u201d', { a: 0, b: i }); });
+      return { html: '<section class="hm-herd"><div class="hm-q sm"><p>Question ' + (g.qi + 1) + (c.cash ? ' \u00b7 \ud83d\udcb0 Cash Cow' : '') + '</p><h2>' + esc(c.text) + '</h2></div><div class="hm-pens">' + pens + '</div><p class="hm-msg xin">' + msg + '</p>' + pigMsg + '<div class="row center"><button class="btn primary big" data-act="xNext">Next question</button></div></section>', key: 'herd' + c.i + ':' + c.merges.length, rm, badge };
+    }
+    case 'over': return { html: herdOverHtml(), badge };
+  }
+  return { html: '' };
+}
+function herdOverHtml() {
+  const g = xG(), ranked = S.players.slice().sort((a, b) => herdCows(b.id) - herdCows(a.id) || (a.id === g.pig) - (b.id === g.pig));
+  const w = (g.win && g.win.length ? g.win : herdWinners(true)).map(player).filter(Boolean);
+  const st = id => g.st[id] || { herd: 0, pig: 0, solo: 0 };
+  const best = f => { const ids = S.players.map(p => p.id), v = ids.map(f), m = Math.max(...v); return m > 0 ? ids.filter((id, i) => v[i] === m) : []; };
+  const aw = (title, list, why) => list.length ? '<div class="xg-award"><p>' + title + '</p>' + list.slice(0, 2).map(id => avatar(player(id), 'sm') + '<b>' + esc(xName(id)) + '</b>').join(' ') + '<i>' + why + '</i></div>' : '';
+  const sheep = best(id => st(id).herd), hog = best(id => st(id).pig), lone = best(id => st(id).solo);
+  const awards = '<div class="xg-awards">' + aw('Sheep of the Year', sheep, sheep.length ? 'In the herd ' + st(sheep[0]).herd + ' times' : '') + aw('Biggest Pig', hog, hog.length ? 'Got the Pig ' + st(hog[0]).pig + ' time' + (st(hog[0]).pig === 1 ? '' : 's') : '') + aw('Lone Weirdo', lone, lone.length ? 'Matched nobody ' + st(lone[0]).solo + ' time' + (st(lone[0]).solo === 1 ? '' : 's') : '') + '</div>';
+  return '<section class="xg-over xin"><p class="xg-kicker">That\u2019s the game!</p><h2 class="xg-big">' + (w.length ? esc(w.map(p => p.name).join(' & ')) + (w.length > 1 ? ' win!' : ' wins!') : 'Nobody wins!') + '</h2>' +
+    '<div class="xg-champs">' + w.map(p => '<span class="xg-champ"><i class="xg-crown">' + CROWN + '</i>' + avatar(p) + '</span>').join('') + '</div>' +
+    (g.pig ? '<p class="hm-pignow">' + herdPigBadge() + '<b>' + esc(xName(g.pig)) + '</b> ended the game holding the Pig. Shame.</p>' : '') +
+    '<div class="xg-over-row">' + awards + '<ol class="xg-final">' + ranked.map((p, i) => '<li style="--pc:' + safeColor(p.color) + '"><span class="xg-rank">' + (i + 1) + '</span>' + avatar(p, 'sm') + '<span>' + esc(p.name) + (p.id === g.pig ? ' ' + herdPigBadge() : '') + '</span><b>' + herdCows(p.id) + ' \ud83d\udc04</b></li>').join('') + '</ol></div>' +
+    '<div class="row center"><button class="btn primary big" data-act="xAgain">Play again</button><button class="btn big" data-act="toTitle">Back to the menu</button></div></section>';
+}
+/* --- what the phones get --- */
+function herdPresence() {
+  const g = xG(), c = herdCur(), o = { pig: g.pig || '' };
+  if (c && g.phase === 'ask') { o.hq = { i: g.qi, t: c.text, cash: c.cash ? 1 : 0 }; o.done = Object.keys(c.done); }
+  if (c && g.phase === 'herd' && c.res) { o.hq = { i: g.qi, t: c.text, cash: c.cash ? 1 : 0 }; o.hr = { g: c.res.groups.slice(0, 12).map(x => ({ a: x.a, p: x.pids })), herd: c.res.herd, tie: c.res.tie ? 1 : 0, pig: c.res.pig || '', gain: c.res.gain }; }
+  if (g.phase === 'over') o.hw = (g.win && g.win.length ? g.win : herdWinners(true));
+  return o;
+}
+function herdRmQ() { const g = xG(), c = herdCur(); return c && ['ask', 'herd'].includes(g.phase) ? { text: c.text, shown: true, tag: herdTag() } : null; }
+function herdSecret() {
+  const g = xG(), c = herdCur(), out = [];
+  if (c && g.phase === 'ask') S.players.forEach(p => { if (c.ans[p.id]) out.push(p.name + ': ' + c.ans[p.id]); });
+  if (c && g.phase === 'herd') out.push('Two answers mean the same thing? Tap Same thing to put them in one herd.');
+  return out;
+}
+function herdSay() {
+  const g = xG(), c = herdCur();
+  switch (g.phase) {
+    case 'idle': return 'Wait until everyone\u2019s phone is in, then tap Start the game.';
+    case 'intro': return 'Read the rules out loud, then tap Let\u2019s go.';
+    case 'ask': return 'Read it out loud: \u201c' + c.text + '\u201d' + (c.cash ? ' It\u2019s a Cash Cow, worth 2!' : '');
+    case 'herd': return 'Read out the herds. If two answers mean the same thing, tap Same thing.';
+    case 'over': return 'That\u2019s the game! Shame whoever has the Pig.';
+  }
+  return '';
+}
+function herdRulesHtml() {
+  return '<section><h3>Think like the herd</h3><ul><li>A question shows up, like \u201cName a pizza topping.\u201d Everyone types <b>one</b> answer on their phone.</li><li>The point is to say what <b>everyone else</b> says. The TV puts matching answers into herds. Typos and plurals count as the same.</li><li>The <b>biggest herd</b> gets a cow each. If two herds tie for biggest, nobody gets a cow.</li><li>Two answers that mean the same thing (\u201ccheese\u201d and \u201cextra cheese\u201d)? The host phone can put them in one herd.</li></ul></section>' +
+    '<section><h3>The Pig \ud83d\udc37</h3><ul><li>If you\u2019re the <b>only one</b> whose answer matched nobody, you get the Pig.</li><li>You keep it until someone else is the odd one out. You can still win cows, but <b>you can\u2019t win the game while you have the Pig</b>.</li><li>Two or more people matched nobody? Nobody gets the Pig.</li></ul></section>' +
+    '<section><h3>Winning</h3><ul><li>First to <b>' + HERD_WIN + ' cows</b> without the Pig wins.</li><li>Nobody there after ' + HERD_MAXQ + ' questions? Most cows wins (not the Pig).</li><li>\ud83d\udcb0 <b>Cash Cow:</b> some questions are worth <b>2 cows</b>.</li><li><b>Personal</b> questions are about you all, like \u201cWho here has the worst rizz?\u201d</li></ul></section>';
+}
+// the Pig grunts
+function herdOink() {
+  if (!soundOn) return;
+  [0, 0.22].forEach((at, i) => { tone(i ? 260 : 300, 0.16, { at, to: i ? 170 : 200, slide: 0.13, type: 'sawtooth', lp: 1300, vol: 0.2, vib: 32, vibDepth: 22 }); noise(0.12, { at, f: 700, q: 2, vol: 0.12 }); });
+}
+
 /* ======================= THE PHONES for The Lying Sluts and Two Idiots One Brain ======================= */
 /* The phone screen lives in its own box (#bzX) so typing never gets wiped when the host's screen updates. */
 const xpFresh = (k, t) => ({ k, t, key: '', end: 0, pz: 0, ab: null, abSent: 0, cat: null, lie: '', lieSent: '', lieOpen: 1, lfm: 0, vote: null, likes: [], df: 0, words: [], done: 0, bestie: '', jx: [], lk: [], lkDone: 0, meld: '', spin: 0, tg: '' });
@@ -9945,12 +10340,13 @@ function renderXPhone(v) {
   document.body.classList.toggle('mind', !!(x && x.t === 'mind'));
   document.body.classList.toggle('head', !!(x && x.t === 'head'));
   document.body.classList.toggle('loop', !!(x && x.t === 'loop'));
+  document.body.classList.toggle('herd', !!(x && x.t === 'herd'));
   if (!x) { if (el && !el.hidden) { el.hidden = true; el.innerHTML = ''; } XP.key = ''; return; }
   if (!el) { el = document.createElement('div'); el.id = 'bzX'; el.className = 'bzx'; const b = $('#buzzer'); b.parentNode.insertBefore(el, b.nextSibling); }
   el.hidden = false;
   if (XP.k !== x.k) XP = xpFresh(x.k, x.t);
   XP.end = x.end || 0; XP.pz = x.pz || 0;
-  const view = x.t === 'fib' ? fibPhone(v, x) : x.t === 'head' ? headPhone(v, x) : x.t === 'loop' ? loopPhone(v, x) : mindPhone(v, x);
+  const view = x.t === 'fib' ? fibPhone(v, x) : x.t === 'head' ? headPhone(v, x) : x.t === 'loop' ? loopPhone(v, x) : x.t === 'herd' ? herdPhone(v, x) : mindPhone(v, x);
   if (view.key !== XP.key) {
     el.innerHTML = '<div class="bzx-in">' + view.html + '</div><ol class="bz-scores bzx-sc"></ol>';
     XP.key = view.key;
@@ -9973,7 +10369,7 @@ A.xpTg = d => { if (XP.tg) return; XP.tg = d.id; xpSend({ tg: d.id }); SFX.pick(
 function xpCommon(v, x) {
   const me = v.me.id;
   if (x.ph === 'idle') return { key: XP.k + ':idle', html: xpMsg('You\u2019re in!', 'Wait for the host to start the game.') };
-  if (x.ph === 'intro') return { key: XP.k + ':intro', html: xpMsg(x.t === 'fib' ? (x.r >= 3 ? 'The Final Lie' : 'Round ' + x.r) : x.t === 'head' ? (x.r >= 4 ? 'Hot Heads!' : x.r === 3 ? 'Lap 3' : 'Lap ' + x.r) : 'Round ' + x.r, esc(x.t === 'head' && x.r >= 4 ? 'Everyone guesses at once' : xMultName(x.m)) + '. Watch the TV!') };
+  if (x.ph === 'intro') return { key: XP.k + ':intro', html: xpMsg(x.t === 'fib' ? (x.r >= 3 ? 'The Final Lie' : 'Round ' + x.r) : x.t === 'head' ? (x.r >= 4 ? 'Hot Heads!' : x.r === 3 ? 'Lap 3' : 'Lap ' + x.r) : x.t === 'herd' ? 'Think like the herd' : 'Round ' + x.r, esc(x.t === 'head' && x.r >= 4 ? 'Everyone guesses at once' : xMultName(x.m)) + '. Watch the TV!') };
   if (x.ph === 'wheel') return xpWheel(x, me);
   if (x.ph === 'over') {
     const ranked = (x.sc || []).slice().sort((a, b) => b[1] - a[1]), i = ranked.findIndex(r => r[0] === me);
@@ -10405,6 +10801,48 @@ A.xlVote = d => { XL.v = d.id; const fin = (buzzView().xg || {}).ph === 'vote2';
 A.xlKeep = () => { if (!XL.v) return; XL.d = 1; xlSend({ v: XL.v, d: 1 }); SFX.pick(); renderBuzzer(); };
 A.xlPick = d => { if (XL.p != null) return; XL.p = Number(d.i); xlSend({ p: XL.p }); SFX.pick(); renderBuzzer(); };
 
+/* ======================= UDDERLY STUPID on the phone ======================= */
+let XM = { k: '', a: '', sent: '', open: 1 };
+function herdPhone(v, x) {
+  const me = v.me.id;
+  if (x.ph === 'over') {
+    const w = Array.isArray(x.hw) ? x.hw : [], mine = w.includes(me);
+    return { key: XP.k + ':over', html: xpMsg(mine ? 'You won! \ud83d\udc04' : x.pig === me ? 'You ended with the Pig \ud83d\udc37' : 'Game over', 'You finished with <b>' + xpScoreOf(x, me) + ' cows</b>.' + (w.length && !mine ? ' ' + w.map(id => esc(xpName(id))).join(' & ') + (w.length > 1 ? ' win.' : ' wins.') : '')) };
+  }
+  const c = xpCommon(v, x);
+  if (c) return c;
+  const pigMe = x.pig === me, pigNote = pigMe ? '<div class="xm-pig">' + HERD_PIG + '<p><b>You have the Pig.</b> You can\u2019t win until someone else gets it.</p></div>' : '';
+  const q = x.hq || {}, qh = '<div class="xp-q">' + (q.cash ? '<p class="xm-cash">\ud83d\udcb0 CASH COW \u00b7 worth 2 cows</p>' : '') + '<p class="xp-cat">Question ' + ((q.i || 0) + 1) + '</p><p class="xp-qt">' + esc(q.t || '') + '</p></div>';
+  if (x.ph === 'ask') {
+    if (XM.k !== XP.k) XM = { k: XP.k, a: '', sent: '', open: 1 };
+    const done = Array.isArray(x.done) && x.done.includes(me);
+    if (XM.sent && !XM.open) return { key: XP.k + ':s' + (done ? 1 : 0) + pigMe, html: qh + xpMsg(done ? 'Locked in!' : 'Sending\u2026', 'You said: <b>\u201c' + esc(XM.sent) + '\u201d</b>', '<button class="btn ghost" data-act="xmEdit">Change it</button>') + pigNote };
+    return {
+      key: XP.k + ':f' + pigMe,
+      html: qh + '<div class="xp-card"><h2 class="xp-h">One answer ' + xpClockHtml() + '</h2><p class="xp-lead">Say what <b>everyone else</b> will say.</p><input class="input xp-in" id="xmAns" maxlength="40" autocomplete="off" enterkeyhint="send" placeholder="Your answer"><p class="ferr" id="xmErr" aria-live="polite"></p><button class="btn primary big xp-big" data-act="xmAns">Lock it in</button></div>' + pigNote,
+      after: el => { const i = el.querySelector('#xmAns'); if (!i) return; i.value = XM.a || ''; i.addEventListener('input', () => { XM.a = i.value; }); i.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); A.xmAns(); } }); setTimeout(() => { try { i.focus({ preventScroll: true }); } catch (e) { /* fine */ } }, 30); }
+    };
+  }
+  if (x.ph === 'herd' && x.hr) {
+    const r = x.hr, gs = r.g || [], mine = gs.findIndex(gr => (gr.p || []).includes(me)), gain = (r.gain && r.gain[me]) || 0;
+    let head, sub;
+    if (r.pig === me) { head = 'OINK! You got the Pig'; sub = 'You were the only one who matched nobody.'; }
+    else if (gain) { head = 'You\u2019re in the herd! +' + gain + ' \ud83d\udc04'; sub = ''; }
+    else if (r.tie) { head = 'A tie. No cows!'; sub = 'Two herds tied for the biggest.'; }
+    else if (mine < 0) { head = 'You didn\u2019t answer'; sub = ''; }
+    else { head = 'Not in the herd'; sub = r.herd === 0 && gs[0] ? 'The herd said <b>\u201c' + esc(gs[0].a) + '\u201d</b>.' : 'Nobody matched enough.'; }
+    const myAns = mine >= 0 ? '<p class="xp-help">Your answer: <b>\u201c' + esc(gs[mine].a) + '\u201d</b> (' + gs[mine].p.length + ' said it)</p>' : '';
+    return { key: XP.k + ':h' + gain + r.pig + (r.g || []).length + pigMe, html: qh + (r.pig === me ? '<div class="xm-pig big">' + HERD_PIG + '</div>' : '') + xpMsg(head, sub, myAns) + (r.pig === me ? '' : pigNote) };
+  }
+  return { key: XP.k + ':?', html: xpMsg('Watch the TV!', '') + pigNote };
+}
+A.xmAns = () => {
+  const i = $('#xmAns'), e = $('#xmErr'), t = i ? String(i.value).replace(/\s+/g, ' ').trim().slice(0, 40) : '';
+  if (!t) { if (e) e.textContent = 'Type an answer first.'; return; }
+  XM.a = t; XM.sent = t; XM.open = 0; xpSend({ a: t, d: 1 }); SFX.pick(); try { if (navigator.vibrate) navigator.vibrate(20); } catch (err) { /* fine */ } renderBuzzer();
+};
+A.xmEdit = () => { XM.open = 1; XM.a = XM.sent; renderBuzzer(); };
+
 /* --- music for the two new games: The Lying Sluts gets a slow late-night groove, Two Idiots One Brain a goofy bounce --- */
 const XFIB_PROG = [{ r: 33, ch: [60, 64, 67, 71] }, { r: 38, ch: [60, 64, 65, 69] }, { r: 29, ch: [57, 60, 64, 67] }, { r: 28, ch: [59, 62, 67, 68] }];
 const XFIB_LEAD = [76, 74, 72, 71, 72, 69, 67, 69];
@@ -10450,11 +10888,28 @@ function loopStepAt(step, t) {
   if (bar % 2 === 1 && s % 2 === 0) { const n = XLOOP_MEL[s / 2]; if (n) tone(mtof(n), 0.09, { t: at, type: 'square', lp: 2600, vol: 0.022, attack: 0.002, dest: d }); }
   if (bar === 3 && s === 15) { tone(1318, 0.12, { t: at, type: 'sine', vol: 0.03, dest: d }); tone(1760, 0.18, { t: at + 0.08, type: 'sine', vol: 0.025, dest: d }); }
 }
+// Udderly Stupid: a goofy barn hoedown (boom-chick bass, banjo plucks, a washboard)
+const XHERD_PROG = [{ r: 43, ch: [67, 71, 74] }, { r: 43, ch: [67, 71, 74] }, { r: 48, ch: [64, 67, 72] }, { r: 50, ch: [66, 69, 74] }];
+const XHERD_BANJO = [79, 74, 71, 74, 79, 74, 71, 74];
+function herdStepAt(step, t) {
+  const d = musicGain, bar = Math.floor(step / 16) % 4, s = step % 16, p = XHERD_PROG[bar], at = t;
+  if (s % 4 === 0) tone(mtof(p.r + (s % 8 === 4 ? 7 : 0) - 12), 0.16, { t: at, type: 'triangle', vol: 0.26, attack: 0.003, dest: d });
+  if (s % 4 === 2) p.ch.forEach(n => tone(mtof(n - 12), 0.09, { t: at, type: 'square', lp: 1500, vol: 0.022, attack: 0.002, dest: d }));
+  if (s % 2 === 1) noise(0.03, { t: at, ft: 'highpass', f: 6000, vol: 0.035, dest: d });
+  if (s % 2 === 0) { const n = XHERD_BANJO[(s / 2) % 8] + (p.r - 43); tone(mtof(n), 0.12, { t: at, type: 'triangle', vol: 0.045, attack: 0.001, dest: d }); tone(mtof(n) * 2, 0.05, { t: at, type: 'sine', vol: 0.012, dest: d }); }
+  if (bar === 3 && s === 14) { tone(540, 0.2, { t: at, type: 'square', lp: 2600, vol: 0.03, dest: d }); tone(812, 0.18, { t: at, type: 'square', lp: 3000, vol: 0.022, dest: d }); }
+}
 
 /* --- the sounds when you switch to these two games on the title screen --- */
 // The Lying Sluts: velvet curtain swish + record scratch, then a bass drop, a sleazy sax slide, a kiss and a wolf whistle
 // Two Idiots One Brain: a hydraulic lab door with computer beeps, then power-up beeps, a ray gun zap, a crackle, a boing and computer chatter
 function xDoorSnd(t) {
+  if (t === 'herd') {
+    // hooves on the barn floor, then the barn door slides
+    for (let i = 0; i < 4; i++) { noise(0.04, { at: i * 0.11, f: 900, q: 3, vol: 0.22 }); tone(240, 0.05, { at: i * 0.11, to: 160, slide: 0.04, vol: 0.12 }); }
+    noise(0.4, { at: 0.42, ft: 'lowpass', f: 600, fto: 220, vol: 0.24 });
+    return;
+  }
   if (t === 'loop') {
     // keyboard typing, then a message whoosh
     for (let i = 0; i < 6; i++) noise(0.025, { at: i * 0.065 + Math.random() * 0.02, ft: 'highpass', f: 2800 + Math.random() * 1500, vol: 0.14 });
@@ -10482,6 +10937,15 @@ function xDoorSnd(t) {
   noise(0.12, { at: 0.42, ft: 'lowpass', f: 320, vol: 0.3 });
 }
 function xLandSnd(t) {
+  if (t === 'herd') {
+  // a goofy moo
+  const moo = at => { tone(150, 0.85, { at, to: 118, slide: 0.7, type: 'sawtooth', lp: 900, vol: 0.2, attack: 0.08, vib: 5, vibDepth: 6 }); tone(300, 0.8, { at, to: 236, slide: 0.65, type: 'sawtooth', lp: 1300, vol: 0.06, attack: 0.1 }); };
+    // cowbell, a moo, and the Pig grunts
+    [0, 0.16, 0.32].forEach(at => { tone(540, 0.25, { at, type: 'square', lp: 2600, vol: 0.07 }); tone(812, 0.22, { at, type: 'square', lp: 3000, vol: 0.05 }); });
+    moo(0.55);
+    [1.5, 1.7].forEach((at, i) => { tone(i ? 260 : 300, 0.15, { at, to: i ? 170 : 200, slide: 0.12, type: 'sawtooth', lp: 1300, vol: 0.18, vib: 32, vibDepth: 22 }); noise(0.1, { at, f: 700, q: 2, vol: 0.1 }); });
+    return;
+  }
   if (t === 'loop') {
     // two message pings, then a cartoon "huh?"
     tone(1318, 0.18, { type: 'sine', vol: 0.16 }); tone(1760, 0.3, { at: 0.11, type: 'sine', vol: 0.14 });
@@ -10518,6 +10982,7 @@ function xLandSnd(t) {
   for (let i = 0; i < 10; i++) tone(600 + Math.floor(Math.random() * 9) * 220, 0.035, { at: 0.95 + i * 0.045, type: 'square', lp: 4000, vol: 0.028 });
 }
 function xOpenSnd(t) {
+  if (t === 'herd') { tone(540, 0.3, { type: 'square', lp: 2600, vol: 0.06 }); tone(812, 0.26, { type: 'square', lp: 3000, vol: 0.045 }); return; }
   if (t === 'loop') { tone(880, 0.08, { to: 1320, slide: 0.06, type: 'sine', vol: 0.14 }); noise(0.2, { ft: 'highpass', f: 2500, vol: 0.08, attack: 0.02 }); return; }
   if (t === 'head') { noise(0.36, { ft: 'lowpass', f: 400, fto: 1500, vol: 0.24 }); tone(180, 0.2, { to: 420, slide: 0.16, vol: 0.12, vib: 20, vibDepth: 40 }); return; }
   if (t === 'fib') { noise(0.45, { ft: 'lowpass', f: 600, fto: 2200, vol: 0.2, attack: 0.05 }); return; }
@@ -10531,7 +10996,8 @@ const GAME_SAY = {
   fib: 'The Lying Sluts',
   mind: 'The Great Mega Mind Matching Extravaganza of Two Idiots and One Brain',
   head: 'Time for Head',
-  loop: 'Uhhhhh... What?'
+  loop: 'Uhhhhh... What?',
+  herd: 'Udderly Stupid'
 };
 const welcomeLine = () => { const n = GAME_SAY[S.settings.gameType] || 'the show'; return 'Welcome to ' + n + (/[?!.]$/.test(n) ? '' : '.'); };
 // a British voice: the best male UK English voice the device has, then any UK voice, then any English voice
@@ -10628,7 +11094,7 @@ function titleHtml(still) {
   const fe = isFeud(), xt = isX() ? S.settings.gameType : '', sub = xt ? XG_SUB[xt] : fe ? (S.feud.mode === 'teams' ? fSides().map(s => s.name).join(' vs ') : 'Free for all') : String(S.board.title || '').replace(/^\s*p3\s*trivia\s*/i, '').trim();
   return '<div class="ts-inner' + (still ? ' still' : '') + '">' +
     '<p class="ts-presents">Whylo P Presents\u2026</p>' +
-    '<div class="ts-type" role="group" aria-label="Game type">' + [['trivia', 'P3 Trivia'], ['feud', 'Vibe and Feud'], ['fib', 'The Lying Sluts'], ['mind', 'Two Idiots One Brain'], ['head', 'Time for Head'], ['loop', 'Uhhhhh.. What?']].map(x => '<button data-act="setGameType" data-t="' + x[0] + '" aria-pressed="' + (S.settings.gameType === x[0]) + '">' + x[1] + '</button>').join('') + '</div>' +
+    '<div class="ts-type" role="group" aria-label="Game type">' + [['trivia', 'P3 Trivia'], ['feud', 'Vibe and Feud'], ['fib', 'The Lying Sluts'], ['mind', 'Two Idiots One Brain'], ['head', 'Time for Head'], ['loop', 'Uhhhhh.. What?'], ['herd', 'Udderly Stupid']].map(x => '<button data-act="setGameType" data-t="' + x[0] + '" aria-pressed="' + (S.settings.gameType === x[0]) + '">' + x[1] + '</button>').join('') + '</div>' +
     (xt ? '<div class="ts-sign xsign ' + xt + '">' + xSignHtml(xt, 'lg') + '</div>' : '<div class="ts-sign' + (fe ? ' vf marquee" data-gap="30" data-inset="10" data-bs="10"' : ' p3"') + '>' + (fe ? feudSignHtml('lg', true) : p3SignHtml('lg')) + '</div>') +
     (sub ? '<p class="ts-sub">' + esc(sub) + '</p>' : '') +
     (fe && S.feud.mode === 'teams' ? '<button class="ts-rename" data-act="fTeamEdit">Rename the teams</button>' : '') +
@@ -10716,7 +11182,7 @@ function applyGameType(t, pop) {
 }
 let modeBusy = false;
 A.setGameType = d => {
-  const t = ['feud', 'fib', 'mind', 'head', 'loop'].includes(d.t) ? d.t : 'trivia';
+  const t = ['feud', 'fib', 'mind', 'head', 'loop', 'herd'].includes(d.t) ? d.t : 'trivia';
   if (S.settings.gameType === t || modeBusy) return;
   const dr = $('#modeDoors');
   if (!dr || reduced) { if (XG_TYPES.includes(t)) xLandSnd(t); else SFX.pick(); applyGameType(t, false); return; }
@@ -10748,7 +11214,7 @@ function start(data) {
   if (!liveStarted) { liveStarted = true; connectLive(); }
 }
 const hot = window.hostApp && window.hostApp.hot;
-if (hot && typeof hot.snapshot === 'function') { try { hot.snapshot(() => ({ S: { board: S.board, players: S.players, settings: S.settings, game: S.game, feud: S.feud, fg: S.fg, fib: S.fib, mind: S.mind, head: S.head, loop: S.loop }, screen })); } catch (e) { /* optional */ } }
+if (hot && typeof hot.snapshot === 'function') { try { hot.snapshot(() => ({ S: { board: S.board, players: S.players, settings: S.settings, game: S.game, feud: S.feud, fg: S.fg, fib: S.fib, mind: S.mind, head: S.head, loop: S.loop, herd: S.herd }, screen })); } catch (e) { /* optional */ } }
 if (hot && typeof hot.ready === 'function') hot.ready(start); else start((hot && hot.data) || {});
 })();
 </script>
