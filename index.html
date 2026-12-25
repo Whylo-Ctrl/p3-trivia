@@ -1936,6 +1936,13 @@ body.xg.fib #buzzer,body.xg.fib .bzx{background:transparent}
 .mind-logo.lab2.door .ml-sm{font-size:34px;white-space:nowrap}
 .fib-logo em,.mind-logo em{font-style:normal}
 
+/* --- join with your own name (the phone's pick screen) --- */
+.bz-join{width:100%;margin-top:14px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);border:2px dashed rgba(255,255,255,.22)}
+.bz-join p{margin:0 0 8px;font-weight:800;font-size:14px;letter-spacing:.04em;text-align:center;opacity:.85}
+.bz-join-row{display:flex;gap:8px}
+.bz-join-row .input{flex:1;min-width:0}
+.bz-join .ferr{margin:6px 0 0;text-align:center}
+
 /* ===== Time for Head: a 90s slime game show (orange splat, green slime, purple set) ===== */
 .head-logo{position:relative;display:inline-grid;place-items:center;font-size:clamp(44px,6vw,80px);line-height:1;padding:.5em .9em .45em;isolation:isolate}
 .head-logo.lg{font-size:clamp(56px,8.6vw,116px)}
@@ -4773,6 +4780,7 @@ function phoneAsk() {
 const doneAnswers = new Set();
 function processAnswers() {
   if (!room || mode !== 'host' || !S || busy) return;
+  processJoins();
   if (isX()) { processX(); return; }
   if (isFeud()) { processFeudBetray(); processFeudVotes(); return; }
   const g = S.game, pd = g.pending;
@@ -5012,7 +5020,7 @@ function buzzView() {
   if (transport === 'firebase' && fbStatus && fbStatus !== 'Connecting\u2026') return { msg: ['Can\u2019t connect the buzzer.', fbStatus] };
   if (!hp) return { msg: ['Waiting for the host…', 'Keep this page open. It connects by itself once the host has the game open.'] };
   const players = cleanPlayers(hp.players), me = players.find(p => p.id === myPid());
-  if (!me) return { pick: players, title: String(hp.title || 'P3 Trivia') };
+  if (!me) { const jw = joinWaitView(players); if (jw) return jw; return { pick: players, title: String(hp.title || 'P3 Trivia') }; }
   const q = hp.q && typeof hp.q === 'object' ? hp.q : null, b = hp.buzz && typeof hp.buzz === 'object' ? hp.buzz : {};
   const round = Number(b.round) || 0, open = !!b.open && !!q;
   const locked = Array.isArray(hp.locked) && hp.locked.includes(me.id), frozen = Array.isArray(hp.frozen) && hp.frozen.includes(me.id);
@@ -5048,7 +5056,7 @@ function renderBuzzer() {
     '<div class="bz-top-r"><span class="bz-conn' + (live ? ' on' : '') + '"><i class="dot"></i>' + (live ? 'Connected' : 'Connecting') + '</span>' + sndBtn(true) + '</div></header>';
   let body;
   if (v.msg) body = '<main class="bz-main"><div class="bz-msg"><h2>' + esc(v.msg[0]) + '</h2><p>' + esc(v.msg[1]) + '</p></div></main>';
-  else if (v.pick) body = '<main class="bz-main"><div class="bz-msg"><h2>Who are you?</h2><p>Tap your name to grab your buzzer.</p></div><div class="bz-pick">' + v.pick.map(p => '<button class="btn" data-act="pickMe" data-id="' + esc(p.id) + '">' + avatar(p, 'sm') + esc(p.name) + '</button>').join('') + '</div></main>';
+  else if (v.pick) body = '<main class="bz-main"><div class="bz-msg"><h2>Who are you?</h2><p>Tap your name, or type a new one.</p></div><div class="bz-pick">' + v.pick.map(p => '<button class="btn" data-act="pickMe" data-id="' + esc(p.id) + '">' + avatar(p, 'sm') + esc(p.name) + '</button>').join('') + '</div>' + joinFormHtml() + '</main>';
   else if (v.xg) {
     const xs = (v.xg.sc || []).find(r => r[0] === v.me.id), n = xs ? Number(xs[1]) || 0 : 0;
     body = '<div class="bz-me" style="--pc:' + v.me.color + '">' + avatar(v.me, 'sm') + '<span class="bz-name">' + esc(v.me.name) + '</span><b class="' + (n < 0 ? 'neg' : '') + '">' + fmt(n) + '</b><button class="mini" data-act="changeMe">Not you?</button></div>';
@@ -5288,7 +5296,7 @@ A.toggleSound = () => {
   if (mode === 'buzzer') renderBuzzer(); else if (mode === 'remote') renderRemote(); else { renderHeader(); if (screen === 'title') renderTitle(); }
 };
 A.pickMe = d => { setMyPid(d.id); myBuzzRound = -1; SFX.pick(); if (room) room.presence({ role: 'player', pid: d.id, buzz: null }).catch(() => {}); renderBuzzer(); };
-A.changeMe = () => { setMyPid(''); bzBribe = { open: false, amt: 0, note: '', sent: null }; bzSab = { open: false, target: '', sent: null }; renderBribeSheet(); renderSabSheet(); if (room) room.presence({ pid: null, buzz: null, bribe: null, sabotage: null, tc: null, hb: null, xg: null }).catch(() => {}); renderBuzzer(); };
+A.changeMe = () => { setMyPid(''); bzJoin = null; bzBribe = { open: false, amt: 0, note: '', sent: null }; bzSab = { open: false, target: '', sent: null }; renderBribeSheet(); renderSabSheet(); if (room) room.presence({ pid: null, buzz: null, bribe: null, sabotage: null, tc: null, hb: null, xg: null, join: null }).catch(() => {}); renderBuzzer(); };
 A.buzz = () => {
   const v = buzzView();
   if (!room || v.state !== 'live') return;
@@ -8820,7 +8828,7 @@ function xLobbyHtml() {
   const on = new Set(xOnline());
   const n = S.players.filter(p => on.has(p.id)).length;
   return '<section class="xg-lobby xin"><div class="xg-lobby-sign">' + xSignHtml(S.settings.gameType, isFib() ? 'lg' : 'md') + '</div>' +
-    '<p class="xg-lead">Everyone grab your phone and open the buzzer link. Pick your name.</p>' +
+    '<p class="xg-lead">Everyone grab your phone and open the buzzer link. Tap your name, or type a new one to join.</p>' +
     '<div class="xg-lobby-row">' + S.players.map(p => '<span class="xg-lp' + (on.has(p.id) ? ' on' : '') + '" style="--pc:' + safeColor(p.color) + '">' + avatar(p) + '<b>' + esc(p.name) + '</b><i>' + (on.has(p.id) ? 'Phone in' : 'Waiting\u2026') + '</i></span>').join('') + '</div>' +
     '<div class="row center"><button class="btn ghost" data-act="openBuzzers">Phone links</button><button class="btn primary big" data-act="xStart"' + (n || !room ? '' : ' data-confirm="Nobody has a phone in yet. Start anyway?"') + '>Start the game</button></div></section>';
 }
@@ -10900,6 +10908,57 @@ A.xpMeld = () => {
   if (!t || !xNorm(t)) return;
   XP.meld = t; xpSend({ w: t }); SFX.pick(); renderBuzzer();
 };
+
+/* ======================= Join with your own name ======================= */
+/* On the phone's "Who are you?" screen you can tap one of the players, or type a new name. The host's screen adds
+   whoever typed a name as a new player (their own color and score), in every game. No account, just the link. */
+const JOIN_MAX = 12;
+const JOIN_COLORS = ['#1fa3e0', '#7247f5', '#e8262d', '#f26a2a', '#26b862', '#e0b62a', '#ff4fa3', '#27e2d0', '#a3e635', '#c084fc', '#f97316', '#94a3b8'];
+let bzJoin = null; // { pid, name, at } while the host adds you
+const joinClean = s => String(s == null ? '' : s).replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20);
+// the phone side
+A.joinNew = () => {
+  const i = $('#bzNewName'), e = $('#bzNewErr'), name = joinClean(i ? i.value : '');
+  if (!name) { if (e) e.textContent = 'Type your name first.'; return; }
+  const h = hostPeer(), players = h ? cleanPlayers(h.presence.players) : [];
+  const same = players.find(p => p.name.toLowerCase() === name.toLowerCase());
+  if (same) { A.pickMe({ id: same.id }); return; } // that name is already in the game: you're them
+  if (players.length >= JOIN_MAX) { if (e) e.textContent = 'The game is full (' + JOIN_MAX + ' players).'; return; }
+  const pid = 'j' + uid();
+  bzJoin = { pid, name, at: Date.now() };
+  setMyPid(pid); myBuzzRound = -1; SFX.pick();
+  if (room) room.presence({ role: 'player', pid, join: { name }, buzz: null }).catch(() => {});
+  renderBuzzer();
+};
+function joinFormHtml() {
+  return '<div class="bz-join"><p>Not on the list?</p><div class="bz-join-row"><input class="input" id="bzNewName" maxlength="20" autocomplete="off" autocapitalize="words" enterkeyhint="go" placeholder="Type your name" dir="auto"><button class="btn primary" data-act="joinNew">Join</button></div><p class="ferr" id="bzNewErr" aria-live="polite"></p></div>';
+}
+// while the host adds you, the phone says so (instead of flashing the list again)
+function joinWaitView(players) {
+  if (bzJoin && players.some(p => p.id === bzJoin.pid)) { bzJoin = null; if (room) room.presence({ join: null }).catch(() => {}); return null; } // added: stop asking
+  if (!bzJoin || myPid() !== bzJoin.pid) return null;
+  if (Date.now() - bzJoin.at > 15000) { bzJoin = null; setMyPid(''); return null; }
+  return { msg: ['Joining as ' + bzJoin.name + '\u2026', 'Hang on, the game is adding you.'] };
+}
+// the host side: add everyone who typed a new name
+function processJoins() {
+  if (!room || mode !== 'host' || !S) return;
+  let added = [];
+  playerPeers().forEach(pe => {
+    const pr = pe.presence, pid = pr.pid, j = pr.join;
+    if (typeof pid !== 'string' || !/^j[a-z0-9]{4,20}$/i.test(pid) || player(pid) || !j || typeof j !== 'object') return;
+    const name = joinClean(j.name);
+    if (!name || S.players.length >= JOIN_MAX) return;
+    if (S.players.some(p => p.name.toLowerCase() === name.toLowerCase())) return;
+    const used = new Set(S.players.map(p => p.color)), color = JOIN_COLORS.find(c => !used.has(c)) || JOIN_COLORS[S.players.length % JOIN_COLORS.length];
+    S.players.push({ id: pid, name, color, avatar: '', score: 0, spot: 'money', shield: false, curse: false, lives: 0, link: null, frozen: false, pcash: 0 });
+    if (isX()) { const g = xG(); if (g && g.score && g.score[pid] == null) g.score[pid] = 0; }
+    added.push(name);
+  });
+  if (!added.length) return;
+  save(); render(); SFX.pick();
+  try { stamp(added.length === 1 ? added[0] + ' joined!' : added.length + ' joined!', 'gold'); } catch (e) { /* no effects */ }
+}
 
 /* ======================= TIME FOR HEAD on the phone ======================= */
 /* Your phone is your headband: it shows everyone else's card and never yours.
