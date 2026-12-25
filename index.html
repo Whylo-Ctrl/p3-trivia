@@ -2513,10 +2513,24 @@ small.hm-ar{font-size:15px!important;color:#5a2a12!important;font-weight:700}
 .bx-dot{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;opacity:.2;animation:bxTw 3s var(--d) ease-in-out infinite}
 @keyframes bxTw{50%{opacity:.9}}
 .bx{background:#0b0218}
-.bx-scene{position:absolute;inset:0;width:100%;height:100%}
-.bx-streaks .s0{animation:bxStreak 3s ease-in-out infinite}.bx-streaks .s1{animation:bxStreak 3s 1s ease-in-out infinite}.bx-streaks .s2{animation:bxStreak 3s 2s ease-in-out infinite}
-@keyframes bxStreak{50%{stroke-opacity:.3}}
-.bx-starn{animation:bxBuzz 6s 1s infinite}
+.bx-scene{position:absolute;inset:0;overflow:hidden;background:radial-gradient(1400px 800px at 50% 30%,#1d0a3c 0%,#0c0420 55%,#05010c 100%)}
+.bx-au{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;mix-blend-mode:screen}
+.bx-au.a{width:60vmax;height:44vmax;left:-14vmax;top:-12vmax;background:#c21cff;animation:bxAu 22s ease-in-out infinite alternate}
+.bx-au.b{width:56vmax;height:40vmax;right:-16vmax;top:-6vmax;background:#1c7dff;animation:bxAu 26s -6s ease-in-out infinite alternate-reverse}
+.bx-au.c{width:50vmax;height:30vmax;left:24vmax;bottom:-16vmax;background:#ff2b9a;opacity:.38;animation:bxAu 30s -12s ease-in-out infinite alternate}
+@keyframes bxAu{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6vmax,4vmax) scale(1.12)}100%{transform:translate(-4vmax,7vmax) scale(.94)}}
+.bx-spot{position:absolute;left:50%;top:-10%;width:70vmin;height:110%;margin-left:-35vmin;background:radial-gradient(50% 60% at 50% 70%,rgba(255,220,255,.16),transparent 70%);filter:blur(10px)}
+.bx-gloss{position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(180deg,rgba(40,14,80,.55),rgba(6,1,14,.95));overflow:hidden}
+.bx-grid2{position:absolute;left:-50%;right:-50%;top:0;bottom:-20%;transform:perspective(500px) rotateX(64deg);transform-origin:50% 0;background-image:linear-gradient(rgba(150,110,255,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(150,110,255,.28) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%);animation:bxGrid 3s linear infinite}
+@keyframes bxGrid{to{background-position:0 64px,0 0}}
+.bx-refl{position:absolute;left:30%;right:30%;top:0;height:100%;background:radial-gradient(50% 40% at 50% 10%,rgba(255,61,240,.35),transparent 70%);filter:blur(14px)}
+.bx-horizon{position:absolute;left:0;right:0;bottom:30%;height:2px;background:linear-gradient(90deg,transparent,rgba(255,79,240,.8) 25%,rgba(95,243,255,.9) 50%,rgba(255,79,240,.8) 75%,transparent);box-shadow:0 0 14px rgba(255,79,240,.7),0 0 34px rgba(95,243,255,.5)}
+.bx-shapes{position:absolute;inset:0;width:100%;height:100%}
+.bx-fl{animation:bxFloat 9s var(--d) ease-in-out infinite}
+.bx-fl>g{fill:none;stroke:var(--c);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;opacity:.55;filter:drop-shadow(0 0 6px var(--c));animation:bxSpin 24s var(--d) linear infinite}
+@keyframes bxFloat{0%,100%{translate:0 0}50%{translate:0 -18px}}
+@keyframes bxSpin{to{rotate:360deg}}
+.bx-scene .bx-dot{opacity:.15}
 /* everything on the box screen is laid out on a 1600 x 900 stage and scaled to fit */
 .bx-stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;margin:-450px 0 0 -800px;transform:scale(var(--k,1));z-index:1}
 .bx-pre{position:absolute;left:50%;top:26px;margin:0 0 0 -260px;width:520px;text-align:center;font-family:'Tilt Neon',sans-serif;font-size:36px;letter-spacing:.24em;text-transform:uppercase;color:#fff0fc;text-shadow:0 0 4px #fff,0 0 10px #ff3df0,0 0 24px #ff3df0;transform:rotate(-2deg);animation:bxFlick 1.2s .1s both,bxFlicker 11s 5s linear infinite}
@@ -2533,7 +2547,7 @@ small.hm-ar{font-size:15px!important;color:#5a2a12!important;font-weight:700}
 @keyframes bxFlicker{0%,82%,86%,100%{opacity:1}83%{opacity:.25}84%{opacity:1}85%{opacity:.45}93%{opacity:1}94%{opacity:.15}95%{opacity:.9}96%{opacity:1}}
 @keyframes bxFlickerBad{0%,60%,100%{opacity:1}61%{opacity:.2}62%{opacity:.85}63%{opacity:.1}65%{opacity:1}78%{opacity:1}79%{opacity:.3}80%{opacity:1}90%{opacity:.5}91%{opacity:1}}
 .bx-stage .bx-sign{position:absolute;left:0;right:0;top:70px;height:330px}
-.bx-stage .bx-pw{position:absolute;left:300px;top:20px;font-size:300px}
+.bx-stage .bx-pw{position:absolute;left:330px;top:20px;font-size:300px}
 .bx-stage .bx-p{animation:bxFlick 1.2s .25s both}
 .bx-stage .bx-pw .bx-crown{position:absolute;left:-40px;top:6px;width:110px;height:74px;transform:rotate(-16deg);z-index:2}
 .bx-crown{overflow:visible}
@@ -11444,38 +11458,19 @@ function boxLogoHtml(small) {
     '<span class="bx-inw"><span class="bx-in">in the</span><svg class="bx-swoosh" viewBox="0 0 400 60" aria-hidden="true"><path d="M8 40 C120 18 260 10 392 22"/></svg></span>' +
     boxNeon('bx-bx', 'BOX') + '</h1>';
 }
-// the scene: a city at night, palm trees, checkered flags, neon streaks and a wet street (drawn once)
-let boxSceneCache = '';
+// the scene: modern and clean. Slow color clouds, a spotlight, floating neon shapes and a glossy floor
 function boxSceneSvg() {
-  if (boxSceneCache) return boxSceneCache;
-  let seed = 7; const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
-  const H = 640, wins = ['#ff4ff0', '#38e8ff', '#ffd84a', '#b78bff'];
-  const city = (x0, x1) => { let x = x0, out = ''; while (x < x1) { const w = 34 + Math.round(rnd() * 46), h = 110 + Math.round(rnd() * 230), y = H - h; out += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="#12032a" stroke="#3a1670" stroke-width="2"/>'; for (let wy = y + 12; wy < H - 14; wy += 18) for (let wx = x + 7; wx < x + w - 8; wx += 12) if (rnd() < 0.32) out += '<rect x="' + wx + '" y="' + wy + '" width="5" height="8" fill="' + wins[Math.floor(rnd() * 4)] + '" opacity="' + (0.35 + rnd() * 0.5).toFixed(2) + '"/>'; x += w + 4 + Math.round(rnd() * 10); } return out; };
-  const palm = (x, s, flip) => '<g transform="translate(' + x + ' ' + H + ') scale(' + (flip ? -s : s) + ' ' + s + ')" fill="#090114" stroke="#5d22b8" stroke-width="2"><path d="M-6 0 C-2 -90 14 -190 34 -262 L44 -258 C26 -186 12 -92 8 0 Z"/>' +
-    ['M38 -262 C0 -300 -60 -300 -110 -258 C-60 -282 -10 -276 38 -256Z', 'M38 -262 C70 -310 140 -312 190 -270 C138 -290 86 -284 40 -254Z', 'M38 -262 C-10 -270 -70 -236 -96 -178 C-56 -230 -10 -248 36 -252Z', 'M38 -262 C96 -276 160 -240 176 -176 C140 -228 96 -246 42 -252Z', 'M38 -262 C30 -320 60 -350 98 -356 C64 -336 50 -304 44 -262Z'].map(d => '<path d="' + d + '"/>').join('') + '</g>';
-  const svg = '<svg class="bx-scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>' +
-    '<pattern id="bxCk" width="44" height="44" patternUnits="userSpaceOnUse"><rect width="44" height="44" fill="#0e0220"/><rect width="22" height="22" fill="#7a2ee6"/><rect x="22" y="22" width="22" height="22" fill="#7a2ee6"/></pattern>' +
-    '<filter id="bxBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter><filter id="bxBlur2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>' +
-    '<linearGradient id="bxFloorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c0638"/><stop offset="1" stop-color="#07010f"/></linearGradient>' +
-    '<radialGradient id="bxHaze" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#8a2be2" stop-opacity=".55"/><stop offset="1" stop-color="#8a2be2" stop-opacity="0"/></radialGradient></defs>' +
-    '<rect width="1600" height="900" fill="#0b0218"/><ellipse cx="300" cy="560" rx="520" ry="260" fill="url(#bxHaze)"/><ellipse cx="1300" cy="560" rx="520" ry="260" fill="url(#bxHaze)"/>' +
-    '<ellipse cx="560" cy="250" rx="300" ry="150" fill="#ff2bd6" opacity=".18" filter="url(#bxBlur2)"/><ellipse cx="1080" cy="240" rx="320" ry="150" fill="#1fb8ff" opacity=".18" filter="url(#bxBlur2)"/>' +
-    '<path d="M0 0 H250 C230 50 262 96 232 150 C200 196 120 206 0 230 Z" fill="url(#bxCk)" opacity=".85"/>' +
-    '<path d="M1600 380 C1530 360 1480 390 1430 370 L1450 470 C1500 486 1550 460 1600 478 Z" fill="url(#bxCk)" opacity=".55"/>' +
-    city(0, 560) + city(1040, 1600) + palm(150, 0.95, false) + palm(1460, 0.9, true) + palm(70, 0.7, true) +
-    '<rect y="' + H + '" width="1600" height="' + (900 - H) + '" fill="url(#bxFloorG)"/>' +
-    '<path d="M0 760 L300 690 L380 900 L0 900 Z" fill="url(#bxCk)" opacity=".7"/><path d="M1600 760 L1300 690 L1220 900 L1600 900 Z" fill="url(#bxCk)" opacity=".7"/>' +
-    // reflections in the wet street
-    [[180, '#ff4ff0'], [420, '#38e8ff'], [640, '#b78bff'], [800, '#ff4ff0'], [960, '#38e8ff'], [1180, '#b78bff'], [1420, '#ff4ff0']].map(r => '<rect x="' + (r[0] - 26) + '" y="' + (H + 8) + '" width="52" height="210" fill="' + r[1] + '" opacity=".16" filter="url(#bxBlur)"/>').join('') +
-    '<ellipse cx="800" cy="860" rx="520" ry="34" fill="#ff3df0" opacity=".22" filter="url(#bxBlur2)"/>' +
-    [700, 760, 830].map((y, i) => '<ellipse cx="' + (520 + i * 260) + '" cy="' + y + '" rx="' + (120 + i * 30) + '" ry="7" fill="none" stroke="#9a7bff" stroke-opacity=".18" stroke-width="2"/>').join('') +
-    // neon streaks
-    '<g class="bx-streaks" fill="none" stroke-linecap="round">' +
-    [['M-20 450 L420 300', '#38e8ff'], ['M-20 520 L300 440', '#ff4ff0'], ['M-20 800 L470 650', '#38e8ff'], ['M1620 300 L1240 380', '#ff4ff0'], ['M1620 780 L1130 650', '#38e8ff'], ['M1330 -10 L1620 140', '#ff4ff0'], ['M1250 -10 L1620 190', '#8b5cff']].map((l, i) => '<path d="' + l[0] + '" stroke="' + l[1] + '" stroke-width="10" opacity=".35" filter="url(#bxBlur)"/><path class="s' + (i % 3) + '" d="' + l[0] + '" stroke="#fff" stroke-opacity=".85" stroke-width="2.5"/><path d="' + l[0] + '" stroke="' + l[1] + '" stroke-width="4" opacity=".9"/>').join('') + '</g>' +
-    '<g class="bx-starn" transform="translate(1455 105) rotate(12)"><path d="M0 -46 L13 -14 L46 -12 L20 9 L29 42 L0 23 L-29 42 L-20 9 L-46 -12 L-13 -14 Z" fill="none" stroke="#ff4ff0" stroke-width="7" opacity=".5" filter="url(#bxBlur)"/><path d="M0 -46 L13 -14 L46 -12 L20 9 L29 42 L0 23 L-29 42 L-20 9 L-46 -12 L-13 -14 Z" fill="none" stroke="#ffd6fb" stroke-width="3" stroke-linejoin="round"/></g>' +
-    '</svg>';
-  boxSceneCache = svg;
-  return svg;
+  const shapes = [
+    ['tri', 170, 190, 70, '#ff4ff0', 0], ['ring', 1490, 360, 40, '#38e8ff', 2], ['tri', 1270, 610, 44, '#ffd21f', 4], ['ring', 300, 600, 34, '#b78bff', 1],
+    ['plus', 1480, 520, 22, '#ff4ff0', 3], ['plus', 110, 440, 18, '#38e8ff', 5], ['tri', 1500, 110, 30, '#b78bff', 2.5], ['ring', 1190, 70, 20, '#ffd21f', 1.5]
+  ].map(([k, x, y, r, c, d]) => {
+    const body = k === 'tri' ? '<path d="M0 ' + (-r) + ' L' + (r * 0.87).toFixed(1) + ' ' + (r / 2) + ' L' + (-r * 0.87).toFixed(1) + ' ' + (r / 2) + ' Z"/>' : k === 'ring' ? '<circle r="' + r + '"/>' : '<path d="M' + (-r) + ' 0 H' + r + ' M0 ' + (-r) + ' V' + r + '"/>';
+    return '<g class="bx-fl" style="--d:' + d + 's;--c:' + c + '" transform="translate(' + x + ' ' + y + ')"><g>' + body + '</g></g>';
+  }).join('');
+  return '<div class="bx-scene" aria-hidden="true"><i class="bx-au a"></i><i class="bx-au b"></i><i class="bx-au c"></i><i class="bx-spot"></i>' +
+    '<div class="bx-gloss"><i class="bx-grid2"></i><i class="bx-refl"></i></div><i class="bx-horizon"></i>' +
+    '<svg class="bx-shapes" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">' + shapes + '</svg>' +
+    Array.from({ length: 26 }, (_, i) => '<i class="bx-dot" style="--x:' + ((i * 37 + 11) % 100) + '%;--y:' + ((i * 53 + 7) % 64) + '%;--d:' + (i % 7) * 0.6 + 's"></i>').join('') + '</div>';
 }
 // the toy: the box sits on the street with gloves and sneakers, lid open, the P on its spring wearing a crown
 function boxBodySvg() {
