@@ -2434,6 +2434,10 @@ small.hm-ar{font-size:15px!important;color:#5a2a12!important;font-weight:700}
 .xm-ar{font-size:19px!important;line-height:1.4;margin-top:4px!important;opacity:.92}
 .xm-tr{font-size:14px;color:#ffd0e4;font-weight:700}
 
+.hm-pick{display:flex;flex-wrap:wrap;gap:16px 34px;justify-content:center;padding:14px 22px;border-radius:20px;background:rgba(35,24,21,.55);border:3px solid #f2c14e}
+.hm-pick p{margin:0 0 6px;font-family:'Bungee',sans-serif;font-size:14px;color:#f2c14e;text-align:center}
+.hm-pick .xsegs{justify-content:center}
+
 </style></head><body>
 
 <div class="lights" aria-hidden="true"><i class="beam l"></i><i class="beam r"></i></div>
@@ -8024,6 +8028,137 @@ const HERD_QP = [
   ['What game is {n} playing right now?', 'شو اللعبة اللي عم يلعبها {n} هلق؟']
 ];
 
+/* ======================= UDDERLY STUPID: the Clean deck ======================= */
+/* No sex, no drinking or drugs, no swearing. Good with family. [English, Arabic] */
+const HERD_QC = [
+  ['Name a pizza topping.', 'اذكر إضافة على البيتزا.'],
+  ['What\u2019s the best fast food place?', 'ما هو أفضل مطعم وجبات سريعة؟'],
+  ['Name a red fruit.', 'اذكر فاكهة لونها أحمر.'],
+  ['Name an ice cream flavor.', 'اذكر نكهة بوظة.'],
+  ['Name a famous wrestler.', 'اذكر مصارعاً مشهوراً.'],
+  ['Name a cereal.', 'اذكر نوع سيريال (حبوب فطور).'],
+  ['Name a video game console.', 'اذكر جهاز ألعاب فيديو.'],
+  ['Name an animal people are scared of.', 'اذكر حيواناً يخاف منه الناس.'],
+  ['Name a superhero.', 'اذكر بطلاً خارقاً.'],
+  ['What\u2019s the best day of the week?', 'ما هو أفضل يوم في الأسبوع؟'],
+  ['Name a breakfast food.', 'اذكر أكلة فطور.'],
+  ['Name a famous dog.', 'اذكر كلباً مشهوراً.'],
+  ['What\u2019s the most annoying sound?', 'ما هو أكثر صوت مزعج؟'],
+  ['Name an excuse for being late.', 'اذكر عذراً للتأخير.'],
+  ['Name a famous YouTuber.', 'اذكر يوتيوبر مشهور.'],
+  ['Name a car brand.', 'اذكر ماركة سيارات.'],
+  ['Name a Disney princess.', 'اذكر أميرة من ديزني.'],
+  ['Name something you need in a zombie apocalypse.', 'اذكر شيئاً تحتاجه لو صارت نهاية العالم بالزومبي.'],
+  ['Name a sport with a ball.', 'اذكر رياضة فيها طابة.'],
+  ['Name a famous pig.', 'اذكر خنزيراً مشهوراً.'],
+  ['Name a famous cow.', 'اذكر بقرة مشهورة.'],
+  ['Name a famous Italian food.', 'اذكر أكلة إيطالية مشهورة.'],
+  ['Name a holiday.', 'اذكر عيداً أو مناسبة.'],
+  ['Name a color of the rainbow.', 'اذكر لوناً من ألوان قوس قزح.'],
+  ['Name a vegetable kids hate.', 'اذكر خضرة بيكرهها الأولاد.'],
+  ['Name something in a kitchen.', 'اذكر شيئاً موجوداً بالمطبخ.'],
+  ['Name a planet.', 'اذكر كوكباً.'],
+  ['Name a farm animal.', 'اذكر حيواناً من المزرعة.'],
+  ['Name something that\u2019s always cold.', 'اذكر شيئاً دائماً بارد.'],
+  ['Name something you take to the beach.', 'اذكر شيئاً بتاخده معك عالبحر.'],
+  ['Name a board game.', 'اذكر لعبة طاولة (بورد جيم).'],
+  ['Name a cartoon character.', 'اذكر شخصية كرتون.'],
+  ['Name a famous soccer player.', 'اذكر لاعب كرة قدم مشهور.'],
+  ['Name a country in the Middle East.', 'اذكر دولة بالشرق الأوسط.'],
+  ['Name an Arabic food.', 'اذكر أكلة عربية.'],
+  ['Name a dessert.', 'اذكر حلوى.'],
+  ['Name a type of candy.', 'اذكر نوع سكاكر.'],
+  ['Name something people are always late for.', 'اذكر شيئاً الناس دائماً بيتأخروا عليه.'],
+  ['Name a job kids dream about.', 'اذكر مهنة بيحلم فيها الأولاد.'],
+  ['Name a school subject.', 'اذكر مادة بالمدرسة.'],
+  ['Name something that has wheels.', 'اذكر شيئاً عنده عجلات.'],
+  ['Name something you drink at breakfast.', 'اذكر شيئاً بتشربه عالفطور.'],
+  ['Name a famous singer.', 'اذكر مغنياً مشهوراً.'],
+  ['Name a social media app.', 'اذكر تطبيق سوشال ميديا.'],
+  ['Name a chore nobody likes.', 'اذكر شغلة بالبيت ما حدا بحبها.'],
+  ['Name something in a school backpack.', 'اذكر شيئاً تلاقيه بشنطة المدرسة.'],
+  ['Name a famous movie.', 'اذكر فيلماً مشهوراً.'],
+  ['Name a pet.', 'اذكر حيواناً أليفاً.'],
+  ['Name something that\u2019s yellow.', 'اذكر شيئاً لونه أصفر.'],
+  ['Name something you do before bed.', 'اذكر شيئاً بتعمله قبل النوم.'],
+  ['Name a reason to call in sick.', 'اذكر عذراً لتأخذ إجازة مرضية.'],
+  ['Name a hot drink.', 'اذكر مشروباً سخناً.'],
+  ['Name something you see at a wedding.', 'اذكر شيئاً بتشوفه بالعرس.'],
+  ['Name a famous landmark.', 'اذكر معلماً سياحياً مشهوراً.'],
+  ['Name a snack for movie night.', 'اذكر سناك لسهرة فيلم.'],
+  ['Name a fast animal.', 'اذكر حيواناً سريعاً.'],
+  ['Name something people collect.', 'اذكر شيئاً بيجمعوه الناس.'],
+  ['Name a game you play on your phone.', 'اذكر لعبة بتلعبها عالتلفون.'],
+  ['Name something your mom always says.', 'اذكر شيئاً أمك دائماً بتقوله.'],
+  ['Name something you put on a burger.', 'اذكر شيئاً بتحطه عالبرغر.'],
+  ['Name a musical instrument.', 'اذكر آلة موسيقية.'],
+  ['Name a kind of shoe.', 'اذكر نوع حذاء.'],
+  ['Name something you find in a park.', 'اذكر شيئاً تلاقيه بالحديقة العامة.'],
+  ['Name a reason to wake up early.', 'اذكر سبباً لتفيق بكير.']
+];
+const HERD_QPC = [
+  ['Who in this call would survive the longest on a deserted island?', 'مين بهالمكالمة بيصمد أطول مدة على جزيرة مهجورة؟'],
+  ['Who here is always late?', 'مين هون دائماً متأخر؟'],
+  ['Who here dies first in a horror movie?', 'مين هون بيموت أول واحد بفيلم رعب؟'],
+  ['Who here takes the longest to text back?', 'مين هون بيتأخر أكتر واحد بالرد عالرسايل؟'],
+  ['Who here is the worst driver?', 'مين هون أسوأ سوّاق؟'],
+  ['Who here gets married first?', 'مين هون بيتجوز أول واحد؟'],
+  ['Who here is the biggest liar?', 'مين هون أكبر كذّاب؟'],
+  ['Who here is secretly the smartest?', 'مين هون أذكى واحد بالسر؟'],
+  ['Who here is the worst cook?', 'مين هون أسوأ طبّاخ؟'],
+  ['Who here is the funniest?', 'مين هون أهضم واحد؟'],
+  ['Who here spends the most money?', 'مين هون بيصرف مصاري أكتر واحد؟'],
+  ['Who here would win a game show?', 'مين هون بيربح ببرنامج مسابقات؟'],
+  ['Who here is most likely to become famous?', 'مين هون أقرب واحد يصير مشهور؟'],
+  ['Who here eats the most?', 'مين هون بياكل أكتر واحد؟'],
+  ['Who here sleeps the most?', 'مين هون بينام أكتر واحد؟'],
+  ['Who here is the best at video games?', 'مين هون أشطر واحد بألعاب الفيديو؟'],
+  ['What would {n} order at a restaurant?', 'شو رح يطلب {n} بالمطعم؟'],
+  ['What\u2019s {n}\u2019s favorite food?', 'شو أكلة {n} المفضلة؟'],
+  ['What\u2019s {n}\u2019s favorite game?', 'شو لعبة {n} المفضلة؟'],
+  ['What would {n} buy with a million dollars?', 'شو بيشتري {n} بمليون دولار؟'],
+  ['What is {n} most scared of?', 'شو أكتر شي بيخاف منه {n}؟'],
+  ['What job would {n} be best at?', 'بأي شغلة بيكون {n} الأشطر؟'],
+  ['What\u2019s {n}\u2019s favorite movie?', 'شو فيلم {n} المفضل؟'],
+  ['What animal is {n} most like?', 'لأي حيوان بيشبه {n}؟']
+];
+// more Arabic answers for the clean questions (offline dictionary)
+const HERD_DICT_CLEAN = 'تفاح,تفاحه=apple|فراوله,فريز=strawberry|كرز=cherry|بطيخ=watermelon|موز=banana|برتقال=orange|عنب=grapes|رمان=pomegranate|ليمون=lemon|' +
+  'شوكولا,شوكولاته,شوكلت=chocolate|فانيلا=vanilla|فستق=pistachio|' +
+  'احمر=red|ازرق=blue|اخضر=green|اصفر=yellow|برتقالي=orange|بنفسجي,موف=purple|' +
+  'بروكلي=broccoli|سبانخ=spinach|بازيلا,بازيلاء=peas|جزر=carrots|باذنجان=eggplant|كوسا=zucchini|' +
+  'معلقه,ملعقه=spoon|سكين,سكينه=knife|شوكه=fork|صحن=plate|براد,ثلاجه=fridge|فرن=oven|ميكروويف=microwave|' +
+  'المريخ,مريخ=mars|الارض,ارض=earth|زحل=saturn|المشتري,مشتري=jupiter|عطارد=mercury|الزهره,زهره=venus|نبتون=neptune|بلوتو=pluto|' +
+  'دجاجه=chicken|خروف,غنم=sheep|حصان=horse|ماعز,معزه,عنزه=goat|بطه=duck|' +
+  'ثلج,تلج=ice|ايس كريم,بوظه=ice cream|' +
+  'منشفه,بشكير=towel|شمسيه=umbrella|واقي شمس=sunscreen|نظارات,نظارات شمس=sunglasses|مايوه=swimsuit|' +
+  'مونوبولي=monopoly|شطرنج=chess|سكرابل=scrabble|اونو=uno|طاوله,زهر=backgammon|' +
+  'سبونج بوب=spongebob|ميكي ماوس,ميكي=mickey mouse|توم وجيري,توم=tom and jerry|باغز باني=bugs bunny|' +
+  'ميسي=messi|رونالدو=ronaldo|صلاح,محمد صلاح=salah|نيمار=neymar|مبابي=mbappe|' +
+  'لبنان=lebanon|سوريا=syria|فلسطين=palestine|الاردن,اردن=jordan|مصر=egypt|السعوديه,سعوديه=saudi arabia|العراق,عراق=iraq|الامارات,امارات=uae|' +
+  'حمص=hummus|تبوله=tabbouleh|منسف=mansaf|كبه=kibbeh|ورق عنب,يبرق=grape leaves|مقلوبه=maqluba|كنافه=knafeh|' +
+  'كيك,كيكه=cake|بقلاوه=baklava|كوكيز=cookies|دونات=donut|علكه=gum|مصاص=lollipop|' +
+  'رياضيات=math|علوم=science|تاريخ=history|انجليزي,انكليزي=english|عربي=arabic|رسم=art|رياضه=sports|' +
+  'دراجه,بسكليت,عجله=bike|باص=bus|سكيت=skateboard|' +
+  'قهوه=coffee|شاي=tea|حليب=milk|عصير=juice|هوت شوكليت=hot chocolate|' +
+  'فيروز=fairuz|عمرو دياب=amr diab|تايلور سويفت=taylor swift|' +
+  'انستغرام,انستا,انستجرام=instagram|تيك توك,تيكتوك=tiktok|سناب,سناب شات=snapchat|فيسبوك,فيس=facebook|يوتيوب=youtube|تويتر=twitter|واتساب,واتس=whatsapp|' +
+  'جلي,الجلي=dishes|غسيل=laundry|كنس=sweeping|تنظيف=cleaning|زباله=trash|' +
+  'قلم=pen|دفتر=notebook|كتب,كتاب=books|لابتوب=laptop|' +
+  'سمكه=fish|عصفور=bird|ارنب=rabbit|هامستر=hamster|ببغاء=parrot|' +
+  'شمس=sun|تفريش اسنان,فرشايه=brush teeth|صلاه=pray|قراءه=read|' +
+  'عروس=bride|عريس=groom|رقص=dancing|دبكه=dabke|ورد=flowers|' +
+  'برج ايفل=eiffel tower|الاهرامات,اهرامات=pyramids|برج خليفه=burj khalifa|تمثال الحريه=statue of liberty|سور الصين=great wall|' +
+  'فوشار,بوشار,بوب كورن=popcorn|شيبس=chips|' +
+  'فهد=cheetah|نمر=tiger|صقر=falcon|' +
+  'طوابع=stamps|عملات=coins|كروت=cards|' +
+  'ببجي=pubg|فورتنايت=fortnite|كاندي كراش=candy crush|ماينكرافت=minecraft|روبلوكس=roblox|' +
+  'خس=lettuce|كاتشب=ketchup|مايونيز=mayo|مخلل=pickles|' +
+  'غيتار,جيتار=guitar|بيانو=piano|طبل,طبله=drums|عود=oud|كمان=violin|' +
+  'نايك=nike|صندل=sandals|بوط=boots|شبشب=slippers|سنيكرز=sneakers|' +
+  'مدرسه=school|شغل=work|العيد=eid|عرس=wedding|' +
+  'زحليطه,زحليقه=slide|مراجيح,مرجوحه=swings|شجر,شجره=trees';
+
 /* ======================= UDDERLY STUPID: Arabic answers ======================= */
 /* Arabic answers herd with English ones. Three ways to get the English, in order:
    1. a built-in dictionary of common answers (works offline),
@@ -8064,7 +8199,7 @@ const HERD_DICT_SRC = 'بيتزا=pizza|ببروني,بيبروني,بيبيرو
   'اسباغيتي,سباغيتي=spaghetti|لازانيا=lasagna|باستا=pasta|ريزوتو=risotto|' +
   'كره قدم,فوتبول=soccer|كره سله,باسكت=basketball|تنس=tennis|غولف,جولف=golf|بيسبول=baseball|' +
   'سم,سموم=toxic|بخيل=cheap|';
-const HERD_DICT = (() => { const m = {}; HERD_DICT_SRC.split('|').forEach(p => { const i = p.indexOf('='); if (i < 0) return; const en = p.slice(i + 1); p.slice(0, i).split(',').forEach(a => { const k = arNorm(a); if (k) m[k] = en; }); }); return m; })();
+const HERD_DICT = (() => { const m = {}; (HERD_DICT_SRC + '|' + HERD_DICT_CLEAN).split('|').forEach(p => { const i = p.indexOf('='); if (i < 0) return; const en = p.slice(i + 1); p.slice(0, i).split(',').forEach(a => { const k = arNorm(a); if (k) m[k] = en; }); }); return m; })();
 function herdDict(t) { const k = arNorm(t); if (HERD_DICT[k]) return HERD_DICT[k]; const n = k.replace(/^و/, ''); return HERD_DICT[n] || ''; }
 // a player's name written in Arabic: compare the consonants ("دوني" = Donny, "صبا" = Saba)
 const AR_LAT = { 'ا': '', 'ب': 'b', 'ت': 't', 'ث': 't', 'ج': 'j', 'ح': 'h', 'خ': 'k', 'د': 'd', 'ذ': 'd', 'ر': 'r', 'ز': 'z', 'س': 's', 'ش': 's', 'ص': 's', 'ض': 'd', 'ط': 't', 'ظ': 'z', 'ع': '', 'غ': 'g', 'ف': 'f', 'ق': 'k', 'ك': 'k', 'ل': 'l', 'م': 'm', 'ن': 'n', 'ه': 'h', 'و': '', 'ي': '', 'ء': '' };
@@ -8333,7 +8468,7 @@ function xDefaults(t) {
   return t === 'fib' ? { src: 'mix', timer: 'long', defib: true, shame: true }
     : t === 'head' ? { src: 'mix', timer: 'long', dbl: true, hot: true }
     : t === 'loop' ? { src: 'mix', timer: 'long', dbl2: true, nobody: true, hotseat: true, life: true }
-    : t === 'herd' ? { src: 'mix', timer: 'long', cash: true }
+    : t === 'herd' ? { src: 'mix', timer: 'long', cash: true, clean: false }
     : { src: 'mix', timer: 'long', showdown: true, bestie: true, bomb: true, jinx: true, wheel: true };
 }
 function xFresh() { return { phase: 'idle', sk: 0, gid: uid(), score: {}, round: 0, mult: 1, dl: 0, dur: 0, paused: 0, tk: '' }; }
@@ -8654,8 +8789,9 @@ function xSetupHtml() {
     ? tog('defib', 'The Defibrillator.', 'Once per game, 400 points: your phone wipes out every choice except one lie and the truth.') + tog('shame', 'Wheel of Shame.', 'After rounds 1 and 2, last place spins.')
     : tog('showdown', 'Mind Meld Showdown.', 'The final: the two who matched most try to type the same word.') + tog('bestie', 'Bestie Bet.', 'Secretly pick who you\u2019ll match most. Right = double, both pick each other = Soulmates.') + tog('bomb', 'Bomb Word.', 'Every prompt hides a word that costs 300. Only the host phone sees it.') + tog('jinx', 'Jinx.', 'Two people match a word: first to tap JINX takes the points.') + tog('wheel', 'Brain Wheel.', 'After rounds 1 and 2, last place spins.');
   return '<section><h3>' + esc(XG_SHORT[t]) + '</h3>' +
-    '<p class="help" style="margin:0 0 6px">' + (t === 'head' ? 'Cards' : t === 'loop' ? 'Words' : 'Questions') + '</p><div class="xsegs">' + seg('src', 'general', 'General') + seg('src', 'personal', 'Personal') + seg('src', 'mix', 'Mix') + '</div>' +
-    '<p class="help" style="margin:4px 0 12px">' + (t === 'herd' ? 'General: extra spicy questions everyone has an answer to. Personal: questions about you all, like \u201cWho here has the worst rizz?\u201d' : t === 'loop' ? 'General: extra spicy words (nightstand stuff, bad decisions, date spots\u2026). Personal: the secret word is one of you.' : t === 'head' ? 'General: extra spicy cards (animals, food, famous people, bad decisions\u2026). Personal: everyone first writes 3 cards for the next player: people you know, things they did, inside jokes.' : t === 'fib' ? 'General: weird facts that are really true. Personal: everyone confesses something about themselves first, then the others lie about it.' : 'General: spicy prompts. Personal: prompts about the players, like \u201cWords that describe Donny\u2019s rizz.\u201d') + ' Mix does both.</p>' +
+    '<p class="help" style="margin:0 0 6px">' + (t === 'head' ? 'Cards' : t === 'loop' ? 'Words' : t === 'herd' ? 'Questions about the players' : 'Questions') + '</p><div class="xsegs">' + (t === 'herd' ? seg('src', 'general', 'None') + seg('src', 'mix', 'Some') + seg('src', 'personal', 'All') : seg('src', 'general', 'General') + seg('src', 'personal', 'Personal') + seg('src', 'mix', 'Mix')) + '</div>' +
+    '<p class="help" style="margin:4px 0 12px">' + (t === 'herd' ? 'None: only regular questions. Some: about 1 in 3 is about you all, like \u201cWho here is always late?\u201d All: every question is about you all.' : t === 'loop' ? 'General: extra spicy words (nightstand stuff, bad decisions, date spots\u2026). Personal: the secret word is one of you.' : t === 'head' ? 'General: extra spicy cards (animals, food, famous people, bad decisions\u2026). Personal: everyone first writes 3 cards for the next player: people you know, things they did, inside jokes.' : t === 'fib' ? 'General: weird facts that are really true. Personal: everyone confesses something about themselves first, then the others lie about it.' : 'General: spicy prompts. Personal: prompts about the players, like \u201cWords that describe Donny\u2019s rizz.\u201d') + ' Mix does both.</p>' +
+    (t === 'herd' ? '<p class="help" style="margin:0 0 6px">Spice</p><div class="xsegs">' + ['0', '1'].map(v => '<button class="xseg' + (!!s.clean === (v === '1') ? ' on' : '') + '" data-act="xSet" data-k="clean" data-v="' + v + '" aria-pressed="' + (!!s.clean === (v === '1')) + '">' + (v === '1' ? 'Clean' : 'Extra spicy') + '</button>').join('') + '</div><p class="help" style="margin:4px 0 12px">Clean: no sex, drinking or swearing. Good with family. Both decks are in English and Arabic.</p>' : '') +
     '<p class="help" style="margin:0 0 6px">Timers</p><div class="xsegs">' + seg('timer', 'normal', 'Normal') + seg('timer', 'long', 'Long for Discord') + '</div>' +
     '<p class="help" style="margin:4px 0 12px">Every step ends early as soon as everyone is in.</p>' +
     '<p class="help" style="margin:0 0 6px">Remixes</p><div class="xtogs">' + rem + '</div></section>';
@@ -10303,7 +10439,7 @@ function herdBegin() {
   SFX.fanfare(); cannons(70);
 }
 function herdPickQ(src) {
-  const s = xS(), list = src === 'p' ? HERD_QP : HERD_QG, tag = src === 'p' ? 'hp' : 'hg';
+  const s = xS(), cl = !!s.clean, list = src === 'p' ? (cl ? HERD_QPC : HERD_QP) : (cl ? HERD_QC : HERD_QG), tag = (src === 'p' ? 'hp' : 'hg') + (cl ? 'c' : '');
   let left = list.map((_, i) => i).filter(i => !s.used[tag + i]);
   if (!left.length) { Object.keys(s.used).forEach(k => { if (k.startsWith(tag) && /^\d+$/.test(k.slice(tag.length))) delete s.used[k]; }); left = list.map((_, i) => i); }
   const i = left[Math.floor(Math.random() * left.length)];
@@ -10452,15 +10588,15 @@ function herdTag() {
   const g = xG();
   if (g.phase === 'idle' || g.phase === 'over' || g.phase === 'intro') return '';
   const c = herdCur();
-  return 'Question ' + (g.qi + 1) + ' of ' + HERD_MAXQ + ' \u00b7 First to ' + HERD_WIN + ' cows' + (c && c.cash ? ' \u00b7 \ud83d\udcb0 Cash Cow' : '');
+  return 'Question ' + (g.qi + 1) + ' of ' + HERD_MAXQ + ' \u00b7 First to ' + HERD_WIN + ' cows' + (c && c.cash ? ' \u00b7 \ud83d\udcb0 Cash Cow' : '') + (xS().clean ? ' \u00b7 Clean' : '');
 }
 const herdPigBadge = () => '<i class="hd-pigb" title="Has the Pig">' + HERD_PIG + '</i>';
 function herdView() {
   const g = xG(), c = herdCur(), s = xS();
   const badge = g.pig ? { [g.pig]: herdPigBadge() } : null;
   switch (g.phase) {
-    case 'idle': return { html: xLobbyHtml() };
-    case 'intro': return { html: xIntroHtml('Think like the herd', 'First to ' + HERD_WIN + ' cows', ['A question shows up. Everyone types <b>one</b> answer. Don\u2019t be clever. Say what <b>everyone else</b> will say.', 'The <b>biggest herd</b> gets a cow each \ud83d\udc04. A tie for the biggest? Nobody does.', 'If you\u2019re the <b>only one</b> who matched nobody, you get <b>the Pig</b> \ud83d\udc37. You keep it until someone else is the odd one out, and <b>you can\u2019t win while you have it</b>.', 'First to <b>' + HERD_WIN + ' cows</b> without the Pig wins. Or the most cows after ' + HERD_MAXQ + ' questions.'].concat(s.cash ? ['\ud83d\udcb0 <b>Cash Cow:</b> some questions are worth <b>2 cows</b>.'] : [])), badge };
+    case 'idle': return { html: xLobbyHtml().replace('<div class="row center">', herdLobbyPick() + '<div class="row center">'), key: 'idle' + s.src + (s.clean ? 'c' : '') };
+    case 'intro': return { html: xIntroHtml('Think like the herd', 'First to ' + HERD_WIN + ' cows', ['A question shows up. Everyone types <b>one</b> answer. Don\u2019t be clever. Say what <b>everyone else</b> will say.', 'The <b>biggest herd</b> gets a cow each \ud83d\udc04. A tie for the biggest? Nobody does.', 'If you\u2019re the <b>only one</b> who matched nobody, you get <b>the Pig</b> \ud83d\udc37. You keep it until someone else is the odd one out, and <b>you can\u2019t win while you have it</b>.', 'First to <b>' + HERD_WIN + ' cows</b> without the Pig wins. Or the most cows after ' + HERD_MAXQ + ' questions.'].concat(s.cash ? ['\ud83d\udcb0 <b>Cash Cow:</b> some questions are worth <b>2 cows</b>.'] : [], s.clean ? ['\ud83e\uddfc <b>Clean questions</b> tonight. No sex, drinking or swearing.'] : [])), badge };
     case 'ask': {
       const n = Object.keys(c.done).length;
       return { html: '<section class="hm-ask">' + (c.cash ? '<div class="hm-cash xin">\ud83d\udcb0 CASH COW \u00b7 worth ' + HERD_CASH + ' cows</div>' : '') + '<div class="hm-q xin"><p>Question ' + (g.qi + 1) + (c.src === 'p' ? ' \u00b7 about you' : '') + '</p><h2>' + esc(c.text) + '</h2>' + (c.ar ? '<h3 class="hm-ar" lang="ar" dir="rtl">' + esc(c.ar) + '</h3>' : '') + '</div><p class="xg-lead">Type <b>one</b> answer on your phone, in English or Arabic. Say what everyone else will say.</p><p class="xg-lead hm-ar" lang="ar" dir="rtl">اكتب جواب واحد على تلفونك. قول اللي رح يقولوه الكل.</p><p class="hm-count">' + n + ' of ' + S.players.length + ' in</p>' + (g.pig ? '<p class="hm-pignow">' + herdPigBadge() + '<b>' + esc(xName(g.pig)) + '</b> has the Pig. Don\u2019t be next.</p>' : '') + (c.hold ? '<p class="hm-count">Translating the Arabic answers\u2026</p>' : '') + '<div class="row center"><button class="btn primary big" data-act="xNext">Show the herd</button></div></section>', done: Object.keys(c.done), key: 'ask' + c.i + (c.hold ? 'h' : ''), badge };
@@ -10480,6 +10616,12 @@ function herdView() {
   }
   return { html: '' };
 }
+// the two choices on the lobby screen
+function herdLobbyPick() {
+  const s = xS(), b = (k, v, l, on) => '<button class="xseg' + (on ? ' on' : '') + '" data-act="xSet" data-k="' + k + '" data-v="' + v + '" aria-pressed="' + on + '">' + l + '</button>';
+  return '<div class="hm-pick"><div><p>Questions about the players</p><div class="xsegs">' + b('src', 'general', 'None', s.src === 'general') + b('src', 'mix', 'Some', s.src === 'mix') + b('src', 'personal', 'All', s.src === 'personal') + '</div></div>' +
+    '<div><p>Spice</p><div class="xsegs">' + b('clean', '0', 'Extra spicy', !s.clean) + b('clean', '1', 'Clean', !!s.clean) + '</div></div></div>';
+}
 function herdOverHtml() {
   const g = xG(), ranked = S.players.slice().sort((a, b) => herdCows(b.id) - herdCows(a.id) || (a.id === g.pig) - (b.id === g.pig));
   const w = (g.win && g.win.length ? g.win : herdWinners(true)).map(player).filter(Boolean);
@@ -10496,7 +10638,8 @@ function herdOverHtml() {
 }
 /* --- what the phones get --- */
 function herdPresence() {
-  const g = xG(), c = herdCur(), o = { pig: g.pig || '' };
+  const g = xG(), c = herdCur(), s = xS(), o = { pig: g.pig || '' };
+  if (g.phase === 'idle') o.hset = 'Questions about the players: ' + (s.src === 'general' ? 'none' : s.src === 'personal' ? 'all' : 'some') + ' \u00b7 ' + (s.clean ? 'Clean' : 'Extra spicy');
   if (c && g.phase === 'ask') { o.hq = { i: g.qi, t: c.text, ar: c.ar || '', cash: c.cash ? 1 : 0 }; o.done = Object.keys(c.done); const tr = {}; Object.keys(c.ans).forEach(id => { const e = herdEn(c.ans[id]); if (e) tr[id] = e; }); o.htr = tr; }
   if (c && g.phase === 'herd' && c.res) { o.hq = { i: g.qi, t: c.text, ar: c.ar || '', cash: c.cash ? 1 : 0 }; o.hr = { g: c.res.groups.slice(0, 12).map(x => ({ a: x.a, p: x.pids })), herd: c.res.herd, tie: c.res.tie ? 1 : 0, pig: c.res.pig || '', gain: c.res.gain }; }
   if (g.phase === 'over') o.hw = (g.win && g.win.length ? g.win : herdWinners(true));
@@ -10524,7 +10667,7 @@ function herdSay() {
 function herdRulesHtml() {
   return '<section><h3>Think like the herd</h3><ul><li>A question shows up, like \u201cName a pizza topping.\u201d Everyone types <b>one</b> answer on their phone.</li><li>The point is to say what <b>everyone else</b> says. The TV puts matching answers into herds. Typos and plurals count as the same.</li><li>The <b>biggest herd</b> gets a cow each. If two herds tie for biggest, nobody gets a cow.</li><li>Answer in <b>English or Arabic</b>. Arabic answers get translated, so \u201c\u0628\u064a\u062a\u0632\u0627\u201d counts as \u201cpizza.\u201d</li><li>Two answers that mean the same thing (\u201ccheese\u201d and \u201cextra cheese\u201d)? Whoever has the TV can tap <b>= same as</b> to put them in one herd.</li><li>No host needed: it reveals by itself when time\u2019s up (or as soon as everyone\u2019s in) and moves on by itself.</li></ul></section>' +
     '<section><h3>The Pig \ud83d\udc37</h3><ul><li>If you\u2019re the <b>only one</b> whose answer matched nobody, you get the Pig.</li><li>You keep it until someone else is the odd one out. You can still win cows, but <b>you can\u2019t win the game while you have the Pig</b>.</li><li>Two or more people matched nobody? Nobody gets the Pig.</li></ul></section>' +
-    '<section><h3>Winning</h3><ul><li>First to <b>' + HERD_WIN + ' cows</b> without the Pig wins.</li><li>Nobody there after ' + HERD_MAXQ + ' questions? Most cows wins (not the Pig).</li><li>\ud83d\udcb0 <b>Cash Cow:</b> some questions are worth <b>2 cows</b>.</li><li><b>Personal</b> questions are about you all, like \u201cWho here has the worst rizz?\u201d</li></ul></section>';
+    '<section><h3>Winning</h3><ul><li>First to <b>' + HERD_WIN + ' cows</b> without the Pig wins.</li><li>Nobody there after ' + HERD_MAXQ + ' questions? Most cows wins (not the Pig).</li><li>\ud83d\udcb0 <b>Cash Cow:</b> some questions are worth <b>2 cows</b>.</li><li><b>Personal</b> questions are about you all, like \u201cWho here has the worst rizz?\u201d</li><li>\ud83e\uddfc <b>Clean</b> (in Options): a family-friendly deck with no sex, drinking or swearing.</li></ul></section>';
 }
 // the Pig grunts
 function herdOink() {
@@ -11027,7 +11170,7 @@ A.xlPick = d => { if (XL.p != null) return; XL.p = Number(d.i); xlSend({ p: XL.p
 let XM = { k: '', a: '', sent: '', open: 1, start: 0, again: 0 };
 function herdPhone(v, x) {
   const me = v.me.id;
-  if (x.ph === 'idle') return { key: XP.k + ':idle' + (XM.start ? 1 : 0), html: xpMsg('You\u2019re in!', 'Everyone here? Anyone can start.', '<button class="btn primary big xp-big" data-act="xmStart"' + (XM.start ? ' disabled' : '') + '>' + (XM.start ? 'Starting\u2026' : 'Start the game') + '</button>') };
+  if (x.ph === 'idle') return { key: XP.k + ':idle' + (XM.start ? 1 : 0), html: xpMsg('You\u2019re in!', 'Everyone here? Anyone can start.' + (x.hset ? '<br><small>' + esc(x.hset) + '</small>' : ''), '<button class="btn primary big xp-big" data-act="xmStart"' + (XM.start ? ' disabled' : '') + '>' + (XM.start ? 'Starting\u2026' : 'Start the game') + '</button>') };
   if (x.ph === 'over') {
     const w = Array.isArray(x.hw) ? x.hw : [], mine = w.includes(me);
     return { key: XP.k + ':over' + (XM.again ? 1 : 0), html: xpMsg(mine ? 'You won! \ud83d\udc04' : x.pig === me ? 'You ended with the Pig \ud83d\udc37' : 'Game over', 'You finished with <b>' + xpScoreOf(x, me) + ' cows</b>.' + (w.length && !mine ? ' ' + w.map(id => esc(xpName(id))).join(' & ') + (w.length > 1 ? ' win.' : ' wins.') : ''), '<button class="btn primary big xp-big" data-act="xmAgain"' + (XM.again ? ' disabled' : '') + '>Play again</button>') };
