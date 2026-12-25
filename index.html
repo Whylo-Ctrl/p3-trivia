@@ -1958,6 +1958,8 @@ body.xg.fib #buzzer,body.xg.fib .bzx{background:transparent}
 .xl-word .ar-sub,.xl-out .ar-sub{font-size:16px}
 .xp-ob .ar-sub,.xl-o .ar-sub{font-size:13px;opacity:.85}
 .ts-join{margin:6px 0 0;font-size:14px;opacity:.8}
+.hm-pick.xirl{background:rgba(0,0,0,.35);border-color:rgba(255,255,255,.35)}
+.hm-pick.xirl p{color:#fff}
 
 /* ===== Time for Head: a 90s slime game show (orange splat, green slime, purple set) ===== */
 .head-logo{position:relative;display:inline-grid;place-items:center;font-size:clamp(44px,6vw,80px);line-height:1;padding:.5em .9em .45em;isolation:isolate}
@@ -2177,6 +2179,9 @@ button.xh-head.on{opacity:1;box-shadow:0 0 0 3px #2a0a3d,0 5px 0 #2a0a3d,0 0 0 7
 .hd-um .hd-card{transform:rotate(-2deg)}.hd-um .hd-card:nth-child(2){transform:rotate(2deg)}
 .hd-ums{align-items:flex-end}
 .hd-hot.done .hd-card.up b{font-size:calc(var(--s)*.2)}
+/* in person: the others confirm a guess */
+.xh-got{width:100%;margin-top:8px}
+.xh-no{width:100%;margin-top:8px}
 
 /* ===== Uhhhhh.. What?: a group chat you're not in (navy, iMessage-ish bubbles, read receipts) ===== */
 .loop-logo{position:relative;display:inline-grid;font-size:clamp(44px,6vw,80px);line-height:1;padding:.3em .5em;isolation:isolate}
@@ -2492,6 +2497,121 @@ small.hm-ar{font-size:15px!important;color:#5a2a12!important;font-weight:700}
 .hm-pen.copy{opacity:.78;filter:saturate(.7)}
 .hm-pen.copy.pig{opacity:1;filter:none}
 .hm-bell.cp{background:#5b6275;color:#fff}
+
+/* ======================= P IN THE BOX ======================= */
+#title .bx,#title .pk{position:fixed;inset:0;overflow:hidden;color:#fff;font-family:'Barlow',system-ui,sans-serif;background:radial-gradient(1200px 700px at 50% 38%,#2a0b4a 0%,#14052a 55%,#07020f 100%)}
+.bx-room{position:absolute;inset:0;pointer-events:none}
+.bx-glow{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(60px);opacity:.35}
+.bx-glow.a{left:-18vmax;top:-22vmax;background:#ff2bd6}
+.bx-glow.b{right:-20vmax;bottom:-26vmax;background:#1fd8ff}
+.bx-floor{position:absolute;left:-50%;right:-50%;bottom:-8%;height:46%;transform:perspective(420px) rotateX(62deg);transform-origin:50% 100%;background-image:linear-gradient(rgba(255,61,240,.55) 2px,transparent 2px),linear-gradient(90deg,rgba(56,232,255,.45) 2px,transparent 2px);background-size:70px 70px;-webkit-mask-image:linear-gradient(transparent,#000 40%);mask-image:linear-gradient(transparent,#000 40%);animation:bxFloor 2.4s linear infinite}
+@keyframes bxFloor{to{background-position:0 70px,0 0}}
+.bx-dot{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;opacity:.2;animation:bxTw 3s var(--d) ease-in-out infinite}
+@keyframes bxTw{50%{opacity:.9}}
+.bx-mid{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,1.2vh,14px);padding:20px}
+.bx-pre{margin:0;font-family:'Righteous',sans-serif;letter-spacing:.3em;text-transform:uppercase;font-size:clamp(13px,1.5vw,18px);color:#ffd1f6;text-shadow:0 0 10px #ff3df0;animation:bxIn .8s .1s both}
+/* the neon sign */
+.bx-sign{margin:0;display:flex;align-items:baseline;justify-content:center;gap:.18em;line-height:1;font-weight:400;font-size:clamp(54px,8.6vw,124px);white-space:nowrap}
+.bx-sign span{display:inline-block}
+.bx-p{font-family:'Bungee',sans-serif;color:#ffe9fb;text-shadow:0 0 6px #fff,0 0 18px #ff3df0,0 0 42px #ff3df0,0 0 80px #ff1fb0;animation:bxFlick 1.2s .25s both}
+.bx-in{font-family:'Yellowtail',cursive;font-size:.5em;color:#e6fcff;text-shadow:0 0 6px #fff,0 0 16px #38e8ff,0 0 36px #1fb8ff;transform:translateY(-.15em) rotate(-8deg);animation:bxFlick 1.2s .55s both}
+.bx-bx{font-family:'Bungee',sans-serif;color:#fffbe0;text-shadow:0 0 6px #fff,0 0 18px #ffd21f,0 0 42px #ffb300,0 0 80px #ff8a00;animation:bxFlick 1.2s .8s both,bxBuzz 5s 3s infinite}
+.bx-sign.sm{font-size:clamp(26px,3vw,40px)}
+.bx-sign.sm span{animation:none}
+@keyframes bxFlick{0%{opacity:0}10%{opacity:.9}14%{opacity:.1}22%{opacity:1}30%{opacity:.3}36%,100%{opacity:1}}
+@keyframes bxBuzz{0%,92%,100%{opacity:1}94%{opacity:.4}96%{opacity:1}97%{opacity:.6}}
+@keyframes bxIn{from{opacity:0;transform:translateY(14px)}}
+/* the toy box */
+.bx-toy{position:relative;width:300px;height:390px;flex:none;animation:bxIn .7s .4s both}
+.bx-shadow{position:absolute;left:20px;right:40px;bottom:6px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,61,240,.55),transparent);filter:blur(4px)}
+.bx-cube{position:absolute;left:20px;bottom:20px;width:220px;height:170px;z-index:2}
+.bx:not(.pop) .bx-cube{animation:bxJig .16s .7s 9 alternate}
+@keyframes bxJig{from{transform:rotate(-1.6deg) translateX(-2px)}to{transform:rotate(1.6deg) translateX(2px)}}
+.bx-front{position:absolute;inset:0;border-radius:14px;background:linear-gradient(160deg,#3a1170,#1a0733 70%);border:4px solid #ff3df0;box-shadow:0 0 16px #ff3df0,0 0 40px rgba(255,61,240,.5),inset 0 0 24px rgba(255,61,240,.4);overflow:hidden}
+.bx-star{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-style:normal;font-size:86px;line-height:1;color:#fff4a8;text-shadow:0 0 8px #fff,0 0 22px #ffd21f,0 0 46px #ff9d00}
+.bx-dia{position:absolute;width:26px;height:26px;border:3px solid #38e8ff;transform:rotate(45deg);box-shadow:0 0 10px #38e8ff,inset 0 0 8px #38e8ff}
+.bx-dia.a{left:16px;top:16px}.bx-dia.b{right:16px;top:16px}.bx-dia.c{left:16px;bottom:16px}.bx-dia.d{right:16px;bottom:16px}
+.bx-side{position:absolute;left:216px;top:0;width:44px;height:100%;transform-origin:0 0;transform:skewY(-24deg);border-radius:0 10px 10px 0;background:linear-gradient(90deg,#14062a,#0b0318);border:4px solid #38e8ff;border-left-width:0;box-shadow:0 0 14px #38e8ff,inset 0 0 14px rgba(56,232,255,.35)}
+.bx-crank{position:absolute;left:236px;top:42%;width:0;height:0;z-index:3}
+.bx-axle{position:absolute;left:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:#ffe14a;box-shadow:0 0 12px #ffd21f}
+.bx-arm{position:absolute;left:0;top:-3px;width:46px;height:6px;border-radius:3px;background:#ffe14a;box-shadow:0 0 10px #ffd21f;transform-origin:0 50%;animation:bxCrank 2.2s linear infinite}
+.bx-arm b{position:absolute;right:-8px;top:-10px;width:16px;height:26px;border-radius:8px;background:#ff3df0;box-shadow:0 0 12px #ff3df0}
+.bx:not(.pop) .bx-arm{animation-duration:.42s}
+.bx.still .bx-arm{animation-duration:6s}
+@keyframes bxCrank{to{transform:rotate(360deg)}}
+/* the lid: flips open when the P pops */
+.bx-lid{position:absolute;left:20px;bottom:190px;width:220px;height:20px;z-index:3;transform-origin:0 100%;transition:transform .45s cubic-bezier(.3,1.6,.5,1),height .45s cubic-bezier(.3,1.6,.5,1)}
+.bx-lid i{position:absolute;inset:0;transform-origin:0 100%;transform:skewX(-66deg);transition:transform .5s cubic-bezier(.3,1.6,.5,1);border-radius:6px;background:linear-gradient(90deg,#4a1690,#2a0b52);border:4px solid #ff3df0;box-shadow:0 0 14px #ff3df0}
+.bx.pop .bx-lid{transform:translate(38px,-9px);height:150px;z-index:0}
+.bx.pop .bx-lid i{transform:skewX(-9deg);background:linear-gradient(180deg,rgba(74,22,144,.85),rgba(42,11,82,.85));border-radius:12px}
+/* the jack: a spring with a P on top */
+.bx-jack{position:absolute;left:80px;bottom:82px;width:100px;height:300px;z-index:1;transform-origin:50% 100%;pointer-events:none}
+.bx-spring{position:absolute;left:20px;bottom:0;width:60px;height:200px;transform-origin:50% 100%;transform:scaleY(.06);transition:transform .55s cubic-bezier(.3,1.9,.45,1)}
+.bx-spring path{fill:none;stroke:#38e8ff;stroke-width:5;stroke-linejoin:round;filter:drop-shadow(0 0 6px #38e8ff)}
+.bx-head{position:absolute;left:0;bottom:0;width:100px;height:100px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#4b1a8c,#1a0733);border:5px solid #ff3df0;box-shadow:0 0 18px #ff3df0,0 0 46px rgba(255,61,240,.6);transition:transform .55s cubic-bezier(.3,1.9,.45,1)}
+.bx-head span{font-family:'Bungee',sans-serif;font-size:58px;line-height:1;color:#fff4a8;text-shadow:0 0 6px #fff,0 0 18px #ffd21f,0 0 36px #ff9d00;transform:translateY(3px)}
+.bx-collar{position:absolute;left:4px;right:4px;bottom:-14px;display:flex;justify-content:space-between}
+.bx-collar b{width:18px;height:18px;border-radius:50%;background:#38e8ff;box-shadow:0 0 8px #38e8ff}
+.bx-collar b:nth-child(even){background:#ffe14a;box-shadow:0 0 8px #ffd21f}
+.bx.pop .bx-spring{transform:scaleY(1)}
+.bx.pop .bx-head{transform:translateY(-200px)}
+.bx.ready .bx-jack{animation:bxSway 2.6s ease-in-out infinite}
+@keyframes bxSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+/* the button */
+.bx-go{appearance:none;cursor:pointer;margin-top:clamp(4px,1vh,12px);padding:16px 54px;border-radius:999px;border:4px solid #fff;background:linear-gradient(180deg,#ff58e6,#c414b0);color:#fff;font-family:'Bungee',sans-serif;font-size:clamp(22px,2.6vw,34px);letter-spacing:.04em;box-shadow:0 0 0 4px #ff3df0,0 0 30px #ff3df0,0 0 70px rgba(255,61,240,.6),0 8px 0 #6d0a62;opacity:0;transform:translateY(16px) scale(.9);transition:opacity .4s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.bx.ready .bx-go{opacity:1;transform:none;animation:bxPulse 1.6s ease-in-out infinite}
+.bx-go:hover,.bx-go:focus-visible{background:linear-gradient(180deg,#ff7cee,#de2cc8);outline:none}
+@keyframes bxPulse{50%{box-shadow:0 0 0 4px #ff3df0,0 0 44px #ff3df0,0 0 100px rgba(255,61,240,.8),0 8px 0 #6d0a62}}
+.bx-hint{margin:0;font-size:clamp(13px,1.3vw,16px);color:#d8c6ff;opacity:0;transition:opacity .5s .2s}
+.bx-hint b{color:#7dff9a}
+.bx.ready .bx-hint{opacity:.9}
+.bx-corner{position:absolute;right:16px;bottom:14px;z-index:2;display:flex;gap:8px}
+.bx-mini{appearance:none;cursor:pointer;border-radius:999px;padding:7px 14px;border:2px solid rgba(56,232,255,.6);background:rgba(7,2,15,.6);color:#bff6ff;font:700 13px 'Barlow',sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.bx-mini:hover{border-color:#38e8ff;box-shadow:0 0 12px #38e8ff}
+.bx.still .bx-pre,.bx.still .bx-toy,.bx.still .bx-sign span{animation:none}
+.bx.still .bx-bx{animation:bxBuzz 5s 3s infinite}
+.bx.still .bx-lid,.bx.still .bx-lid i,.bx.still .bx-spring,.bx.still .bx-head{transition:none}
+/* ======================= the game picker ======================= */
+.pk{display:flex;flex-direction:column}
+.pk-top{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px 22px 0}
+.pk-top .bx-sign{grid-column:2}
+.pk-back{justify-self:start;appearance:none;cursor:pointer;border-radius:999px;padding:9px 18px;border:2px solid rgba(255,61,240,.7);background:rgba(7,2,15,.6);color:#ffd1f6;font:800 15px 'Barlow',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.pk-back:hover{box-shadow:0 0 14px #ff3df0;border-color:#ff3df0}
+.pk-h{grid-column:3;justify-self:end;margin:0;font-family:'Righteous',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#bff6ff;text-shadow:0 0 12px #38e8ff;font-size:clamp(14px,1.6vw,20px)}
+.pk-car{position:relative;z-index:1;flex:1;min-height:0;perspective:1400px;touch-action:pan-y}
+.pk-card{--o:0;--ao:0;position:absolute;left:50%;top:50%;width:min(620px,64vw);height:min(460px,60vh);margin:calc(min(460px,60vh) / -2) 0 0 calc(min(620px,64vw) / -2);border-radius:28px;padding:22px 26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;cursor:pointer;user-select:none;
+  background:linear-gradient(160deg,var(--c1),var(--c2));border:4px solid var(--ac);box-shadow:0 0 0 2px rgba(0,0,0,.4),0 24px 60px rgba(0,0,0,.55),0 0 calc(40px - var(--ao) * 14px) var(--ac);
+  transform:translateX(calc(var(--o) * 64%)) scale(calc(1 - var(--ao) * .2)) rotateY(calc(var(--o) * -14deg));z-index:calc(10 - var(--ao));opacity:calc(1 - var(--ao) * .33);filter:brightness(calc(1 - var(--ao) * .22));transition:transform .5s cubic-bezier(.25,1.2,.4,1),opacity .4s,filter .4s,box-shadow .4s}
+.pk-card.far{opacity:0;pointer-events:none}
+.pk-card.on{animation:pkOn .5s both}
+@keyframes pkOn{from{box-shadow:0 0 0 2px rgba(0,0,0,.4),0 24px 60px rgba(0,0,0,.55),0 0 0 var(--ac)}}
+.pk-sign{flex:1;min-height:0;width:100%;display:grid;place-items:center;overflow:hidden}
+.pk-sign>*{width:max-content;max-width:none;transform-origin:50% 50%}
+.pk-sub{margin:0;font-size:clamp(15px,1.6vw,20px);font-weight:700;line-height:1.3;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.4);max-width:440px}
+.pk-tag{margin:0;padding:5px 14px;border-radius:999px;background:rgba(0,0,0,.35);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--ac)}
+.pk-card:not(.on) .pk-sub,.pk-card:not(.on) .pk-tag{opacity:.7}
+.g-trivia{--c1:#3a0f66;--c2:#170630;--ac:#ffc63a}
+.g-feud{--c1:#0d3aa8;--c2:#041660;--ac:#ffd84a}
+.g-fib{--c1:#a3125d;--c2:#3c0624;--ac:#ff8fd0}
+.g-mind{--c1:#0f7a5a;--c2:#042a20;--ac:#7cffc4}
+.g-head{--c1:#6a1fd1;--c2:#22064f;--ac:#b8ff3a}
+.g-loop{--c1:#1d4fe0;--c2:#081a52;--ac:#9ec6ff}
+.g-herd{--c1:#b0502a;--c2:#4a1d0c;--ac:#ffe0a0}
+.pk-ctl{position:relative;z-index:2;display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,36px);padding:4px 0 6px}
+.pk-arr{appearance:none;cursor:pointer;width:64px;height:64px;border-radius:50%;border:3px solid #38e8ff;background:rgba(7,2,15,.7);color:#bff6ff;font-size:24px;box-shadow:0 0 16px rgba(56,232,255,.6)}
+.pk-arr:hover,.pk-arr:focus-visible{background:#38e8ff;color:#07020f;outline:none;box-shadow:0 0 30px #38e8ff}
+.pk-play{appearance:none;cursor:pointer;min-width:min(420px,60vw);padding:15px 34px;border-radius:999px;border:4px solid #fff;background:linear-gradient(180deg,#ff58e6,#c414b0);color:#fff;font-family:'Bungee',sans-serif;font-size:clamp(18px,2.1vw,28px);box-shadow:0 0 0 4px #ff3df0,0 0 30px #ff3df0,0 8px 0 #6d0a62;animation:bxPulse 1.6s ease-in-out infinite}
+.pk-play b{font-weight:400}
+.pk-play:hover,.pk-play:focus-visible{background:linear-gradient(180deg,#ff7cee,#de2cc8);outline:none}
+.pk-dots{position:relative;z-index:2;display:flex;justify-content:center;gap:10px;padding:8px 0 18px}
+.pk-dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .3s,box-shadow .3s,transform .3s}
+.pk-dots i.on{background:#ff3df0;box-shadow:0 0 10px #ff3df0;transform:scale(1.3)}
+/* each game's own title: back to all the games */
+.ts-back{appearance:none;cursor:pointer;position:fixed;left:16px;top:14px;z-index:5;border-radius:999px;padding:9px 18px;border:2px solid rgba(255,255,255,.55);background:rgba(0,0,0,.45);color:#fff;font:800 15px 'Barlow',sans-serif;letter-spacing:.06em;text-transform:uppercase;animation:menuIn .5s .3s both}
+.ts-back:hover,.ts-back:focus-visible{border-color:#fff;box-shadow:0 0 14px rgba(255,255,255,.6);outline:none}
+@media (max-height:820px){.bx-toy{transform:scale(.8);margin:-39px 0}.bx-sign{font-size:clamp(44px,7vw,96px)}}
+@media (max-height:660px){.bx-toy{transform:scale(.62);margin:-74px 0}}
+@media (prefers-reduced-motion:reduce){.bx-floor,.bx-dot,.bx-arm,.bx.ready .bx-jack,.bx.ready .bx-go,.pk-play{animation:none}}
 
 </style></head><body>
 
@@ -2831,6 +2951,7 @@ const PROG = [
 const HOOK = [[3, 2, 1, 2], [2, 3, 2, 0], [3, 1, 2, 3], [1, 2, 3, 2]];
 function musicStepAt(step, t) {
   if (musicTense) { tenseStepAt(step, t); return; }
+  if (S && boxScreen()) { boxStepAt(step, t); return; }
   if (S && isFib()) { fibStepAt(step, t); return; }
   if (S && isMind()) { mindStepAt(step, t); return; }
   if (S && isHead()) { headStepAt(step, t); return; }
@@ -2853,7 +2974,7 @@ function musicStepAt(step, t) {
 }
 function musicTick() {
   if (!actx || !musicGain) return;
-  while (musicNext < actx.currentTime + 0.3) { musicStepAt(musicStep, musicNext); musicNext += musicTense ? STEP * 0.8 : S && isFeud() ? STEP * 0.86 : S && isFib() ? STEP * 1.1 : S && isMind() ? STEP * 0.9 : S && isHead() ? STEP * 0.84 : S && isLoop() ? STEP * 1.05 : S && isHerd() ? STEP * 0.82 : STEP; musicStep = (musicStep + 1) % (16 * PROG.length); }
+  while (musicNext < actx.currentTime + 0.3) { musicStepAt(musicStep, musicNext); musicNext += musicTense ? STEP * 0.8 : boxScreen() ? STEP * 0.82 : S && isFeud() ? STEP * 0.86 : S && isFib() ? STEP * 1.1 : S && isMind() ? STEP * 0.9 : S && isHead() ? STEP * 0.84 : S && isLoop() ? STEP * 1.05 : S && isHerd() ? STEP * 0.82 : STEP; musicStep = (musicStep + 1) % (16 * PROG.length); }
 }
 function startMusic() {
   if (!musicOn || !soundOn || musicTimer || mode !== 'host' || document.hidden) return;
@@ -4692,6 +4813,7 @@ document.addEventListener('keydown', e => {
   if (mode === 'remote') return;
   if (mode === 'buzzer') { if ((e.key === ' ' || e.key === 'Enter') && !(e.target && e.target.closest && e.target.closest('button[data-act]:not([data-act="buzz"]),input,textarea,#bzSheet,#bzAsk'))) { e.preventDefault(); A.buzz(); } return; }
   if (e.key === 'Escape' && S.ui.overlay) { A.closeOverlay(); return; }
+  if (boxKey(e)) return;
   if (screen === 'host' && !S.ui.overlay && (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); A.hostDone(); return; }
   if (screen === 'title' && !S.ui.overlay && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) {
     e.preventDefault();
@@ -5082,7 +5204,7 @@ function buzzView() {
   const fd = hp.feud && typeof hp.feud === 'object' && hp.feud.on ? hp.feud : null;
   let state, label, sub;
   if (!q && fd && hp.stage === 'game') { state = 'idle'; label = 'WAIT'; sub = String(fd.note || 'Watch the board!'); }
-  else if (!q) { state = 'idle'; label = 'WAIT'; sub = hp.stage === 'host' ? 'Your host is taking the stage!' : hp.stage === 'title' ? 'The show is about to start.' : 'No question right now.'; }
+  else if (!q) { state = 'idle'; label = 'WAIT'; sub = hp.stage === 'host' ? 'Your host is taking the stage!' : hp.stage === 'box' || hp.stage === 'pick' ? 'The host is picking a game\u2026' : hp.stage === 'title' ? 'The show is about to start.' : 'No question right now.'; }
   else if (frozen) { state = 'out'; label = 'FROZEN'; sub = 'You’re frozen for this question.'; }
   else if (sbAct && sbAct.now && sbAct.target === me.id) { state = 'forced'; label = 'YOU'; sub = 'Sabotaged by ' + sab.byName + '! You have to answer first. Say your answer out loud.'; }
   else if (sbAct && sbAct.now) { state = 'idle'; label = 'WAIT'; sub = sab.byName + ' sabotaged ' + sab.targetName + '. ' + sab.targetName + ' has to answer first.'; }
@@ -7502,7 +7624,9 @@ function rmLabel(el) {
 }
 function rmControls() {
   let scope = [];
-  if (screen === 'title') scope = [...document.querySelectorAll('#title .ts-menu [data-act="titleStart"],#title .ts-menu [data-act="titleContinue"]')];
+  if (screen === 'box') scope = [...document.querySelectorAll('#title [data-act="boxChoose"]')];
+  else if (screen === 'pick') scope = [...document.querySelectorAll('#title .pk-ctl [data-act]')];
+  else if (screen === 'title') scope = [...document.querySelectorAll('#title .ts-menu [data-act="titleStart"],#title .ts-menu [data-act="titleContinue"]')];
   else if (screen === 'host') scope = [...document.querySelectorAll('#title [data-act="hostDone"]')];
   else {
     if (S.ui.overlay || !$('#overlay').hidden) scope = scope.concat([...document.querySelectorAll('#overlay [data-act]')]);
@@ -7594,6 +7718,7 @@ function rmRun(cmd) {
 /* --- hosting lines: what to say next --- */
 function fHostSay() {
   const g = S.fg, c = g.cur, nm = id => (player(id) || {}).name || '?', T = id => fName(id);
+  if (screen === 'box' || screen === 'pick') return 'Pick a game on the TV: use the arrows here, then Play.';
   if (screen === 'title') return 'Tap Start Game when everyone is ready.';
   if (screen === 'host') return 'Your intro is playing. Tap Skip to go straight to the board.';
   if (g.phase === 'over') return g.crowned ? 'That\u2019s the game! Congratulate the champion.' : 'That\u2019s the game! Tap Crown the champion.';
@@ -7621,6 +7746,7 @@ function fHostSay() {
 }
 function tHostSay() {
   const g = S.game, pd = g.pending || {}, nm = id => (player(id) || {}).name || 'Someone';
+  if (screen === 'box' || screen === 'pick') return 'Pick a game on the TV: use the arrows here, then Play.';
   if (screen === 'title') return 'Tap Start Game when everyone is ready.';
   if (screen === 'host') return 'Your intro is playing. Tap Skip to go straight to the board.';
   if (g.over && g.over.length) return 'That\u2019s the game! Congratulate the champion.';
@@ -8631,8 +8757,8 @@ const XT = {
 };
 function xDefaults(t) {
   return t === 'fib' ? { src: 'mix', timer: 'long', defib: true, shame: true }
-    : t === 'head' ? { src: 'mix', timer: 'long', dbl: true, hot: true }
-    : t === 'loop' ? { src: 'mix', timer: 'long', dbl2: true, nobody: true, hotseat: true, life: true }
+    : t === 'head' ? { src: 'mix', timer: 'long', dbl: true, hot: true, irl: true }
+    : t === 'loop' ? { src: 'mix', timer: 'long', dbl2: true, nobody: true, hotseat: true, life: true, irl: true }
     : t === 'herd' ? { src: 'mix', timer: 'long', cash: true, clean: false, rev: false }
     : { src: 'mix', timer: 'long', showdown: true, bestie: true, bomb: true, jinx: true, wheel: true };
 }
@@ -8923,6 +9049,11 @@ function xPresence() {
   if (arsOn() && t !== 'herd') arsMark([o.q, o.cat].concat(Array.isArray(o.opts) ? o.opts.map(x => x && x.t) : []));
   return o;
 }
+// In person or online, right on the lobby (Time for Head and Uhhhhh.. What?)
+function xIrlPick() {
+  const s = xS(), b = (v, l, on) => '<button class="xseg' + (on ? ' on' : '') + '" data-act="xSet" data-k="irl" data-v="' + v + '" aria-pressed="' + on + '">' + l + '</button>';
+  return '<div class="hm-pick xirl"><div><p>Playing</p><div class="xsegs">' + b('1', '\ud83d\udecb\ufe0f In person: say it out loud', !!s.irl) + b('0', '\ud83c\udf10 Online: type it', !s.irl) + '</div></div></div>';
+}
 /* --- the host phone --- */
 function xRmPayload(o) {
   const t = S.settings.gameType;
@@ -8934,6 +9065,7 @@ function xRmPayload(o) {
   return o;
 }
 function xHostSay() {
+  if (screen === 'box' || screen === 'pick') return 'Pick a game on the TV: use the arrows here, then Play.';
   if (screen === 'title') return 'Tap Start Game when everyone has their phone in.';
   if (screen === 'host') return 'Your intro is playing. Tap Skip to go straight to the game.';
   const g = xG();
@@ -8957,6 +9089,7 @@ function xSetupHtml() {
   return '<section><h3>' + esc(XG_SHORT[t]) + '</h3>' +
     '<p class="help" style="margin:0 0 6px">' + (t === 'head' ? 'Cards' : t === 'loop' ? 'Words' : t === 'herd' ? 'Questions about the players' : 'Questions') + '</p><div class="xsegs">' + (t === 'herd' ? seg('src', 'general', 'None') + seg('src', 'mix', 'Some') + seg('src', 'personal', 'All') : seg('src', 'general', 'General') + seg('src', 'personal', 'Personal') + seg('src', 'mix', 'Mix')) + '</div>' +
     '<p class="help" style="margin:4px 0 12px">' + (t === 'herd' ? 'None: only regular questions. Some: about 1 in 3 is about you all, like \u201cWho here is always late?\u201d All: every question is about you all.' : t === 'loop' ? 'General: extra spicy words (nightstand stuff, bad decisions, date spots\u2026). Personal: the secret word is one of you.' : t === 'head' ? 'General: extra spicy cards (animals, food, famous people, bad decisions\u2026). Personal: everyone first writes 3 cards for the next player: people you know, things they did, inside jokes.' : t === 'fib' ? 'General: weird facts that are really true. Personal: everyone confesses something about themselves first, then the others lie about it.' : 'General: spicy prompts. Personal: prompts about the players, like \u201cWords that describe Donny\u2019s rizz.\u201d') + ' Mix does both.</p>' +
+    ((t === 'head' || t === 'loop') ? '<p class="help" style="margin:0 0 6px">Playing</p><div class="xsegs">' + ['1', '0'].map(v => '<button class="xseg' + (!!s.irl === (v === '1') ? ' on' : '') + '" data-act="xSet" data-k="irl" data-v="' + v + '" aria-pressed="' + (!!s.irl === (v === '1')) + '">' + (v === '1' ? 'In person' : 'Online') + '</button>').join('') + '</div><p class="help" style="margin:4px 0 12px">' + (t === 'loop' ? 'In person: answers are said out loud, no typing.' : 'In person: ask and guess out loud. The others tap Got it! on their phones.') + ' Online: type them, so everyone on the call can read them.</p>' : '') +
     (t === 'herd' ? '<p class="help" style="margin:0 0 6px">Spice</p><div class="xsegs">' + ['0', '1'].map(v => '<button class="xseg' + (!!s.clean === (v === '1') ? ' on' : '') + '" data-act="xSet" data-k="clean" data-v="' + v + '" aria-pressed="' + (!!s.clean === (v === '1')) + '">' + (v === '1' ? 'Clean' : 'Extra spicy') + '</button>').join('') + '</div><p class="help" style="margin:4px 0 12px">Clean: no sex, drinking or swearing. Good with family. Both decks are in English and Arabic.</p><p class="help" style="margin:0 0 6px">Mode</p><div class="xsegs">' + ['0', '1'].map(v => '<button class="xseg' + (!!s.rev === (v === '1') ? ' on' : '') + '" data-act="xSet" data-k="rev" data-v="' + v + '" aria-pressed="' + (!!s.rev === (v === '1')) + '">' + (v === '1' ? '\ud83d\udd04 Reverse' : 'Normal') + '</button>').join('') + '</div><p class="help" style="margin:4px 0 12px">Reverse: be different. Nobody else said it? A cow. Matched anyone? No cow, and someone in the biggest herd gets the Pig.</p>' : '') +
     '<p class="help" style="margin:0 0 6px">Timers</p><div class="xsegs">' + seg('timer', 'normal', 'Normal') + seg('timer', 'long', 'Long for Discord') + '</div>' +
     '<p class="help" style="margin:4px 0 12px">Every step ends early as soon as everyone is in.</p>' +
@@ -9968,9 +10101,14 @@ function headTurnPhones(ph) {
   const hp = headHp(t.pid), me = ph[t.pid] && ph[t.pid].x && ph[t.pid].x.tid === t.id ? ph[t.pid].x : null;
   const newQ = me && me.q && Number(me.q.n) > t.qn, newG = me && me.gs && Number(me.gs.n) > t.gn, newP = me && Number(me.pass) > t.pn;
   const newSel = me && Number.isInteger(me.sel) && hp.cards[me.sel] && me.sel !== t.sel;
+  t.non = t.non || {};
+  const okBy = xS().irl ? Object.keys(ph).find(pid => pid !== t.pid && ph[pid].x.tid === t.id && ph[pid].x.ok && hp.cards.some(c => c.id === ph[pid].x.ok.cid)) : null;
+  const noBy = xS().irl ? Object.keys(ph).filter(pid => pid !== t.pid && ph[pid].x.tid === t.id && ph[pid].x.no && Number(ph[pid].x.no.n) > (t.non[pid] || 0)) : [];
   let fx = '', ch = false;
   const apply = () => {
     if (newSel) { t.sel = me.sel; ch = true; }
+    if (okBy) { const ci = hp.cards.findIndex(c => c.id === ph[okBy].x.ok.cid); if (ci >= 0) { headAccept(t.pid, ci, 'guess'); fx = 'got'; ch = true; } }
+    noBy.forEach(pid => { t.non[pid] = Number(ph[pid].x.no.n); if (!fx) fx = 'miss'; ch = true; });
     if (newQ) { headCommitQ(t.pid, t.q); t.qn = Number(me.q.n); const ci = Number.isInteger(me.q.ci) && hp.cards[me.q.ci] ? me.q.ci : t.sel; t.q = { n: t.qn, t: headClip(me.q.t, 90), ci, cid: hp.cards[ci].id, ans: {} }; hp.qs++; fx = 'ask'; ch = true; }
     if (newP) { t.pn = Number(me.pass); const ci = Number.isInteger(me.pci) && hp.cards[me.pci] ? me.pci : t.sel; headPass(t.pid, ci); fx = 'pass'; ch = true; }
     if (newG) {
@@ -9995,7 +10133,7 @@ function headTurnPhones(ph) {
   };
   let ceHit = false;
   if (t.ce) { const vs = new Set(Object.keys(t.ce.v)); Object.keys(ph).forEach(pid => { if (pid !== t.pid && ph[pid].x.tid === t.id && Number(ph[pid].x.ce) === t.ce.n) vs.add(pid); }); ceHit = vs.size >= Math.max(1, Math.ceil(xOnline().filter(id => id !== t.pid).length / 2)); }
-  const big = newG || newP || ceHit;
+  const big = newG || newP || ceHit || !!okBy;
   if (big) act(apply); else { apply(); if (ch) { save(); render(); } }
   headFx(fx);
 }
@@ -10036,6 +10174,8 @@ function headHotPhones(ph) {
   let big = false;
   const ids = Object.keys(ph).filter(pid => g.hp[pid] && ph[pid].x.tid === h.id);
   ids.forEach(pid => { const x = ph[pid].x; if (!h.done[pid] && ((x.gs && Number(x.gs.n) > h.gn[pid]) || Number(x.pass) > h.pn[pid])) big = true; });
+  const hotOk = xS().irl ? ids.map(pid => ph[pid].x.ok).filter(ok => ok && typeof ok.to === 'string' && g.hp[ok.to] && !h.done[ok.to] && headHp(ok.to).cards[0] && headHp(ok.to).cards[0].id === ok.cid) : [];
+  if (hotOk.length) big = true;
   let fx = '', ch = false;
   const apply = () => {
     ids.forEach(pid => {
@@ -10051,6 +10191,7 @@ function headHotPhones(ph) {
         ch = true;
       }
     });
+    hotOk.forEach(ok => { if (!h.done[ok.to] && headHp(ok.to).cards[0] && headHp(ok.to).cards[0].id === ok.cid) { headAccept(ok.to, 0, 'guess'); fx = 'got'; ch = true; } });
     // answers: every phone answers everyone else's question
     ids.forEach(pid => {
       const a = ph[pid].x.a;
@@ -10143,17 +10284,17 @@ function headEvHtml(ev) {
 function headView() {
   const g = xG(), s = xS();
   switch (g.phase) {
-    case 'idle': return { html: xLobbyHtml() };
+    case 'idle': return { html: xLobbyHtml().replace('<div class="row center">', xIrlPick() + '<div class="row center">'), key: 'idle' + (xS().irl ? 'p' : 'o') };
     case 'write': {
       const rows = g.ord.map(id => { const p = player(id), to = player(g.wr[id]); return p && to ? '<li class="' + (g.wd[id] ? 'done' : '') + '">' + avatar(p, 'sm') + '<b>' + esc(p.name) + '</b><span>writes for</span>' + avatar(to, 'sm') + '<b>' + esc(to.name) + '</b><i>' + (g.wd[id] ? 'Done \u2714' : 'Writing\u2026') + '</i></li>' : ''; }).join('');
       return { html: '<section class="hd-write xin"><p class="xg-kicker">Personal cards</p><h2 class="xg-h">Write 3 cards for the next player</h2><p class="xg-lead">People you know, things they did, inside jokes. They have to guess them later, so make them guessable\u2026 and painful. You get <b>+' + HEAD_WRITER + '</b> when they guess one of yours.</p><ol class="hd-wlist">' + rows + '</ol><div class="row center"><button class="btn primary big" data-act="xNext">Start the game</button></div></section>', done: Object.keys(g.wd || {}), key: 'w' };
     }
     case 'intro': {
       const r = g.round || 1;
-      const lines = r === 1 ? ['Your <b>phone is your headband</b>: it shows everyone else\u2019s card, never yours.', 'On your turn, ask <b>yes-or-no questions</b> out loud. Everyone taps <b>YES / NO / KINDA</b>.', 'Type your guess. Right = <b>+' + fmt(HEAD_PTS) + '</b> plus <b>' + HEAD_SEC + ' a second</b> left on the clock, then you get a new card. Keep going until time\u2019s up.', 'Give up = <b>\u2212' + HEAD_PASS + '</b> and a new card. Time runs out? You keep the card for next turn.']
+      const lines = r === 1 ? ['Your <b>phone is your headband</b>: it shows everyone else\u2019s card, never yours.', 'On your turn, ask <b>yes-or-no questions</b> out loud. ' + (xS().irl ? 'Everyone answers <b>out loud</b>.' : 'Everyone taps <b>YES / NO / KINDA</b>.'), (xS().irl ? 'Say your guess <b>out loud</b>. Everyone else taps <b>Got it!</b> on their phone.' : 'Type your guess.') + ' Right = <b>+' + fmt(HEAD_PTS) + '</b> plus <b>' + HEAD_SEC + ' a second</b> left on the clock, then you get a new card. Keep going until time\u2019s up.', 'Give up = <b>\u2212' + HEAD_PASS + '</b> and a new card. Time runs out? You keep the card for next turn.']
         : r === 2 ? ['Same thing again. Anyone still wearing a card from Lap 1 keeps it, and what they learned.', 'Typos and plurals count. Close but not quite? Everyone else can vote <b>Close enough</b>.']
         : r === 3 ? (g.dh ? ['\ud83e\udd2f <b>Double Header:</b> everyone wears <b>2 cards</b> at once.', 'Pick which card you\u2019re asking about on your phone. Guess either one.', 'Everything counts <b>double</b>. You get 90 seconds.'] : ['The last lap. Everything counts <b>double</b>.'])
-        : ['\ud83d\udd25 <b>Hot Heads:</b> everyone gets a new card and <b>everyone guesses at the same time</b>.', 'Ask out loud, answer everyone else\u2019s questions on your phone. Pure chaos.', 'First right: <b>+3,000</b>. Second: <b>+2,000</b>. Third: <b>+1,000</b>. Everyone after: <b>+500</b>.'];
+        : ['\ud83d\udd25 <b>Hot Heads:</b> everyone gets a new card and <b>everyone guesses at the same time</b>.', xS().irl ? 'Everyone asks and guesses <b>out loud</b>. Tap <b>Got it!</b> under someone\u2019s card when they nail it. Pure chaos.' : 'Ask out loud, answer everyone else\u2019s questions on your phone. Pure chaos.', 'First right: <b>+3,000</b>. Second: <b>+2,000</b>. Third: <b>+1,000</b>. Everyone after: <b>+500</b>.'];
       return { html: xIntroHtml(r >= 4 ? 'Hot Heads Finale' : r === 3 && g.dh ? 'Lap 3: Double Header' : 'Lap ' + r, r === 3 ? 'Double points' : r >= 4 ? 'The finale' : 'Single points', lines) };
     }
     case 'ready': case 'turn': case 'tend': return headTurnView();
@@ -10181,7 +10322,7 @@ function headTurnView() {
   }
   const q = t.q, maj = q ? headMaj(q.ans) : '';
   const qbox = q ? '<div class="hd-qbox' + (cards.length > 1 ? ' c' + q.ci : '') + '"><p class="hd-qn">Question ' + q.n + (cards.length > 1 ? ' \u00b7 about card ' + (q.ci + 1) : '') + '</p><h2 class="hd-qt xin">' + (q.t ? '\u201c' + esc(q.t) + '\u201d' : 'Asking out loud\u2026') + '</h2>' + (maj ? '<div class="hd-stamp s-' + maj + ' xin">' + HEAD_ANS[maj] + '</div>' : '<p class="hd-wait">Everyone: tap YES, NO or KINDA</p>') + headTallyHtml(q.ans, true) + '</div>'
-    : '<div class="hd-qbox empty"><p class="hd-qn">' + (t.got ? 'New card!' : 'Go!') + '</p><h2 class="hd-qt xin">Ask a yes-or-no question</h2><p class="hd-wait">Like \u201cAm I an animal?\u201d or \u201cWould I be in your nightstand?\u201d</p></div>';
+    : '<div class="hd-qbox empty"><p class="hd-qn">' + (t.got ? 'New card!' : 'Go!') + '</p><h2 class="hd-qt xin">Ask a yes-or-no question</h2><p class="hd-wait">Like \u201cAm I an animal?\u201d or \u201cWould I be in your nightstand?\u201d' + (xS().irl ? '<br>Think you know? <b>Say it out loud.</b> The others tap <b>Got it!</b>' : '') + '</p></div>';
   const ce = t.ce ? '<div class="hd-ce xin">' + esc(p.name) + ' guessed <b>\u201c' + esc(t.ce.t) + '\u201d</b>. Close enough? <span>' + Object.keys(t.ce.v).length + ' vote' + (Object.keys(t.ce.v).length === 1 ? '' : 's') + '</span></div>' : '';
   const gs = t.gs.length ? '<p class="hd-gs">Guesses: ' + t.gs.map(x => '<span>' + esc(x.t) + ' \u274c</span>').join('') + '</p>' : '';
   const learn = cards.length > 1 ? '<div class="hd-learns">' + cards.map((c, i) => headLearnHtml(c, 'Card ' + (i + 1) + ': ' + c.cat)).join('') + '</div>' : headLearnHtml(cards[0], 'What ' + p.name + ' knows');
@@ -10221,17 +10362,18 @@ function headPresence() {
   if (['ready', 'turn', 'tend'].includes(g.phase) && g.turn) {
     const t = g.turn, hp = headHp(t.pid);
     o.hd = { tid: t.id, pid: t.pid, sel: t.sel, dh: g.dh ? 1 : 0, qn: t.qn, gn: t.gn, pn: t.pn, got: t.got,
-      c: hp.cards.map(c => ({ t: c.t, cat: c.cat, l: c.l.slice(-HEAD_MAXL) })),
+      c: hp.cards.map(c => ({ id: c.id, t: c.t, cat: c.cat, l: c.l.slice(-HEAD_MAXL) })),
       q: t.q ? { n: t.q.n, t: t.q.t, ci: t.q.ci, ans: t.q.ans } : null,
       gs: t.gs.slice(-4).map(x => x.t), ce: t.ce ? { n: t.ce.n, t: t.ce.t, ci: t.ce.ci, v: Object.keys(t.ce.v) } : null,
       ev: t.ev && Date.now() - t.ev.at < 6000 ? { k: t.ev.k, t: t.ev.t, pts: t.ev.pts, n: t.ev.n } : null };
   }
   if (g.phase === 'hot' && g.hot) {
     const h = g.hot, hh = {};
-    g.ord.forEach(id => { const c = headHp(id).cards[0], q = h.q[id]; hh[id] = { t: c ? c.t : '', cat: c ? c.cat : '', l: c ? c.l.slice(-8) : [], q: q ? { n: q.n, t: q.t, ans: q.ans } : null, qn: h.qn[id], gn: h.gn[id], pn: h.pn[id], dn: h.done[id] || 0, gs: h.gs[id] || [] }; });
+    g.ord.forEach(id => { const c = headHp(id).cards[0], q = h.q[id]; hh[id] = { cid: c ? c.id : '', t: c ? c.t : '', cat: c ? c.cat : '', l: c ? c.l.slice(-8) : [], q: q ? { n: q.n, t: q.t, ans: q.ans } : null, qn: h.qn[id], gn: h.gn[id], pn: h.pn[id], dn: h.done[id] || 0, gs: h.gs[id] || [] }; });
     o.hh = hh; o.htid = h.id;
     if (h.ev && Date.now() - h.ev.at < 6000) o.hev = { k: h.ev.k, t: h.ev.t, pid: h.ev.pid, pts: h.ev.pts, n: h.ev.n };
   }
+  o.irl = xS().irl ? 1 : 0;
   if (g.phase === 'unmask' && g.um) { o.um = g.um.cards; if (g.um.hot && g.hot) o.rk = g.hot.done; }
   return o;
 }
@@ -10349,6 +10491,7 @@ function loopProcess() {
         ch = true;
       }
       if (g.phase === 'deal' && x.ok && !c.seen[pid]) { c.seen[pid] = 1; ch = true; }
+      if (g.phase === 'ans' && x.aa && pid === loopPair(c)[0] && !c.done[loopPair(c)[1]]) { const up = loopPair(c)[1]; c.ans[c.qi][up] = c.ans[c.qi][up] || LOOP_LOUD; c.done[up] = 1; ch = true; }
       if (g.phase === 'ans' && typeof x.a === 'string' && pid === loopPair(c)[1]) { const t = loopClip(x.a, 60); if (t && c.ans[c.qi][pid] !== t) { c.ans[c.qi][pid] = t; ch = true; } if (x.d && t && !c.done[pid]) { c.done[pid] = 1; ch = true; } }
       if ((g.phase === 'vote' || g.phase === 'vote2') && typeof x.v === 'string' && (player(x.v) || (x.v === 'nobody' && xS().nobody)) && x.v !== pid && c.votes[pid] !== x.v) { c.votes[pid] = x.v; ch = true; }
       if (g.phase === 'vote2' && x.d && !c.done[pid]) { c.done[pid] = 1; ch = true; }
@@ -10366,7 +10509,9 @@ function loopProcess() {
   else if (g.phase === 'last' && c.outs.filter(id => need.includes(id)).every(id => c.last[id] != null)) loopLastDone();
 }
 function loopAsk0() { act(() => loopAsk(0)); SFX.reveal(); }
-function loopShow() { const g = xG(); if (g.phase !== 'ans') return; act(() => { xStep('show'); xTimer('lshow'); }); SFX.reveal(); }
+// in person there's no typed group chat: straight on to the next pair
+function loopAfterAns() { const c = loopCur(); if (c.qi + 1 < c.qs.length) { act(() => loopAsk(c.qi + 1)); SFX.whoosh(); } else loopVote(); }
+function loopShow() { const g = xG(); if (g.phase !== 'ans') return; if (xS().irl) { loopAfterAns(); return; } act(() => { xStep('show'); xTimer('lshow'); }); SFX.reveal(); }
 function loopVote() { act(() => { const c = loopCur(); c.votes = {}; c.done = {}; xStep('vote'); xTimer('lvote'); }); SFX.drumroll(0.8); }
 // the votes are in: Hot Seat first if it's on, otherwise straight to the reveal
 function loopTally(c) {
@@ -10458,7 +10603,7 @@ function loopNext() {
   }
 }
 function loopTimeUp() { loopNext(); }
-A.loopVoteNow = () => { const g = xG(); if (!isLoop() || g.phase !== 'show') return; loopVote(); };
+A.loopVoteNow = () => { const g = xG(); if (!isLoop() || !(g.phase === 'show' || (g.phase === 'ans' && xS().irl))) return; loopVote(); };
 
 /* --- the TV --- */
 function loopTag() {
@@ -10492,17 +10637,17 @@ function loopCatHtml(c) { return '<div class="lp-cat xin"><p>The category</p><h2
 function loopView() {
   const g = xG(), c = loopCur(), s = xS();
   switch (g.phase) {
-    case 'idle': return { html: xLobbyHtml() };
+    case 'idle': return { html: xLobbyHtml().replace('<div class="row center">', xIrlPick() + '<div class="row center">'), key: 'idle' + (s.irl ? 'p' : 'o') };
     case 'intro': {
       const r = g.round || 1;
-      const lines = r === 1 ? ['Every phone shows a <b>secret word</b>, except whoever is <b>out of the loop</b>. They get nothing. They have to bluff.', 'Take turns: <b>one person asks</b>, the <b>next person answers</b>, then they ask the next one. The TV shows whose turn it is. Answers pop up here like a group chat.', 'Then vote: who had no clue? Right vote: <b>+' + fmt(LOOP_VOTE) + '</b>. Get away with it: <b>+' + fmt(LOOP_SAFE) + '</b>.', '<b>Last Chance:</b> whoever was out picks the word from ' + LOOP_OPTS + '. Caught and right? They <b>snatch it back</b>.'].concat(s.life ? ['\ud83d\udedf <b>Lifeline:</b> if you\u2019re out, buy a secret hint for ' + LOOP_LIFE + '.'] : [], s.hotseat ? ['\ud83d\udd25 <b>Hot Seat:</b> whoever gets the most votes has to defend themselves, then everyone votes again.'] : [], s.nobody ? ['\ud83d\udc40 Some rounds\u2026 maybe nobody is out. Vote <b>Nobody</b> if you think so.'] : [], s.dbl2 ? ['\ud83d\udc6f Some rounds\u2026 maybe two people are out, and they don\u2019t know it.'] : [])
+      const lines = r === 1 ? ['Every phone shows a <b>secret word</b>, except whoever is <b>out of the loop</b>. They get nothing. They have to bluff.', 'Take turns: <b>one person asks</b>, the <b>next person answers</b>, then they ask the next one. The TV shows whose turn it is. ' + (s.irl ? 'Everything is <b>out loud</b>. Listen close.' : 'Answers pop up here like a group chat.'), 'Then vote: who had no clue? Right vote: <b>+' + fmt(LOOP_VOTE) + '</b>. Get away with it: <b>+' + fmt(LOOP_SAFE) + '</b>.', '<b>Last Chance:</b> whoever was out picks the word from ' + LOOP_OPTS + '. Caught and right? They <b>snatch it back</b>.'].concat(s.life ? ['\ud83d\udedf <b>Lifeline:</b> if you\u2019re out, buy a secret hint for ' + LOOP_LIFE + '.'] : [], s.hotseat ? ['\ud83d\udd25 <b>Hot Seat:</b> whoever gets the most votes has to defend themselves, then everyone votes again.'] : [], s.nobody ? ['\ud83d\udc40 Some rounds\u2026 maybe nobody is out. Vote <b>Nobody</b> if you think so.'] : [], s.dbl2 ? ['\ud83d\udc6f Some rounds\u2026 maybe two people are out, and they don\u2019t know it.'] : [])
         : r >= LOOP_ROUNDS ? ['The last round. Everything counts <b>double</b>.'] : ['Somebody is out of the loop' + (s.nobody || s.dbl2 ? '\u2026 or are they?' : '.')];
       return { html: xIntroHtml('Round ' + r, r >= LOOP_ROUNDS ? 'Double points' : 'Single points', lines) };
     }
     case 'deal': return { html: '<section class="lp-deal">' + loopCatHtml(c) + '<div class="lp-phone xin" aria-hidden="true"><i></i><b>?</b></div><h2 class="xg-h">Check your phone</h2><p class="xg-lead">Everybody has the secret word\u2026 except whoever is out of the loop' + (s.nobody || s.dbl2 ? '. Or maybe not.' : '.') + ' Tap <b>Got it</b>.</p><div class="row center"><button class="btn primary big" data-act="xNext">Everyone\u2019s ready</button></div></section>', done: Object.keys(c.seen), key: 'deal' };
     case 'ans': {
       const [ak, up] = loopPair(c), said = c.ans[c.qi] && c.ans[c.qi][up];
-      return { html: '<section class="lp-ask">' + loopTurnsHtml(c) + loopPairHtml(ak, up) + '<div class="lp-q xin"><p>Question ' + (c.qi + 1) + ' of ' + c.qs.length + ' \u00b7 ' + esc(c.cat) + '</p><h2>' + esc(c.qs[c.qi]) + '</h2>' + arSub(c.qs[c.qi], 'ar-q') + '</div><div class="lp-typing xin"><span class="lp-dots"><i></i><i></i><i></i></span> ' + (said ? esc(xName(up)) + ' answered!' : esc(xName(ak)) + ' reads it out loud, ' + esc(xName(up)) + ' answers') + '</div><div class="row center"><button class="btn primary big" data-act="xNext">Show the answer</button></div></section>', done: c.done[up] ? [up] : [], skip: S.players.map(p => p.id).filter(id => id !== ak && id !== up), labs: { [ak]: '\ud83c\udfa4 Asking', [up]: c.done[up] ? '\u2705 Answered' : '\ud83d\ude4b Up' }, key: 'ans' + c.qi };
+      return { html: '<section class="lp-ask">' + loopTurnsHtml(c) + loopPairHtml(ak, up) + '<div class="lp-q xin"><p>Question ' + (c.qi + 1) + ' of ' + c.qs.length + ' \u00b7 ' + esc(c.cat) + '</p><h2>' + esc(c.qs[c.qi]) + '</h2>' + arSub(c.qs[c.qi], 'ar-q') + '</div><div class="lp-typing xin"><span class="lp-dots"><i></i><i></i><i></i></span> ' + (said ? esc(xName(up)) + ' answered!' : s.irl ? esc(xName(ak)) + ' asks out loud, ' + esc(xName(up)) + ' answers out loud' : esc(xName(ak)) + ' reads it out loud, ' + esc(xName(up)) + ' answers') + '</div><div class="row center">' + (s.irl ? (c.qi + 1 < c.qs.length ? '<button class="btn big" data-act="loopVoteNow">Vote now</button><button class="btn primary big" data-act="xNext">Next question</button>' : '<button class="btn primary big" data-act="xNext">Time to vote</button>') : '<button class="btn primary big" data-act="xNext">Show the answer</button>') + '</div></section>', done: c.done[up] ? [up] : [], skip: S.players.map(p => p.id).filter(id => id !== ak && id !== up), labs: { [ak]: '\ud83c\udfa4 Asking', [up]: c.done[up] ? '\u2705 Answered' : '\ud83d\ude4b Up' }, key: 'ans' + c.qi };
     }
     case 'show': {
       const [ak, up] = loopPair(c);
@@ -10512,7 +10657,7 @@ function loopView() {
       return { html: '<section class="lp-show"><div class="lp-q sm"><p>Question ' + (c.qi + 1) + ' of ' + c.qs.length + ' \u00b7 ' + esc(c.cat) + '</p><h2>' + esc(c.qs[c.qi]) + '</h2>' + arSub(c.qs[c.qi], 'ar-q') + '</div><div class="lp-chat">' + chat + '</div><p class="xg-lead">Does ' + esc(xName(up)) + ' sound like they know the word?' + (nx ? ' Next up: <b>' + esc(xName(nx[0])) + '</b> asks <b>' + esc(xName(nx[1])) + '</b>.' : '') + '</p><div class="row center">' + (c.qi + 1 < c.qs.length ? '<button class="btn big" data-act="loopVoteNow">Vote now</button><button class="btn primary big" data-act="xNext">Next question</button>' : '<button class="btn primary big" data-act="xNext">Time to vote</button>') + '</div></section>', key: 'show' + c.qi };
     }
     case 'vote': case 'vote2': {
-      const recap = c.qs.map((q, i) => '<div class="lp-rq"><p>' + esc(q) + '</p>' + S.players.map(p => c.ans[i] && c.ans[i][p.id] ? '<span style="--pc:' + safeColor(p.color) + '">' + avatar(p, 'sm') + esc(c.ans[i][p.id]) + '</span>' : '').join('') + '</div>').join('');
+      const recap = c.qs.map((q, i) => '<div class="lp-rq"><p>' + esc(q) + '</p>' + S.players.map(p => c.ans[i] && c.ans[i][p.id] ? '<span style="--pc:' + safeColor(p.color) + '">' + avatar(p, 'sm') + (c.ans[i][p.id] === LOOP_LOUD ? esc(p.name) + ' \u00b7 out loud' : esc(c.ans[i][p.id])) + '</span>' : '').join('') + '</div>').join('');
       const done = g.phase === 'vote' ? Object.keys(c.votes) : Object.keys(c.done);
       return { html: '<section class="lp-vote"><h2 class="xg-h xin">' + (g.phase === 'vote2' ? 'Final vote! Change your mind?' : 'Who\u2019s out of the loop?') + '</h2><p class="xg-lead">Vote on your phone.' + (s.nobody ? ' Think nobody is? Vote <b>Nobody</b>.' : '') + '</p><div class="lp-recap">' + recap + '</div></section>', done, key: g.phase };
     }
@@ -10563,7 +10708,7 @@ function loopPresence() {
   const g = xG(), c = loopCur(), o = {};
   if (!c || ['idle', 'intro', 'over'].includes(g.phase)) return o;
   if (arsOn()) { arsMark([c.cat, c.src === 'p' ? '' : c.word, c.qs[c.qi] || ''].concat(c.src === 'p' ? [] : c.opts)); c.qs.forEach(arsNeed); }
-  o.lp = { cat: c.cat, w: c.word, wp: c.wpid || '', outs: c.outs, qi: c.qi, nq: c.qs.length, q: c.qs[c.qi] || '', ak: loopPair(c)[0] || '', up: loopPair(c)[1] || '', nob: xS().nobody ? 1 : 0, life: xS().life ? 1 : 0, lu: Object.keys(c.life), hint: c.hint };
+  o.lp = { cat: c.cat, w: c.word, wp: c.wpid || '', outs: c.outs, qi: c.qi, nq: c.qs.length, q: c.qs[c.qi] || '', irl: xS().irl ? 1 : 0, ak: loopPair(c)[0] || '', up: loopPair(c)[1] || '', nob: xS().nobody ? 1 : 0, life: xS().life ? 1 : 0, lu: Object.keys(c.life), hint: c.hint };
   if (g.phase === 'deal') o.done = Object.keys(c.seen);
   if (g.phase === 'ans') o.done = c.done[loopPair(c)[1]] ? [loopPair(c)[1]] : [];
   if (g.phase === 'show') o.lp.ans = c.ans[c.qi] || {};
@@ -10591,7 +10736,7 @@ function loopSay() {
     case 'idle': return 'Wait until everyone\u2019s phone is in, then tap Start the game.';
     case 'intro': return 'Round ' + g.round + '. Read the card, then tap Let\u2019s go.';
     case 'deal': return 'Read the category out loud: \u201c' + c.cat + '.\u201d Everyone checks their phone.';
-    case 'ans': return xName(loopPair(c)[0]) + ' asks ' + xName(loopPair(c)[1]) + ': \u201c' + c.qs[c.qi] + '\u201d';
+    case 'ans': return xName(loopPair(c)[0]) + ' asks ' + xName(loopPair(c)[1]) + (xS().irl ? ' out loud' : '') + ': \u201c' + c.qs[c.qi] + '\u201d';
     case 'show': return 'Read ' + xName(loopPair(c)[1]) + '\u2019s answer out loud. Roast it if it\u2019s weird.';
     case 'vote': return 'Everyone votes for who\u2019s out of the loop.';
     case 'hot': return 'Hot Seat! Make them defend themselves.';
@@ -11207,6 +11352,175 @@ function tsPlayersHtml() {
   return '<div class="ts-players"><p class="ts-label">' + (here.length >= 2 ? 'Here tonight' : 'Tonight\u2019s contestants') + '</p><div class="ts-row">' + list.map(p => '<span class="ts-player">' + avatar(p) + esc(p.name) + '</span>').join('') + '</div>' + (room ? '<p class="ts-join">Open the buzzer link on your phone and type your name to join.</p>' : '') + '</div>';
 }
 
+/* ======================= P IN THE BOX: the main title screen and the game picker ======================= */
+// screen 'box' = the P in the Box title, 'pick' = the carousel of games, then each game's own title screen
+const PICK_GAMES = [
+  { t: 'trivia', name: 'P3 Trivia', sub: 'The board, the buzzers, the chaos. Jeopardy-style trivia with a map full of traps.', ph: 'Phone buzzers' },
+  { t: 'feud', name: 'Vibe and Feud', sub: 'Survey says\u2026 Guess what everyone said. Teams or every man for himself.', ph: 'Phone buzzers' },
+  { t: 'fib', name: 'The Lying Sluts', sub: 'Lie to your friends. Find the truth.', ph: 'Everyone needs a phone' },
+  { t: 'mind', name: 'Two Idiots One Brain', sub: 'Think alike. Win together.', ph: 'Everyone needs a phone' },
+  { t: 'head', name: 'Time for Head', sub: 'Your phone is your headband. Who are you?', ph: 'Everyone needs a phone' },
+  { t: 'loop', name: 'Uhhhhh.. What?', sub: 'Everybody knows the secret word\u2026 except one of you.', ph: 'Everyone needs a phone' },
+  { t: 'herd', name: 'Udderly Stupid', sub: 'Think like the herd. Or don\u2019t, and get the Pig.', ph: 'Everyone needs a phone' }
+];
+let pickI = 0, boxTimers = [], boxOpened = false, pickSwipe = null;
+const boxScreen = () => { try { return screen === 'box' || screen === 'pick'; } catch (e) { return false; } };
+const pickN = () => PICK_GAMES.length;
+const pickOff = i => { const n = pickN(); let o = ((i - pickI) % n + n) % n; if (o > n / 2) o -= n; return o; };
+function boxSignHtml(t) { return t === 'feud' ? feudSignHtml('md') : XG_TYPES.includes(t) ? xSignHtml(t, 'md') : p3SignHtml('md'); }
+function boxLogoHtml(small) {
+  return '<h1 class="bx-sign' + (small ? ' sm' : '') + '" aria-label="P in the Box"><span class="bx-p">P</span><span class="bx-in">in the</span><span class="bx-bx">Box</span></h1>';
+}
+// the toy: a neon toy box, a crank on the side, and a P on a spring inside
+function boxToyHtml() {
+  return '<div class="bx-toy" aria-hidden="true">' +
+    '<div class="bx-jack"><svg class="bx-spring" viewBox="0 0 60 150" preserveAspectRatio="none"><path d="M30 150 L8 138 L52 124 L8 110 L52 96 L8 82 L52 68 L8 54 L52 40 L8 26 L52 12 L30 0"/></svg>' +
+      '<div class="bx-head"><i class="bx-collar"><b></b><b></b><b></b><b></b><b></b></i><span>P</span></div></div>' +
+    '<div class="bx-lid"><i></i></div>' +
+    '<div class="bx-cube"><div class="bx-front"><i class="bx-star">\u2605</i><i class="bx-dia a"></i><i class="bx-dia b"></i><i class="bx-dia c"></i><i class="bx-dia d"></i></div><div class="bx-side"></div>' +
+      '<div class="bx-crank"><i class="bx-axle"></i><i class="bx-arm"><b></b></i></div></div>' +
+    '<i class="bx-shadow"></i></div>';
+}
+function boxRoomHtml() { return '<div class="bx-room" aria-hidden="true"><i class="bx-glow a"></i><i class="bx-glow b"></i><i class="bx-floor"></i>' + Array.from({ length: 18 }, (_, i) => '<i class="bx-dot" style="--x:' + ((i * 37) % 100) + '%;--y:' + ((i * 53) % 60) + '%;--d:' + (i % 6) * 0.5 + 's"></i>').join('') + '</div>'; }
+function boxHtml(still) {
+  const n = buzzerCount ? buzzerCount() : 0;
+  return '<div class="bx' + (still ? ' still pop ready' : '') + '">' + boxRoomHtml() +
+    '<div class="bx-mid"><p class="bx-pre">Whylo P Presents\u2026</p>' + boxLogoHtml() + boxToyHtml() +
+    '<button class="bx-go" data-act="boxChoose">Choose Game</button>' +
+    '<p class="bx-hint">' + (room ? 'Phones: open the buzzer link and type your name. <b id="bxN">' + n + ' in</b>' : '7 party games. One TV. Your phones.') + '</p></div>' +
+    '<div class="bx-corner"><button class="bx-mini" data-act="toggleSound">Sound: ' + (soundOn ? 'On' : 'Off') + '</button><button class="bx-mini" data-act="toggleMusic">Music: ' + (musicOn ? 'On' : 'Off') + '</button></div></div>';
+}
+function pickHtml() {
+  const cards = PICK_GAMES.map((g, i) => '<div class="pk-card g-' + g.t + '" data-act="pickCard" data-i="' + i + '" role="option" aria-label="' + esc(g.name) + '">' +
+    '<div class="pk-sign">' + boxSignHtml(g.t) + '</div><p class="pk-sub">' + esc(g.sub) + '</p><p class="pk-tag">\ud83d\udcf1 ' + esc(g.ph) + '</p></div>').join('');
+  return '<div class="pk">' + boxRoomHtml() +
+    '<header class="pk-top"><button class="pk-back" data-act="toBox">\u25c0 Back</button>' + boxLogoHtml(true) + '<p class="pk-h">Choose a game</p></header>' +
+    '<div class="pk-car" role="listbox" aria-label="Games">' + cards + '</div>' +
+    '<div class="pk-ctl"><button class="pk-arr" data-act="pickPrev" aria-label="Previous game">\u25c0</button><button class="pk-play" data-act="pickPlay">Play <b class="pk-pn"></b></button><button class="pk-arr" data-act="pickNext" aria-label="Next game">\u25b6</button></div>' +
+    '<div class="pk-dots">' + PICK_GAMES.map((g, i) => '<i data-i="' + i + '"></i>').join('') + '</div></div>';
+}
+// move the carousel without redrawing it, so the cards slide
+function pickSet(i) {
+  pickI = ((i % pickN()) + pickN()) % pickN();
+  const el = $('#title');
+  if (!el) return;
+  el.querySelectorAll('.pk-card').forEach(c => { const o = pickOff(+c.dataset.i); c.style.setProperty('--o', o); c.style.setProperty('--ao', Math.abs(o)); c.classList.toggle('on', o === 0); c.classList.toggle('far', Math.abs(o) >= 3); c.setAttribute('aria-selected', o === 0); });
+  el.querySelectorAll('.pk-dots i').forEach(d => d.classList.toggle('on', +d.dataset.i === pickI));
+  const pn = el.querySelector('.pk-pn'); if (pn) pn.textContent = PICK_GAMES[pickI].name;
+  const pk = el.querySelector('.pk'); if (pk) pk.dataset.t = PICK_GAMES[pickI].t;
+  lastHostPresence = ''; syncHost();
+}
+function boxRender(el) {
+  if (el.dataset.scr === screen && el.firstChild) {
+    const b = $('#bxN'); if (b) b.textContent = buzzerCount() + ' in';
+    el.querySelectorAll('.bx-mini').forEach(m => { m.textContent = m.dataset.act === 'toggleSound' ? 'Sound: ' + (soundOn ? 'On' : 'Off') : 'Music: ' + (musicOn ? 'On' : 'Off'); });
+    return;
+  }
+  el.dataset.scr = screen; el.dataset.drawn = '';
+  if (screen === 'box') {
+    el.innerHTML = boxHtml(boxOpened);
+    if (!boxOpened) boxOpen();
+  } else {
+    el.innerHTML = pickHtml();
+    const pc = el.querySelector('.pk-car');
+    if (pc) {
+      pc.addEventListener('pointerdown', e => { pickSwipe = { x: e.clientX, y: e.clientY }; });
+      pc.addEventListener('pointerup', e => { if (!pickSwipe) return; const dx = e.clientX - pickSwipe.x, dy = e.clientY - pickSwipe.y; pickSwipe = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { pickSwipeAt = Date.now(); if (dx < 0) A.pickNext(); else A.pickPrev(); } });
+    }
+    pickSet(pickI);
+    pickFit(); requestAnimationFrame(pickFit); setTimeout(pickFit, 400);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(pickFit);
+  }
+  bulbify(el);
+}
+// every game's logo is a different size: shrink each one to fit its card
+function pickFit() {
+  document.querySelectorAll('#title .pk-sign').forEach(box => {
+    const k = box.firstElementChild;
+    if (!k) return;
+    k.style.transform = '';
+    const w = Math.max(k.offsetWidth, k.scrollWidth), h = Math.max(k.offsetHeight, k.scrollHeight);
+    if (!w || !h) return;
+    const sc = Math.min(1.15, (box.clientWidth - 10) / w, (box.clientHeight - 6) / h);
+    k.style.transform = 'scale(' + sc.toFixed(3) + ')';
+  });
+}
+window.addEventListener('resize', () => { if (screen === 'pick') pickFit(); });
+let pickSwipeAt = 0;
+// the box opens: the crank turns, it shakes, POP
+function boxOpen() {
+  boxTimers.forEach(clearTimeout); boxTimers = [];
+  const at = (s, fn) => boxTimers.push(setTimeout(fn, reduced ? 0 : s * 1000));
+  const bx = () => document.querySelector('#title .bx');
+  if (!reduced) for (let k = 0; k < 11; k++) at(0.7 + k * 0.12, () => { if (screen !== 'box') return; tone(1400 + (k % 2) * 300, 0.02, { vol: 0.05 }); if (k % 2 === 0) bell(1047 * Math.pow(2, (k % 8) / 12), 0, 0.05); });
+  at(2.05, () => {
+    const b = bx(); if (!b || screen !== 'box') return;
+    boxOpened = true; b.classList.add('pop');
+    SFX.whoosh(); tone(220, 0.5, { to: 880, slide: 0.18, type: 'triangle', vol: 0.18 }); tone(660, 0.35, { to: 330, slide: 0.3, type: 'sine', vol: 0.12, at: 0.18 });
+    setTimeout(() => { SFX.reveal(); flash('gold'); burst(document.querySelector('#title .bx-head'), 70); }, 180);
+  });
+  at(2.6, () => { const b = bx(); if (b) b.classList.add('ready'); });
+}
+A.boxChoose = () => {
+  if (screen !== 'box') return;
+  boxTimers.forEach(clearTimeout); boxTimers = []; boxOpened = true;
+  const t = S.settings.gameType || 'trivia', i = PICK_GAMES.findIndex(g => g.t === t);
+  pickI = i < 0 ? 0 : i;
+  SFX.whoosh(); setScreen('pick');
+};
+A.toBox = () => { SFX.pick(); S.ui.overlay = null; renderOverlay(); setScreen('box'); };
+A.toPick = () => { S.ui.overlay = null; save(); renderOverlay(); const i = PICK_GAMES.findIndex(g => g.t === S.settings.gameType); pickI = i < 0 ? 0 : i; SFX.whoosh(); setScreen('pick'); };
+A.pickPrev = () => { if (screen !== 'pick') return; pickSet(pickI - 1); SFX.click(); };
+A.pickNext = () => { if (screen !== 'pick') return; pickSet(pickI + 1); SFX.click(); };
+A.pickCard = d => {
+  if (screen !== 'pick' || Date.now() - pickSwipeAt < 400) return;
+  const i = +d.i;
+  if (i === pickI) A.pickPlay(); else { pickSet(i); SFX.click(); }
+};
+// open the game: the doors shut with its logo, then open on its own title screen
+A.pickPlay = d => {
+  const t = d && d.t ? (PICK_GAMES.some(g => g.t === d.t) ? d.t : 'trivia') : PICK_GAMES[pickI].t;
+  if (modeBusy) return;
+  const go = () => { S.settings.gameType = t; save(); render(); setScreen('title'); };
+  const dr = $('#modeDoors');
+  if (!dr || reduced) { go(); if (XG_TYPES.includes(t)) xLandSnd(t); else SFX.pick(); return; }
+  modeBusy = true;
+  dr.className = 'mode-doors to-' + t;
+  dr.querySelector('.md-logo').innerHTML = boxSignHtml(t);
+  dr.hidden = false; void dr.offsetWidth;
+  dr.classList.add('shut');
+  if (XG_TYPES.includes(t)) xDoorSnd(t); else { SFX.whoosh(); tone(110, 0.35, { to: 60, slide: 0.3, vol: 0.35, at: 0.38 }); noise(0.25, { ft: 'lowpass', f: 500, vol: 0.18, at: 0.38 }); }
+  setTimeout(() => { go(); if (XG_TYPES.includes(t)) xLandSnd(t); else if (t !== 'feud') { SFX.reveal(); bell(1047, 0.05, 0.12); bell(1568, 0.18, 0.12); } }, 520);
+  setTimeout(() => { dr.classList.remove('shut'); dr.classList.add('open'); if (XG_TYPES.includes(t)) xOpenSnd(t); else SFX.whoosh(); }, 1150);
+  setTimeout(() => { dr.hidden = true; dr.className = 'mode-doors'; modeBusy = false; }, 1750);
+};
+function boxKey(e) {
+  if (mode !== 'host' || !S || S.ui.overlay) return false;
+  const onBtn = e.target && e.target.closest && e.target.closest('button,input,textarea');
+  if (screen === 'box' && (e.key === 'Enter' || e.key === ' ') && !onBtn) { e.preventDefault(); A.boxChoose(); return true; }
+  if (screen === 'pick') {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); A.pickPrev(); return true; }
+    if (e.key === 'ArrowRight') { e.preventDefault(); A.pickNext(); return true; }
+    if ((e.key === 'Enter' || e.key === ' ') && !onBtn) { e.preventDefault(); A.pickPlay(); return true; }
+    if (e.key === 'Escape' || e.key === 'Backspace') { e.preventDefault(); A.toBox(); return true; }
+  }
+  if (screen === 'title' && e.key === 'Escape') { e.preventDefault(); A.toPick(); return true; }
+  return false;
+}
+/* --- the P in the Box theme: neon arcade synths with a music-box sparkle --- */
+const BOX_PROG = [{ r: 45, ch: [69, 72, 76] }, { r: 41, ch: [65, 69, 72] }, { r: 48, ch: [67, 72, 76] }, { r: 43, ch: [67, 71, 74] }];
+function boxStepAt(step, t) {
+  const d = musicGain, bar = Math.floor(step / 16) % 4, s = step % 16, p = BOX_PROG[bar];
+  if (s % 4 === 0) tone(120, 0.14, { t, to: 48, slide: 0.11, type: 'sine', vol: 0.34, attack: 0.002, dest: d });
+  if (s % 4 === 2) tone(mtof(p.r), 0.15, { t, type: 'sawtooth', lp: 650, vol: 0.085, attack: 0.003, dest: d });
+  if (s % 8 === 4) noise(0.12, { t, ft: 'bandpass', f: 1900, vol: 0.055, dest: d });
+  if (s % 2 === 1) noise(0.025, { t, ft: 'highpass', f: 7500, vol: 0.022, dest: d });
+  if (s % 2 === 0) { const arp = [0, 1, 2, 1, 2, 0, 1, 2]; tone(mtof(p.ch[arp[(s / 2) % 8]]), 0.09, { t, type: 'square', lp: 2600, vol: 0.02, attack: 0.002, dest: d }); }
+  const mb = [0, 3, 6, 10].indexOf(s);
+  if (bar % 2 === 1 && mb >= 0) tone(mtof(p.ch[[2, 1, 0, 1][mb]] + 12), 0.55, { t, type: 'sine', vol: 0.034, attack: 0.001, dest: d });
+  if (bar === 3 && s === 14) tone(mtof(p.ch[2] + 12), 0.3, { t, type: 'triangle', vol: 0.03, vib: 6, vibDepth: 3, dest: d });
+}
+
 /* ======================= TIME FOR HEAD on the phone ======================= */
 /* Your phone is your headband: it shows everyone else's card and never yours.
    Counters (questions, guesses, give-ups) live for the whole turn, so a step change on the TV never loses them. */
@@ -11265,6 +11579,14 @@ function xhMine(x, me) {
   const hd = x.hd, n = (hd.c || []).length;
   if (x.ph === 'ready') return { key: XP.k + ':rm' + (XH.out.go ? 1 : 0), html: '<div class="xh-heads">' + (hd.c || []).map((c, i) => '<span class="xh-head"><b>?</b><i>' + (n > 1 ? 'Card ' + (i + 1) + ': ' : '') + esc(c.cat) + '</i></span>').join('') + '</div>' + xpMsg('You\u2019re up!', 'Your phone is your headband. It never shows your card. Ask yes-or-no questions out loud.', '<button class="btn primary big xp-big" data-act="xhGo"' + (XH.out.go ? ' disabled' : '') + '>' + (XH.out.go ? 'Starting\u2026' : 'Start my turn') + '</button>') };
   if (x.ph === 'tend') return { key: XP.k + ':te', html: xpMsg('Time\u2019s up!', (hd.got ? 'You got ' + hd.got + ' this turn. ' : '') + 'You keep ' + (n > 1 ? 'these cards' : 'your card') + ' and what you learned for next turn.') };
+  if (x.irl) return {
+    key: XP.k + ':mine-irl:' + n,
+    html: '<div class="xp-card xh-mine"><h2 class="xp-h">Your turn! ' + xpClockHtml() + '</h2><div class="xh-heads" id="xhHeads"></div>' +
+      '<p class="xp-lead">Ask yes-or-no questions <b>out loud</b>. Think you know? <b>Say it out loud.</b> The others tap <b>Got it!</b></p>' +
+      '<p class="xh-res" id="xhRes" aria-live="polite"></p><button class="btn ghost xh-pass" data-act="xhPass">Give up (\u2212' + HEAD_PASS * (x.m || 1) + ')</button></div>',
+    after: el => xhMineDraw(el, x),
+    update: el => xhMineDraw(el, x)
+  };
   return {
     key: XP.k + ':mine:' + n,
     html: '<div class="xp-card xh-mine"><h2 class="xp-h">Your turn! ' + xpClockHtml() + '</h2><div class="xh-heads" id="xhHeads"></div><div class="xh-q" id="xhQ"></div>' +
@@ -11335,8 +11657,13 @@ function xhTheirs(x, me) {
   const hd = x.hd, cs = hd.c || [], n = cs.length, nm = xpName(hd.pid), q = hd.q;
   const shown = '<div class="xh-show">' + cs.map((c, i) => '<span class="xh-card' + (n > 1 && q && q.ci === i ? ' on' : '') + '"><i>' + (n > 1 ? 'Card ' + (i + 1) + ' \u00b7 ' : '') + esc(c.cat) + '</i><b>' + esc(c.t) + '</b></span>').join('') + '</div>';
   const who = '<p class="xh-who">' + xpAv(hd.pid) + esc(nm) + '\u2019s card' + (n > 1 ? 's' : '') + '</p>';
-  if (x.ph === 'ready') return { key: XP.k + ':tr' + cs.map(c => c.t).join('|'), html: who + shown + xpMsg(esc(nm) + ' is up', '<b>Don\u2019t say it!</b> Answer their questions with the buttons.') };
+  if (x.ph === 'ready') return { key: XP.k + ':tr' + cs.map(c => c.t).join('|'), html: who + shown + xpMsg(esc(nm) + ' is up', '<b>Don\u2019t say it!</b> ' + (x.irl ? 'Answer their questions out loud.' : 'Answer their questions with the buttons.')) };
   if (x.ph === 'tend') return { key: XP.k + ':tt', html: who + shown + xpMsg('Time\u2019s up!', esc(nm) + ' keeps ' + (n > 1 ? 'these' : 'this one') + ' for next turn.') };
+  if (x.irl && x.ph === 'turn') {
+    const ev2 = hd.ev, evx = ev2 && ev2.k === 'got' ? '<p class="xh-ev pos">' + esc(nm) + ' got \u201c' + esc(ev2.t) + '\u201d! New card above.</p>' : ev2 && ev2.k === 'pass' ? '<p class="xh-ev neg">' + esc(nm) + ' gave up on \u201c' + esc(ev2.t) + '\u201d.</p>' : '';
+    const btns = cs.map((c, i) => '<button class="btn primary big xp-big xh-got" data-act="xhOk" data-cid="' + esc(c.id || '') + '">\u2705 ' + esc(nm) + ' got ' + (n > 1 ? 'card ' + (i + 1) : 'it') + '!</button>').join('');
+    return { key: XP.k + ':th-irl:' + cs.map(c => c.id + c.t).join('|') + ':' + (ev2 ? ev2.n : ''), html: who + shown + evx + '<div class="xp-card"><h2 class="xp-h">Answer out loud ' + xpClockHtml() + '</h2><p class="xp-lead">When ' + esc(nm) + ' says the right thing, tap it.</p>' + btns + '<button class="btn xh-no" data-act="xhNo">\u274c Nope</button></div>' };
+  }
   const mine = XH.out.a && q && XH.out.a.n === q.n ? XH.out.a.v : '';
   const ev = hd.ev, ce = hd.ce, voted = ce && XH.out.ce === ce.n;
   const evh = ev && ev.k === 'got' ? '<p class="xh-ev pos">' + esc(nm) + ' got \u201c' + esc(ev.t) + '\u201d! New card above.</p>' : ev && ev.k === 'pass' ? '<p class="xh-ev neg">' + esc(nm) + ' gave up on \u201c' + esc(ev.t) + '\u201d.</p>' : '';
@@ -11359,11 +11686,12 @@ function xhHot(x, me) {
   if (!mine) return { key: XP.k + ':h0', html: xpMsg('Hot Heads!', 'Watch the TV!') };
   const dn = mine.dn;
   const top = dn ? xpMsg('You got it! #' + dn, 'It was <b>\u201c' + esc(x.hev && x.hev.pid === me ? x.hev.t : '') + '\u201d</b>. Now help (or wreck) everyone else.')
+    : x.irl ? '<div class="xp-card xh-mine"><h2 class="xp-h">\ud83d\udd25 Hot Heads! ' + xpClockHtml() + '</h2><div class="xh-heads" id="xhHeads"></div><p class="xp-lead">Ask and guess <b>out loud</b>. The others tap <b>Got it!</b></p><p class="xh-res" id="xhRes" aria-live="polite"></p><button class="btn ghost xh-pass" data-act="xhPass">New card (\u2212' + HEAD_PASS + ')</button></div>'
     : '<div class="xp-card xh-mine"><h2 class="xp-h">\ud83d\udd25 Hot Heads! ' + xpClockHtml() + '</h2><div class="xh-heads" id="xhHeads"></div><div class="xh-q" id="xhQ"></div>' +
       '<div class="xp-add"><input class="input xp-in" id="xhAsk" maxlength="90" autocomplete="off" enterkeyhint="send" placeholder="Your question (optional)"><button class="btn" data-act="xhAsk">Ask</button></div>' +
       '<div class="xp-add"><input class="input xp-in" id="xhGuess" maxlength="40" autocomplete="off" enterkeyhint="go" placeholder="I think I\u2019m\u2026"><button class="btn primary" data-act="xhGuess">Guess</button></div>' +
       '<p class="xh-res" id="xhRes" aria-live="polite"></p><div id="xhL"></div><button class="btn ghost xh-pass" data-act="xhPass">New card (\u2212' + HEAD_PASS + ')</button></div>';
-  return { key: XP.k + ':hot:' + (dn ? 'd' : ''), html: top + '<h3 class="xh-oh">Answer everyone else</h3><div id="xhO"></div>', after: el => { xhBind(el); xhHotDraw(el, x, me); }, update: el => xhHotDraw(el, x, me) };
+  return { key: XP.k + ':hot:' + (dn ? 'd' : '') + (x.irl ? 'p' : ''), html: top + '<h3 class="xh-oh">' + (x.irl ? 'Tap when they get it' : 'Answer everyone else') + '</h3><div id="xhO"></div>', after: el => { xhBind(el); xhHotDraw(el, x, me); }, update: el => xhHotDraw(el, x, me) };
 }
 function xhHotDraw(el, x, me) {
   const hh = x.hh, mine = hh[me];
@@ -11381,11 +11709,16 @@ function xhHotDraw(el, x, me) {
     const am = XH.out.a && typeof XH.out.a === 'object' && !('n' in XH.out.a) ? XH.out.a : {};
     xhSet(O, Object.keys(hh).filter(id => id !== me).map(id => {
       const o = hh[id], q = o.q, my = q && am[id] && am[id].n === q.n ? am[id].v : '';
+      if (x.irl) return '<div class="xh-o' + (o.dn ? ' done' : '') + '"><p class="xh-who">' + xpAv(id) + esc(xpName(id)) + (o.dn ? ' <i>got it! #' + o.dn + '</i>' : '') + '</p><span class="xh-card"><i>' + esc(o.cat) + '</i><b>' + esc(o.t) + '</b></span>' + (o.dn ? '' : '<button class="btn primary xh-got" data-act="xhOkTo" data-to="' + esc(id) + '" data-cid="' + esc(o.cid || '') + '">\u2705 ' + esc(xpName(id)) + ' got it!</button>') + '</div>';
       return '<div class="xh-o' + (o.dn ? ' done' : '') + '"><p class="xh-who">' + xpAv(id) + esc(xpName(id)) + (o.dn ? ' <i>got it! #' + o.dn + '</i>' : '') + '</p><span class="xh-card"><i>' + esc(o.cat) + '</i><b>' + esc(o.t) + '</b></span>' +
         (o.dn ? '' : q ? '<p class="xh-qt sm">' + (q.t ? '\u201c' + esc(q.t) + '\u201d' : 'Question ' + q.n + ' (out loud)') + '</p><div class="xh-ans sm">' + ['y', 'n', 'k'].map(k => '<button class="xh-a a-' + k + (my === k ? ' on' : '') + '" data-act="xhAnsTo" data-to="' + esc(id) + '" data-n="' + q.n + '" data-v="' + k + '">' + HEAD_ANS[k] + '</button>').join('') + '</div>' : '<p class="xp-help">No question yet.</p>') + '</div>';
     }).join(''));
   }
 }
+// in person: tell the TV someone said their card out loud (or didn't)
+A.xhOk = d => { if (!d.cid) return; XH.okn = (XH.okn || 0) + 1; XH.out.ok = { cid: d.cid, n: XH.okn }; xhSend(); SFX.pick(); try { if (navigator.vibrate) navigator.vibrate(30); } catch (e) { /* fine */ } };
+A.xhNo = () => { XH.non = (XH.non || 0) + 1; XH.out.no = { n: XH.non }; xhSend(); SFX.click(); };
+A.xhOkTo = d => { if (!d.cid || !d.to) return; XH.okn = (XH.okn || 0) + 1; XH.out.ok = { to: d.to, cid: d.cid, n: XH.okn }; xhSend(); SFX.pick(); try { if (navigator.vibrate) navigator.vibrate(30); } catch (e) { /* fine */ } };
 A.xhAnsTo = d => {
   if (!HEAD_ANS[d.v] || !d.to) return;
   const am = XH.out.a && typeof XH.out.a === 'object' && !('n' in XH.out.a) ? XH.out.a : {};
@@ -11424,10 +11757,12 @@ function loopPhone(v, x) {
     return { key: ckey + 'd' + ok, html: xlCard(L, me, x, true) + fl + (ok ? xpMsg('Got it!', 'Waiting for everyone else.') : '<button class="btn primary big xp-big" data-act="xlOk">Got it</button>') };
   }
   if (x.ph === 'ans') {
-    if (XL.ak !== XP.k) { XL.ak = XP.k; XL.a = ''; XL.sent = ''; XL.open = 1; }
+    if (XL.ak !== XP.k) { XL.ak = XP.k; XL.a = ''; XL.sent = ''; XL.open = 1; XL.aa = 0; }
     const ak = L.ak, up = L.up, qhead = '<p class="xp-cat">Question ' + (L.qi + 1) + ' of ' + L.nq + ' ' + xpClockHtml() + '</p>';
-    // you're asking: read it out loud
-    if (me === ak && me !== up) return { key: ckey + 'aask', html: '<div class="xl-turn ak"><b>\ud83c\udfa4 YOU\u2019RE ASKING ' + esc(xpName(up)).toUpperCase() + '</b><p>Read this out loud to ' + esc(xpName(up)) + ':</p></div><div class="xp-card">' + qhead + '<h2 class="xp-h xl-q">' + esc(L.q) + '</h2>' + arP(L.q, 'ar-q') + '</div>' + xlCard(L, me, x) };
+    // you're asking: read it out loud (in person you can also tap when they've answered)
+    if (me === ak && me !== up) return { key: ckey + 'aask' + (XL.aa ? 1 : 0), html: '<div class="xl-turn ak"><b>\ud83c\udfa4 YOU\u2019RE ASKING ' + esc(xpName(up)).toUpperCase() + '</b><p>Read this out loud to ' + esc(xpName(up)) + ':</p></div><div class="xp-card">' + qhead + '<h2 class="xp-h xl-q">' + esc(L.q) + '</h2>' + arP(L.q, 'ar-q') + (L.irl ? (XL.aa || done ? '<p class="xp-help">\u2714 Got it. On to the next one.</p>' : '<button class="btn primary big xp-big" data-act="xlAa">\u2714 ' + esc(xpName(up)) + ' answered</button>') : '') + '</div>' + xlCard(L, me, x) };
+    // in person: you're up, say it out loud, then tap Done
+    if (me === up && L.irl) return { key: ckey + 'aup' + (XL.sent ? 1 : 0) + (done ? 1 : 0), html: '<div class="xl-turn up"><b>\ud83d\ude4b YOU\u2019RE UP!</b><p>' + esc(xpName(ak)) + ' is asking you. Answer <b>out loud</b>.</p></div>' + xlCard(L, me, x) + '<div class="xp-card">' + qhead + '<h2 class="xp-h xl-q">' + esc(L.q) + '</h2>' + arP(L.q, 'ar-q') + (XL.sent || done ? '<p class="xp-help">\u2714 Done. Next person\u2019s turn.</p>' : '<button class="btn primary big xp-big" data-act="xlLoud">\u2714 Done, I answered</button>') + '</div>' };
     // somebody else's turn: watch and listen
     if (me !== up) return { key: ckey + 'awatch', html: '<div class="xl-turn"><b>' + esc(xpName(ak)) + ' \u279c ' + esc(xpName(up)) + '</b><p>' + esc(xpName(ak)) + ' is asking ' + esc(xpName(up)) + '. Listen close\u2026</p></div><div class="xp-q">' + qhead + '<p class="xp-qt">' + esc(L.q) + '</p>' + arP(L.q, 'ar-q') + '</div>' + xlCard(L, me, x) };
     const st = XL.sent && !XL.open ? (done ? 'ok' : 'wait') : 'form';
@@ -11473,6 +11808,7 @@ A.xlAns = () => {
   if (!t) { if (e) e.textContent = 'Type an answer first.'; return; }
   XL.a = t; XL.sent = t; XL.open = 0; xlSend({ a: t, d: 1 }); SFX.pick(); try { if (navigator.vibrate) navigator.vibrate(20); } catch (err) { /* fine */ } renderBuzzer();
 };
+A.xlAa = () => { if (XL.aa) return; XL.aa = 1; xlSend({ aa: 1 }); SFX.pick(); renderBuzzer(); };
 A.xlLoud = () => { XL.a = LOOP_LOUD; XL.sent = LOOP_LOUD; XL.open = 0; xlSend({ a: LOOP_LOUD, d: 1 }); SFX.pick(); renderBuzzer(); };
 A.xlEdit = () => { XL.open = 1; XL.a = XL.sent; renderBuzzer(); };
 A.xlVote = d => { XL.v = d.id; const fin = (buzzView().xg || {}).ph === 'vote2'; if (fin) XL.d = 1; xlSend(fin ? { v: d.id, d: 1 } : { v: d.id }); SFX.pick(); try { if (navigator.vibrate) navigator.vibrate(20); } catch (e) { /* fine */ } renderBuzzer(); };
@@ -11782,7 +12118,7 @@ function titleHtml(still) {
   const fe = isFeud(), xt = isX() ? S.settings.gameType : '', sub = xt ? XG_SUB[xt] : fe ? (S.feud.mode === 'teams' ? fSides().map(s => s.name).join(' vs ') : 'Free for all') : String(S.board.title || '').replace(/^\s*p3\s*trivia\s*/i, '').trim();
   return '<div class="ts-inner' + (still ? ' still' : '') + '">' +
     '<p class="ts-presents">Whylo P Presents\u2026</p>' +
-    '<div class="ts-type" role="group" aria-label="Game type">' + [['trivia', 'P3 Trivia'], ['feud', 'Vibe and Feud'], ['fib', 'The Lying Sluts'], ['mind', 'Two Idiots One Brain'], ['head', 'Time for Head'], ['loop', 'Uhhhhh.. What?'], ['herd', 'Udderly Stupid']].map(x => '<button data-act="setGameType" data-t="' + x[0] + '" aria-pressed="' + (S.settings.gameType === x[0]) + '">' + x[1] + '</button>').join('') + '</div>' +
+    '<button class="ts-back" data-act="toPick">\u25c0 All games</button>' +
     (xt ? '<div class="ts-sign xsign ' + xt + '">' + xSignHtml(xt, 'lg') + '</div>' : '<div class="ts-sign' + (fe ? ' vf marquee" data-gap="30" data-inset="10" data-bs="10"' : ' p3"') + '>' + (fe ? feudSignHtml('lg', true) : p3SignHtml('lg')) + '</div>') +
     (sub ? '<p class="ts-sub">' + esc(sub) + '</p>' : '') +
     (fe && S.feud.mode === 'teams' ? '<button class="ts-rename" data-act="fTeamEdit">Rename the teams</button>' : '') +
@@ -11850,11 +12186,13 @@ function renderTitle() {
   if (!el) return;
   if (mode !== 'host' || screen === 'game') { el.hidden = true; el.innerHTML = ''; return; }
   el.hidden = false;
+  if (screen === 'box' || screen === 'pick') { boxRender(el); return; }
   if (screen === 'host') {
-    if (!el.querySelector('.host-stage')) { el.innerHTML = hostHtml(); bulbify(el); hostSequence(); }
+    if (!el.querySelector('.host-stage')) { el.dataset.scr = 'host'; el.innerHTML = hostHtml(); bulbify(el); hostSequence(); }
     return;
   }
   const still = el.dataset.drawn === '1';
+  el.dataset.scr = 'title';
   el.innerHTML = titleHtml(still);
   if (!still && isFeud()) vfSignSounds(1.15);
   el.dataset.drawn = '1';
@@ -11898,7 +12236,7 @@ function start(data) {
   S.players.forEach(p => { prevScores[p.id] = p.score; });
   if (mode === 'buzzer') enterBuzzerView();
   else if (mode === 'remote') enterRemoteView();
-  else { save(); render(); setScreen(data && (data.screen === 'game' || data.screen === 'host') ? 'game' : 'title'); }
+  else { save(); render(); setScreen(data && (data.screen === 'game' || data.screen === 'host') ? 'game' : 'box'); }
   if (!liveStarted) { liveStarted = true; connectLive(); }
 }
 const hot = window.hostApp && window.hostApp.hot;
