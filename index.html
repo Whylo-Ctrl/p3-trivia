@@ -2182,6 +2182,17 @@ button.xh-head.on{opacity:1;box-shadow:0 0 0 3px #2a0a3d,0 5px 0 #2a0a3d,0 0 0 7
 /* in person: the others confirm a guess */
 .xh-got{width:100%;margin-top:8px}
 .xh-no{width:100%;margin-top:8px}
+/* Lightning round */
+.hd-lt{margin:0;font-family:'Titan One',sans-serif;color:#ffe14d;font-size:22px;text-shadow:0 0 14px rgba(255,225,77,.45)}
+.hd-lt b{font-size:34px;font-weight:400}
+.hd-ltnext{margin:6px 0 0;color:var(--xd);font-weight:700;font-size:15px}
+.hd-ready .hd-ltnext{margin:0 0 10px;font-size:18px}
+.hd-ltr{position:relative;padding:10px 8px 12px;border-radius:18px}
+.hd-ltr.champ{background:radial-gradient(circle at 50% 30%,rgba(255,225,77,.22),transparent 70%);box-shadow:0 0 0 2px rgba(255,225,77,.55),0 0 28px rgba(255,225,77,.25)}
+.hd-crown{position:absolute;top:-18px;left:50%;transform:translateX(-50%) rotate(-8deg);font-size:34px;z-index:3;filter:drop-shadow(0 3px 6px rgba(0,0,0,.4))}
+.hd-ltgot{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:2px 0 0;max-width:230px}
+.hd-ltgot span{background:rgba(184,255,46,.14);border:1px solid rgba(184,255,46,.45);color:#e8ffc0;border-radius:999px;padding:2px 9px;font-size:13px;font-weight:700}
+.hd-ltsk{font-size:13px;opacity:.75}
 
 /* ===== Uhhhhh.. What?: a group chat you're not in (navy, iMessage-ish bubbles, read receipts) ===== */
 .loop-logo{position:relative;display:inline-grid;font-size:clamp(44px,6vw,80px);line-height:1;padding:.3em .5em;isolation:isolate}
@@ -3444,6 +3455,7 @@ function normSettings(s) {
     dbUrl: typeof s.dbUrl === 'string' ? s.dbUrl : '',
     roomCode: typeof s.roomCode === 'string' ? s.roomCode.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 12) : '',
     avDone: Array.isArray(s.avDone) ? s.avDone.map(String).slice(0, 20) : [],
+    cln: s.cln && typeof s.cln === 'object' ? { trivia: !!s.cln.trivia, feud: !!s.cln.feud } : {},
     arsub: s.arsub && typeof s.arsub === 'object' ? Object.fromEntries(Object.keys(s.arsub).filter(k => /^[a-z]{2,8}$/.test(k)).slice(0, 12).map(k => [k, !!s.arsub[k]])) : {},
     known: Array.isArray(s.known) ? s.known.filter(k => k && typeof k.name === 'string').slice(-24).map(k => ({ name: String(k.name).slice(0, 20), color: safeColor(k.color), avatar: typeof k.avatar === 'string' && k.avatar.startsWith('data:image/') ? k.avatar : '' })) : [],
     voiceLines: s.voiceLines !== false,
@@ -4035,7 +4047,7 @@ function boardDone() {
   let any = false;
   for (const c of b.categories) for (let ri = 0; ri < b.values.length; ri++) {
     const k = c.clues[ri];
-    if (k && k.q.trim()) { any = true; if (!S.game.used[k.id]) return false; }
+    if (k && k.q.trim()) { any = true; if (!S.game.used[k.id] && !cleanClueHidden(k, c)) return false; }
   }
   return any;
 }
@@ -4429,7 +4441,7 @@ function renderBoard() {
     b.categories.forEach(c => {
       const k = c.clues[ri];
       if (!k) { h += '<div></div>'; return; }
-      const used = !!g.used[k.id], empty = !k.q.trim();
+      const used = !!g.used[k.id] || cleanClueHidden(k, c), empty = !k.q.trim();
       if (ed) {
         h += '<button class="tile tile-edit' + (empty ? ' empty' : '') + (used ? ' was-used' : '') + (!empty && !k.a.trim() ? ' no-answer' : '') + '" data-act="editClue" data-cid="' + k.id + '" aria-label="Edit ' + esc(catName(c)) + ' ' + v + '">' +
           (empty ? '<span class="tv">' + v + '</span><span class="tag">+ add question</span>' : '<span class="prev">' + esc(k.q) + '</span>') + '</button>';
@@ -5853,7 +5865,7 @@ function fBankNext() {
   const used = S.fg.used, gid = String(S.fg.gid || '');
   let seed = 7;
   for (let k = 0; k < gid.length; k++) seed = (Math.imul(seed, 31) + gid.charCodeAt(k)) | 0;
-  const free = FEUD_BANK.map((b, i) => i).filter(i => !used['bank:' + i] && !fInList(i));
+  const free = FEUD_BANK.map((b, i) => i).filter(i => !used['bank:' + i] && !fInList(i) && !(cleanOn('feud') && CLEAN_FEUD_BANK.includes(i)));
   if (!free.length) return null;
   free.sort((a, b) => (Math.imul(seed ^ a, 2654435761) >>> 0) - (Math.imul(seed ^ b, 2654435761) >>> 0));
   const fit = free.find(i => fBankFits(FEUD_BANK[i][1].length));
@@ -5957,7 +5969,7 @@ function sideAv(s, cls) {
 }
 const fPlayable = q => q && q.q.trim() && q.ans.filter(x => x.a.trim()).length >= 2;
 function fNextQ() {
-  const qs = S.feud.questions.filter(fPlayable), used = S.fg.used;
+  const qs = S.feud.questions.filter(q => fPlayable(q) && cleanFeudOk(q)), used = S.fg.used;
   return qs.find(q => !used[q.id] && !q.draft) || fBankNext() || qs.find(q => !used[q.id]) || (qs.length ? qs[Math.floor(Math.random() * qs.length)] : null);
 }
 function fBoardOf(q, reverse) {
@@ -7769,7 +7781,7 @@ function rmPayload() {
     if (f) o.q = { text: f.clue.q, ans: f.clue.a || '', shown: pd.qShown !== false, show: pd.qShown === false, tag: catName(f.cat) + ' \u00b7 ' + f.value };
     if (g.phase === 'board') {
       const b = S.board, used = g.used || {};
-      o.grid = { cats: b.categories.map(c => catName(c).slice(0, 24)), vals: b.values.slice(0, 8), cells: b.categories.map(c => b.values.map((v, ri) => { const k = c.clues[ri]; return k && k.q.trim() && !used[k.id] ? k.id : ''; })) };
+      o.grid = { cats: b.categories.map(c => catName(c).slice(0, 24)), vals: b.values.slice(0, 8), cells: b.categories.map(c => b.values.map((v, ri) => { const k = c.clues[ri]; return k && k.q.trim() && !used[k.id] && !cleanClueHidden(k, c) ? k.id : ''; })) };
     }
   }
   return o;
@@ -8441,6 +8453,596 @@ const HERD_DICT_CLEAN = 'تفاح,تفاحه=apple|فراوله,فريز=strawbe
   'مدرسه=school|شغل=work|العيد=eid|عرس=wedding|' +
   'زحليطه,زحليقه=slide|مراجيح,مرجوحه=swings|شجر,شجره=trees';
 
+/* ======================= UDDERLY STUPID: 200+ more questions and 200+ more about the players ======================= */
+/* [English, Arabic, clean]  clean = 1: in both decks. 0: Extra spicy only */
+const HERD_MORE_G = [
+  ['Name a breakfast cereal.', 'اذكر نوع سيريال للفطور.', 1],
+  ['Name a flavor of ice cream.', 'اذكر نكهة بوظة.', 1],
+  ['Name a fruit that\u2019s red.', 'اذكر فاكهة لونها أحمر.', 1],
+  ['Name a food that\u2019s yellow.', 'اذكر أكلة لونها أصفر.', 1],
+  ['Name a kind of sandwich.', 'اذكر نوع سندويشة.', 1],
+  ['Name a condiment.', 'اذكر صوص بتحطه عالأكل (متل الكاتشب).', 1],
+  ['Name a type of pasta.', 'اذكر نوع معكرونة.', 1],
+  ['Name a soda.', 'اذكر نوع مشروب غازي.', 1],
+  ['Name a candy bar.', 'اذكر لوح شوكولا مشهور.', 1],
+  ['Name something you put on a hot dog.', 'اذكر شي بتحطه عالهوت دوغ.', 1],
+  ['Name a food you eat with your hands.', 'اذكر أكلة بتاكلها بإيدك.', 1],
+  ['Name a crunchy food.', 'اذكر أكلة مقرمشة.', 1],
+  ['Name a breakfast food.', 'اذكر أكلة فطور.', 1],
+  ['Name something you dip in coffee.', 'اذكر شي بتغمّسه بالقهوة.', 1],
+  ['Name a pizza chain.', 'اذكر سلسلة مطاعم بيتزا.', 1],
+  ['Name a vegetable kids hate.', 'اذكر خضرة بيكرهوها الولاد.', 1],
+  ['Name a food you\u2019d find at a cookout.', 'اذكر أكلة بتلاقيها بالشوي (الباربكيو).', 1],
+  ['Name a type of cheese.', 'اذكر نوع جبنة.', 1],
+  ['Name a food you heat up in the microwave.', 'اذكر أكلة بتسخنها بالمايكرويف.', 1],
+  ['Name a snack you get at the movies.', 'اذكر شي بتاكله بالسينما.', 1],
+  ['Name a kind of nut.', 'اذكر نوع مكسرات.', 1],
+  ['Name a spicy food.', 'اذكر أكلة حارة.', 1],
+  ['Name a food that tastes better the next day.', 'اذكر أكلة بتصير أطيب تاني يوم.', 1],
+  ['Name a dessert.', 'اذكر نوع حلو (تحلاية).', 1],
+  ['Name an Arabic food.', 'اذكر أكلة عربية.', 1],
+  ['Name a drink you\u2019d order at Starbucks.', 'اذكر مشروب بتطلبه من ستاربكس.', 1],
+  ['Name something you put in a salad.', 'اذكر شي بتحطه بالسلطة.', 1],
+  ['Name a food that comes in a can.', 'اذكر أكلة بتيجي بعلبة (معلبات).', 1],
+  ['Name a famous fast food burger.', 'اذكر برغر مشهور من مطعم وجبات سريعة.', 1],
+  ['Name a food people eat on Thanksgiving.', 'اذكر أكلة بتنأكل بعيد الشكر.', 1],
+  ['Name a fruit you\u2019d put in a smoothie.', 'اذكر فاكهة بتحطها بالسموذي.', 1],
+  ['Name a chip flavor.', 'اذكر نكهة شيبس.', 1],
+  ['Name a food that smells bad but tastes good.', 'اذكر أكلة ريحتها بشعة بس طعمتها طيبة.', 1],
+  ['Name a type of bread.', 'اذكر نوع خبز.', 1],
+  ['Name something you eat with chopsticks.', 'اذكر أكلة بتنأكل بالعيدان الصينية.', 1],
+  ['Name an animal you\u2019d see at the zoo.', 'اذكر حيوان بتشوفه بحديقة الحيوانات.', 1],
+  ['Name a pet that isn\u2019t a dog or a cat.', 'اذكر حيوان أليف غير الكلب والقطة.', 1],
+  ['Name a slow animal.', 'اذكر حيوان بطيء.', 1],
+  ['Name an animal that can fly.', 'اذكر حيوان بيطير.', 1],
+  ['Name a farm animal.', 'اذكر حيوان من المزرعة.', 1],
+  ['Name an animal with stripes.', 'اذكر حيوان عنده خطوط.', 1],
+  ['Name a dog breed.', 'اذكر سلالة كلاب.', 1],
+  ['Name a scary animal.', 'اذكر حيوان مخيف.', 1],
+  ['Name an animal that lives in the ocean.', 'اذكر حيوان عايش بالبحر.', 1],
+  ['Name a bug.', 'اذكر حشرة.', 1],
+  ['Name an animal from Australia.', 'اذكر حيوان من أستراليا.', 1],
+  ['Name a bird.', 'اذكر نوع طير.', 1],
+  ['Name a famous cat.', 'اذكر قطة مشهورة.', 1],
+  ['Name a U.S. state.', 'اذكر ولاية أمريكية.', 1],
+  ['Name a country in Europe.', 'اذكر دولة بأوروبا.', 1],
+  ['Name a city people go to for a wild weekend.', 'اذكر مدينة بيروحوا عليها الناس كرمال السهر.', 1],
+  ['Name a vacation spot.', 'اذكر مكان بتروح عليه بالإجازة.', 1],
+  ['Name an Arab country.', 'اذكر دولة عربية.', 1],
+  ['Name a theme park.', 'اذكر مدينة ملاهي.', 1],
+  ['Name a store at the mall.', 'اذكر محل بالمول.', 1],
+  ['Name a grocery store.', 'اذكر سوبرماركت.', 1],
+  ['Name a place where you always wait in line.', 'اذكر مكان دايماً لازم تستنى فيه بالدور.', 1],
+  ['Name a famous landmark.', 'اذكر معلم سياحي مشهور.', 1],
+  ['Name a place that\u2019s always cold.', 'اذكر مكان دايماً برد.', 1],
+  ['Name a room in a house.', 'اذكر غرفة بالبيت.', 1],
+  ['Name a place where you take your shoes off.', 'اذكر مكان بتشلح فيه صبّاطك.', 1],
+  ['Name a place you shouldn\u2019t be on your phone.', 'اذكر مكان ما لازم تكون فيه عالتلفون.', 1],
+  ['Name a place you see a lot of old people.', 'اذكر مكان بتشوف فيه كتير ختيارية.', 1],
+  ['Name a superhero.', 'اذكر بطل خارق.', 1],
+  ['Name a Disney movie.', 'اذكر فيلم ديزني.', 1],
+  ['Name a cartoon character.', 'اذكر شخصية كرتون.', 1],
+  ['Name a video game character.', 'اذكر شخصية من لعبة فيديو.', 1],
+  ['Name a famous singer.', 'اذكر مغني مشهور.', 1],
+  ['Name a social media app.', 'اذكر تطبيق سوشال ميديا.', 1],
+  ['Name a TV show everyone has seen.', 'اذكر مسلسل الكل شافه.', 1],
+  ['Name a Marvel character.', 'اذكر شخصية من مارفل.', 1],
+  ['Name a famous athlete.', 'اذكر رياضي مشهور.', 1],
+  ['Name a reality TV show.', 'اذكر برنامج تلفزيون واقع.', 1],
+  ['Name a streaming service.', 'اذكر منصة بث (متل نتفليكس).', 1],
+  ['Name a horror movie villain.', 'اذكر شرير من أفلام الرعب.', 1],
+  ['Name a Pokémon.', 'اذكر بوكيمون.', 1],
+  ['Name a famous YouTuber.', 'اذكر يوتيوبر مشهور.', 1],
+  ['Name a car brand.', 'اذكر ماركة سيارات.', 1],
+  ['Name a phone brand.', 'اذكر ماركة تلفونات.', 1],
+  ['Name a shoe brand.', 'اذكر ماركة أحذية.', 1],
+  ['Name a clothing brand.', 'اذكر ماركة ملابس.', 1],
+  ['Name a board game.', 'اذكر لعبة طاولة (بورد غيم).', 1],
+  ['Name a card game.', 'اذكر لعبة ورق (شدّة).', 1],
+  ['Name a sport played with a ball.', 'اذكر رياضة بتنلعب بطابة.', 1],
+  ['Name an Olympic sport.', 'اذكر رياضة أولمبية.', 1],
+  ['Name a famous Arab singer.', 'اذكر مغني عربي مشهور.', 1],
+  ['Name a song everyone knows the words to.', 'اذكر أغنية الكل بيعرف كلماتها.', 1],
+  ['Name a famous wizard from a movie or book.', 'اذكر ساحر مشهور من فيلم أو قصة.', 1],
+  ['Name a Star Wars character.', 'اذكر شخصية من حرب النجوم.', 1],
+  ['Name a Simpsons character.', 'اذكر شخصية من عائلة سيمبسون.', 1],
+  ['Name a movie that makes people cry.', 'اذكر فيلم بيبكّي.', 1],
+  ['Name an app everyone has on their phone.', 'اذكر تطبيق موجود على تلفون الكل.', 1],
+  ['Name a fast food mascot.', 'اذكر شخصية إعلانات لمطعم وجبات سريعة.', 1],
+  ['Name a video game console.', 'اذكر جهاز ألعاب.', 1],
+  ['Name a famous duo.', 'اذكر ثنائي مشهور.', 1],
+  ['Name a holiday.', 'اذكر عيد أو مناسبة.', 1],
+  ['Name something you bring to the beach.', 'اذكر شي بتاخده معك عالبحر.', 1],
+  ['Name something you\u2019d find in a purse.', 'اذكر شي بتلاقيه بشنطة إيد البنات.', 1],
+  ['Name something in a car\u2019s glove box.', 'اذكر شي بتلاقيه بدرج السيارة اللي قدّام.', 1],
+  ['Name something you do every morning.', 'اذكر شي بتعمله كل يوم الصبح.', 1],
+  ['Name something you lose all the time.', 'اذكر شي دايماً بتضيّعه.', 1],
+  ['Name a household chore.', 'اذكر شغلة من شغل البيت.', 1],
+  ['Name something in a first aid kit.', 'اذكر شي بعدّة الإسعافات الأولية.', 1],
+  ['Name something that\u2019s always dirty.', 'اذكر شي دايماً وسخ.', 1],
+  ['Name something you plug in.', 'اذكر شي بتشبكه عالكهربا.', 1],
+  ['Name something with buttons.', 'اذكر شي فيه أزرار.', 1],
+  ['Name something with wheels.', 'اذكر شي إلو دواليب.', 1],
+  ['Name something with a screen.', 'اذكر شي فيه شاشة.', 1],
+  ['Name something round.', 'اذكر شي مدوّر.', 1],
+  ['Name something green.', 'اذكر شي لونه أخضر.', 1],
+  ['Name something hot.', 'اذكر شي سخن.', 1],
+  ['Name something cold.', 'اذكر شي بارد.', 1],
+  ['Name something soft.', 'اذكر شي طري.', 1],
+  ['Name something loud.', 'اذكر شي صوته عالي.', 1],
+  ['Name something that smells good.', 'اذكر شي ريحته حلوة.', 1],
+  ['Name something that smells bad.', 'اذكر شي ريحته بشعة.', 1],
+  ['Name something people collect.', 'اذكر شي بيجمّعوه الناس.', 1],
+  ['Name something you find under the couch.', 'اذكر شي بتلاقيه تحت الكنباية.', 1],
+  ['Name something in a school backpack.', 'اذكر شي بالشنطة المدرسية.', 1],
+  ['Name something you take on a plane.', 'اذكر شي بتاخده معك عالطيارة.', 1],
+  ['Name something you need for a party.', 'اذكر شي بتحتاجه للحفلة.', 1],
+  ['Name something you do when you\u2019re bored.', 'اذكر شي بتعمله لما تزهق.', 1],
+  ['Name something that wakes you up at night.', 'اذكر شي بيفيّقك بالليل.', 1],
+  ['Name something you do before bed.', 'اذكر شي بتعمله قبل ما تنام.', 1],
+  ['Name something people are scared of.', 'اذكر شي بيخافوا منه الناس.', 1],
+  ['Name something you\u2019d hate to step on.', 'اذكر شي بتكره تدعس عليه.', 1],
+  ['Name a job every kid wants to have.', 'اذكر شغلة كل ولد بدّه يشتغلها لما يكبر.', 1],
+  ['Name something people do at a wedding.', 'اذكر شي بيعملوه الناس بالعرس.', 1],
+  ['Name something you buy at a gas station.', 'اذكر شي بتشتريه من الكازية.', 1],
+  ['Name something you\u2019d find in a classroom.', 'اذكر شي بتلاقيه بالصف.', 1],
+  ['Name a school subject.', 'اذكر مادة بالمدرسة.', 1],
+  ['Name a job that pays a lot.', 'اذكر شغلة معاشها عالي.', 1],
+  ['Name a job nobody wants.', 'اذكر شغلة ما حدا بدّه ياها.', 1],
+  ['Name something people do on New Year\u2019s Eve.', 'اذكر شي بيعملوه الناس ليلة راس السنة.', 1],
+  ['Name something at a birthday party.', 'اذكر شي بتلاقيه بعيد ميلاد.', 1],
+  ['Name something you put on a Christmas tree.', 'اذكر شي بتحطه على شجرة الميلاد.', 1],
+  ['Name something you do on your phone in the bathroom.', 'اذكر شي بتعمله عالتلفون وإنت بالحمّام.', 1],
+  ['Name something people do at the gym.', 'اذكر شي بيعملوه الناس بالجيم.', 1],
+  ['Name a color.', 'اذكر لون.', 1],
+  ['Name a number between 1 and 10.', 'اذكر رقم بين 1 و 10.', 1],
+  ['Name the worst day of the week.', 'اذكر أسوأ يوم بالأسبوع.', 1],
+  ['Name the best season of the year.', 'اذكر أحلى فصل بالسنة.', 1],
+  ['Name a shape.', 'اذكر شكل هندسي.', 1],
+  ['Name a musical instrument.', 'اذكر آلة موسيقية.', 1],
+  ['Name something you see at a hospital.', 'اذكر شي بتشوفه بالمستشفى.', 1],
+  ['Name something you see on the side of the road.', 'اذكر شي بتشوفه عطرف الطريق.', 1],
+  ['Name something that runs out way too fast.', 'اذكر شي بيخلص بسرعة كتير.', 1],
+  ['Name something you always forget.', 'اذكر شي دايماً بتنساه.', 1],
+  ['Name something you have to charge.', 'اذكر شي لازم تشحنه.', 1],
+  ['Name something in a toolbox.', 'اذكر شي بتلاقيه بصندوق العدّة.', 1],
+  ['Name something you wear on your head.', 'اذكر شي بتلبسه على راسك.', 1],
+  ['Name something you wear in the winter.', 'اذكر شي بتلبسه بالشتي.', 1],
+  ['Name something that breaks easily.', 'اذكر شي بينكسر بسهولة.', 1],
+  ['Name something you find in a hotel room.', 'اذكر شي بتلاقيه بغرفة الفندق.', 1],
+  ['Name something you hear at a sports game.', 'اذكر شي بتسمعه بالملعب.', 1],
+  ['Name something really expensive.', 'اذكر شي غالي كتير.', 1],
+  ['Name something that\u2019s free.', 'اذكر شي ببلاش.', 1],
+  ['Name something people lie about.', 'اذكر شي بيكذبوا فيه الناس.', 1],
+  ['Name something you do on a road trip.', 'اذكر شي بتعمله برحلة بالسيارة.', 1],
+  ['Name something you\u2019re not supposed to do in a library.', 'اذكر شي ممنوع تعمله بالمكتبة.', 1],
+  ['Name a word you say when you\u2019re surprised.', 'اذكر كلمة بتقولها لما تنصدم.', 1],
+  ['Name a nickname for a grandma.', 'اذكر لقب بتنادي فيه جدتك.', 1],
+  ['Name a famous Steve.', 'اذكر واحد مشهور اسمه ستيف.', 1],
+  ['Name a famous Michael.', 'اذكر واحد مشهور اسمه مايكل.', 1],
+  ['Name something purple.', 'اذكر شي لونه بنفسجي.', 1],
+  ['Name something you can\u2019t live without.', 'اذكر شي ما فيك تعيش بلاه.', 1],
+  ['Name something in a haunted house.', 'اذكر شي بتلاقيه ببيت مسكون.', 1],
+  ['Name something people do on vacation.', 'اذكر شي بيعملوه الناس بالإجازة.', 1],
+  ['Name a Halloween costume.', 'اذكر زي (كوستيوم) للهالوين.', 1],
+  ['Name something a magician pulls out of a hat.', 'اذكر شي بيطلّعه الساحر من القبعة.', 1],
+  ['Name something in space.', 'اذكر شي بالفضاء.', 1],
+  ['Name a planet.', 'اذكر كوكب.', 1],
+  ['Name a dinosaur.', 'اذكر ديناصور.', 1],
+  ['Name a famous inventor.', 'اذكر مخترع مشهور.', 1],
+  ['Name a famous king or queen.', 'اذكر ملك أو ملكة مشهورين.', 1],
+  ['Name a famous painter.', 'اذكر رسّام مشهور.', 1],
+  ['Name something you yell at a referee.', 'اذكر شي بتصرّخه عالحكم.', 1],
+  ['Name something you do when the power goes out.', 'اذكر شي بتعمله لما تنقطع الكهربا.', 1],
+  ['Name something at the bottom of the ocean.', 'اذكر شي بتلاقيه بقاع البحر.', 1],
+  ['Name something you do at a sleepover.', 'اذكر شي بتعمله لما تنام عند رفقاتك.', 1],
+  ['Name a word that rhymes with \u201ccat.\u201d', 'اذكر كلمة إنكليزية بتتقفّى مع cat.', 1],
+  ['Name something you do at a red light.', 'اذكر شي بتعمله وإنت واقف عالإشارة الحمرا.', 1],
+  ['Name a famous chef.', 'اذكر شيف مشهور.', 1],
+  ['Name a kitchen appliance.', 'اذكر جهاز بالمطبخ.', 1],
+  ['Name a fruit that\u2019s hard to peel.', 'اذكر فاكهة صعب تقشّرها.', 1],
+  ['Name a reason to break up with someone.', 'اذكر سبب لتتركوا بعض.', 1],
+  ['Name a red flag on a first date.', 'اذكر ريد فلاغ (علامة خطر) بأول موعد.', 1],
+  ['Name a celebrity everyone has a crush on.', 'اذكر مشهور الكل معجب فيه.', 1],
+  ['Name a famous party song.', 'اذكر أغنية مشهورة للحفلات.', 1],
+  ['Name something you\u2019d never say on a first date.', 'اذكر شي ما بتقوله أبداً بأول موعد.', 1],
+  ['Name something that ruins a party.', 'اذكر شي بيخرب الحفلة.', 1],
+  ['Name something people do when they\u2019re drunk.', 'اذكر شي بيعملوه الناس لما يسكروا.', 0],
+  ['Name a drinking game.', 'اذكر لعبة شرب.', 0],
+  ['Name a cheap beer.', 'اذكر نوع بيرة رخيصة.', 0],
+  ['Name a food you crave when you\u2019re hungover.', 'اذكر أكلة بتشتهيها وإنت مخمور تاني يوم.', 0],
+  ['Name a place couples sneak off to at a party.', 'اذكر مكان بيهربوا عليه الكابلز بالحفلة.', 0],
+  ['Name something you\u2019d find in a club bathroom.', 'اذكر شي بتلاقيه بحمام الكلوب.', 0],
+  ['Name something you\u2019d text your ex at 2 AM.', 'اذكر شي بتبعته لإكسك الساعة 2 الفجر.', 0],
+  ['Name a sexy job.', 'اذكر شغلة سكسي.', 0],
+  ['Name a body part people love to show off.', 'اذكر جزء من الجسم بيحبوا الناس يفرجوه.', 0],
+  ['Name something you wake up next to after a wild night.', 'اذكر شي بتفيق جنبه بعد سهرة مجنونة.', 0],
+  ['Name a way to say someone is hot.', 'اذكر طريقة تقول فيها إنو حدا حلو كتير.', 0],
+  ['Name a hard liquor.', 'اذكر نوع مشروب كحولي قوي.', 0],
+  ['Name something people do in Vegas.', 'اذكر شي بيعملوه الناس بفيغاس.', 0],
+  ['Name another word for drunk.', 'اذكر كلمة تانية يعني سكران.', 0]
+];
+const HERD_MORE_P = [
+  ['Who here is the best cook?', 'مين هون أشطر واحد بالطبخ؟', 1],
+  ['Who here is the funniest?', 'مين هون أهضم واحد؟', 1],
+  ['Who here is the most dramatic?', 'مين هون أكتر واحد دراما؟', 1],
+  ['Who here spends the most money?', 'مين هون بيصرف مصاري أكتر شي؟', 1],
+  ['Who here is the cheapest?', 'مين هون أبخل واحد؟', 1],
+  ['Who here would be the worst roommate?', 'مين هون أسوأ واحد تسكن معه؟', 1],
+  ['Who here is always on their phone?', 'مين هون دايماً على تلفونه؟', 1],
+  ['Who here sleeps the most?', 'مين هون بينام أكتر شي؟', 1],
+  ['Who here is the best driver?', 'مين هون أحسن سوّاق؟', 1],
+  ['Who here is the worst driver?', 'مين هون أسوأ سوّاق؟', 1],
+  ['Who here would survive a zombie apocalypse?', 'مين هون بيعيش إذا صار يوم الزومبي؟', 1],
+  ['Who here cries first at a sad movie?', 'مين هون أول واحد بيبكي بفيلم حزين؟', 1],
+  ['Who here gives the best advice?', 'مين هون بيعطي أحسن نصايح؟', 1],
+  ['Who here is most likely to become famous?', 'مين هون أقرب واحد يصير مشهور؟', 1],
+  ['Who here is most likely to become a millionaire?', 'مين هون أقرب واحد يصير مليونير؟', 1],
+  ['Who here would be the best parent?', 'مين هون رح يكون أحسن أب أو أم؟', 1],
+  ['Who here is the pickiest eater?', 'مين هون أكتر واحد بيتشرّط بالأكل؟', 1],
+  ['Who here can eat the most?', 'مين هون بياكل أكتر شي؟', 1],
+  ['Who here is the best dancer?', 'مين هون أحسن واحد بالرقص؟', 1],
+  ['Who here is the worst singer?', 'مين هون صوته أسوأ شي بالغنا؟', 1],
+  ['Who here is the biggest gamer?', 'مين هون أكتر واحد مدمن ألعاب؟', 1],
+  ['Who here is the most competitive?', 'مين هون أكتر واحد بيحب المنافسة؟', 1],
+  ['Who here is the sorest loser?', 'مين هون أكتر واحد بيزعل لما يخسر؟', 1],
+  ['Who here would get lost in their own city?', 'مين هون بيضيع بمدينته؟', 1],
+  ['Who here takes the most selfies?', 'مين هون بياخد سيلفي أكتر شي؟', 1],
+  ['Who here would win a game show?', 'مين هون بيربح ببرنامج مسابقات؟', 1],
+  ['Who here is most likely to own ten cats?', 'مين هون أقرب واحد يربّي عشر قطط؟', 1],
+  ['Who here is best at keeping secrets?', 'مين هون أحسن واحد بيحفظ السر؟', 1],
+  ['Who here is worst at keeping secrets?', 'مين هون أسوأ واحد بيحفظ السر؟', 1],
+  ['Who here would be the best teacher?', 'مين هون رح يكون أحسن أستاذ؟', 1],
+  ['Who here laughs at their own jokes?', 'مين هون بيضحك على نكتته؟', 1],
+  ['Who here has the best style?', 'مين هون لبسه أحلى شي؟', 1],
+  ['Who here has the worst style?', 'مين هون لبسه أسوأ شي؟', 1],
+  ['Who here is the laziest?', 'مين هون أكسل واحد؟', 1],
+  ['Who here would forget their own birthday?', 'مين هون بينسى عيد ميلاده؟', 1],
+  ['Who here is most likely to go viral?', 'مين هون أقرب واحد يصير ترند؟', 1],
+  ['Who here is best at video games?', 'مين هون أشطر واحد بألعاب الفيديو؟', 1],
+  ['Who here is worst at video games?', 'مين هون أسوأ واحد بألعاب الفيديو؟', 1],
+  ['Who here would win a hot dog eating contest?', 'مين هون بيربح مسابقة أكل الهوت دوغ؟', 1],
+  ['Who here is the biggest baby when they\u2019re sick?', 'مين هون أكتر واحد بيتدلّع لما يمرض؟', 1],
+  ['Who here would make the best president?', 'مين هون رح يكون أحسن رئيس؟', 1],
+  ['Who here would make the worst president?', 'مين هون رح يكون أسوأ رئيس؟', 1],
+  ['Who here is most likely to fall asleep at a party?', 'مين هون أقرب واحد ينام بالحفلة؟', 1],
+  ['Who here is the best liar?', 'مين هون أشطر واحد بالكذب؟', 1],
+  ['Who here is the worst liar?', 'مين هون أسوأ واحد بالكذب؟', 1],
+  ['Who here has the loudest laugh?', 'مين هون ضحكته أعلى شي؟', 1],
+  ['Who here would quit their job first?', 'مين هون أول واحد بيترك شغله؟', 1],
+  ['Who here would be late to their own wedding?', 'مين هون بيتأخر على عرسه؟', 1],
+  ['Who here would crush a job interview?', 'مين هون بيكسّر بمقابلة الشغل؟', 1],
+  ['Who here would win Survivor?', 'مين هون بيربح ببرنامج سرفايفر؟', 1],
+  ['Who here overthinks everything?', 'مين هون أكتر واحد بيفكر زيادة عن اللزوم؟', 1],
+  ['Who here has the most chaotic phone?', 'مين هون تلفونه فوضى أكتر شي؟', 1],
+  ['Who here would get kicked out of a museum?', 'مين هون بينطرد من المتحف؟', 1],
+  ['Who here would make the best detective?', 'مين هون رح يكون أحسن محقق؟', 1],
+  ['Who here would be the worst babysitter?', 'مين هون أسوأ واحد ينتبه عالولاد؟', 1],
+  ['Who here talks to strangers the most?', 'مين هون أكتر واحد بيحكي مع ناس ما بيعرفهم؟', 1],
+  ['Who here would blow up on TikTok?', 'مين هون بيشتهر عالتيك توك؟', 1],
+  ['Who here would last the longest without their phone?', 'مين هون بيصمد أطول مدة بلا تلفون؟', 1],
+  ['Who here is the most organized?', 'مين هون أكتر واحد مرتّب ومنظّم؟', 1],
+  ['Who here is the messiest?', 'مين هون أكتر واحد فوضوي؟', 1],
+  ['Who here would win a staring contest?', 'مين هون بيربح مسابقة التحديق؟', 1],
+  ['Who here would try a weird food first?', 'مين هون أول واحد بيجرّب أكلة غريبة؟', 1],
+  ['Who here would be the best superhero?', 'مين هون رح يكون أحسن بطل خارق؟', 1],
+  ['Who here would be a supervillain?', 'مين هون رح يكون شرير خارق؟', 1],
+  ['Who here would win the lottery and lose it all?', 'مين هون بيربح اللوتو وبيخسر كل شي؟', 1],
+  ['Who here would survive the longest in the wild?', 'مين هون بيصمد أطول مدة بالبرية؟', 1],
+  ['Who here has the best laugh?', 'مين هون ضحكته أحلى شي؟', 1],
+  ['Who here would be the best stand-up comedian?', 'مين هون رح يكون أحسن كوميدي ستاند أب؟', 1],
+  ['Who here gets hangry the most?', 'مين هون بيعصّب أكتر شي لما يجوع؟', 1],
+  ['Who here would get scammed first?', 'مين هون أول واحد بينضحك عليه؟', 1],
+  ['Who here is the biggest know-it-all?', 'مين هون أكتر واحد بيعمل حاله بيعرف كل شي؟', 1],
+  ['Who here takes the longest shower?', 'مين هون بيطوّل أكتر شي بالدوش؟', 1],
+  ['Who here would win at hide and seek?', 'مين هون أشطر واحد بالغميضة؟', 1],
+  ['Who here gives the best gifts?', 'مين هون بيجيب أحلى هدايا؟', 1],
+  ['Who here would cry at a commercial?', 'مين هون بيبكي على دعاية؟', 1],
+  ['Who here would be the worst at camping?', 'مين هون أسوأ واحد بالتخييم؟', 1],
+  ['Who here would get lost in IKEA?', 'مين هون بيضيع بإيكيا؟', 1],
+  ['Who here is most likely to start a business?', 'مين هون أقرب واحد يفتح مشروع؟', 1],
+  ['Who here is most likely to end up on the news?', 'مين هون أقرب واحد يطلع عالأخبار؟', 1],
+  ['Who here has the worst sleep schedule?', 'مين هون نومه أخرب شي؟', 1],
+  ['Who here is most likely to become a streamer?', 'مين هون أقرب واحد يصير ستريمر؟', 1],
+  ['Who here would eat food off the floor?', 'مين هون بياكل أكل وقع عالأرض؟', 1],
+  ['Who here would win at trivia?', 'مين هون بيربح بأسئلة المعلومات العامة؟', 1],
+  ['Who here is the most stubborn?', 'مين هون أعند واحد؟', 1],
+  ['Who here is the nicest?', 'مين هون ألطف واحد؟', 1],
+  ['Who here is the most extra?', 'مين هون أكتر واحد بيبالغ بكل شي؟', 1],
+  ['Who here would win a rap battle?', 'مين هون بيربح معركة راب؟', 1],
+  ['Who here is most likely to sing in public?', 'مين هون أقرب واحد يغني قدّام الناس؟', 1],
+  ['Who here would be the best at poker?', 'مين هون أشطر واحد بالبوكر؟', 1],
+  ['Who here would forget where they parked?', 'مين هون بينسى وين صفّ سيارته؟', 1],
+  ['Who here gets voted off a reality show first?', 'مين هون أول واحد بيطلع من برنامج الواقع؟', 1],
+  ['Who here is the biggest foodie?', 'مين هون أكتر واحد بيحب الأكل؟', 1],
+  ['Who here would be the best wrestler?', 'مين هون رح يكون أحسن مصارع؟', 1],
+  ['Who here buys useless stuff at 3 AM?', 'مين هون بيشتري أغراض ما إلها لزمة الساعة 3 الفجر؟', 1],
+  ['Who here gets scared the easiest?', 'مين هون بيخاف أسرع واحد؟', 1],
+  ['Who here would survive a horror movie?', 'مين هون بيعيش لآخر فيلم الرعب؟', 1],
+  ['Who here is the best at Mario Kart?', 'مين هون أشطر واحد بماريو كارت؟', 1],
+  ['Who here would be the best tour guide?', 'مين هون رح يكون أحسن دليل سياحي؟', 1],
+  ['Who here would be the worst waiter?', 'مين هون رح يكون أسوأ جرسون؟', 1],
+  ['Who here would cry if they won?', 'مين هون بيبكي إذا ربح؟', 1],
+  ['Who here roasts people the hardest?', 'مين هون أقوى واحد بالتنكيت عالناس؟', 1],
+  ['Who here has a secret talent?', 'مين هون عنده موهبة سرية؟', 1],
+  ['Who here is the worst with directions?', 'مين هون أسوأ واحد بيعرف الطرقات؟', 1],
+  ['Who here breaks the rules first?', 'مين هون أول واحد بيكسر القوانين؟', 1],
+  ['Who here would be the best boss?', 'مين هون رح يكون أحسن مدير؟', 1],
+  ['Who here would win a cooking show?', 'مين هون بيربح ببرنامج طبخ؟', 1],
+  ['Who here is the biggest troll online?', 'مين هون أكبر ترول عالنت؟', 1],
+  ['Who here has the most screen time?', 'مين هون عنده أطول وقت عالشاشة؟', 1],
+  ['Who here could live on fast food only?', 'مين هون فيه يعيش عالوجبات السريعة بس؟', 1],
+  ['Who here would own a pet snake?', 'مين هون بيربّي أفعى؟', 1],
+  ['Who here wins at Monopoly?', 'مين هون بيربح بالمونوبولي؟', 1],
+  ['Who here can\u2019t keep a plant alive?', 'مين هون ما بيعرف يخلّي نبتة عايشة؟', 1],
+  ['Who here would fight a referee?', 'مين هون بيتخانق مع الحكم؟', 1],
+  ['Who here gives the best nicknames?', 'مين هون أشطر واحد بيعطي ألقاب؟', 1],
+  ['Who here gets the most texts?', 'مين هون بتجيه رسايل أكتر شي؟', 1],
+  ['Who here is the biggest morning person?', 'مين هون أكتر واحد بيحب يفيق بكّير؟', 1],
+  ['Who here is the biggest night owl?', 'مين هون أكتر واحد سهران دايماً؟', 1],
+  ['Who here will get married first?', 'مين هون أول واحد بيتجوّز؟', 1],
+  ['Who here would go on a dating show?', 'مين هون بيطلع ببرنامج مواعدة؟', 1],
+  ['Who here is the biggest party animal?', 'مين هون أكتر واحد بيحب السهر والحفلات؟', 1],
+  ['Who here would get a tattoo of their partner\u2019s name?', 'مين هون بيدقّ تاتو باسم حبيبه؟', 1],
+  ['Who here would slide into a celebrity\u2019s DMs?', 'مين هون بيبعت رسالة لمشهور عالإنستا؟', 1],
+  ['Who here has the most exes?', 'مين هون عنده أكتر إكسات؟', 0],
+  ['Who here gets the drunkest at a wedding?', 'مين هون بيسكر أكتر شي بالعرس؟', 0],
+  ['Who here would hook up with a celebrity?', 'مين هون ممكن يطلع مع مشهور؟', 0],
+  ['Who here has the worst taste in partners?', 'مين هون ذوقه بالحبايب أسوأ شي؟', 0],
+  ['Who here gets divorced first?', 'مين هون أول واحد بيتطلّق؟', 0],
+  ['Who here is the biggest flirt?', 'مين هون أكتر واحد بيغازل؟', 0],
+  ['Who here would text their ex tonight?', 'مين هون بيبعت لإكسه الليلة؟', 0],
+  ['Who here is the worst drunk?', 'مين هون أسوأ واحد لما يسكر؟', 0],
+  ['Who here has the most embarrassing search history?', 'مين هون سجل البحث عنده محرج أكتر شي؟', 0],
+  ['What would {n} order at McDonald\u2019s?', 'شو بيطلب {n} من ماكدونالدز؟', 1],
+  ['What\u2019s {n}\u2019s favorite food?', 'شو أكلة {n} المفضلة؟', 1],
+  ['What would {n} name their dog?', 'شو بيسمّي {n} كلبه؟', 1],
+  ['What\u2019s {n}\u2019s dream car?', 'شو سيارة أحلام {n}؟', 1],
+  ['Where would {n} go on vacation?', 'وين بيروح {n} بالإجازة؟', 1],
+  ['What\u2019s {n}\u2019s karaoke song?', 'شو الأغنية اللي بيغنّيها {n} بالكاريوكي؟', 1],
+  ['What would {n} be famous for?', 'بشو بيشتهر {n}؟', 1],
+  ['What\u2019s {n} most scared of?', 'شو أكتر شي بيخاف منه {n}؟', 1],
+  ['What\u2019s {n}\u2019s favorite video game?', 'شو لعبة {n} المفضلة؟', 1],
+  ['What would {n} do with a million dollars?', 'شو بيعمل {n} بمليون دولار؟', 1],
+  ['What app does {n} use the most?', 'شو التطبيق اللي بيستعمله {n} أكتر شي؟', 1],
+  ['What animal is {n} most like?', '{n} بيشبه أي حيوان؟', 1],
+  ['What job would {n} be best at?', 'بأي شغلة {n} رح يكون شاطر؟', 1],
+  ['What job would {n} be worst at?', 'بأي شغلة {n} رح يكون فاشل؟', 1],
+  ['What would {n} bring to a potluck?', 'شو بيجيب {n} معه عالعزيمة إذا كل واحد جاب أكلة؟', 1],
+  ['What would {n}\u2019s superpower be?', 'شو رح تكون قوة {n} الخارقة؟', 1],
+  ['What\u2019s {n}\u2019s favorite drink?', 'شو مشروب {n} المفضل؟', 1],
+  ['What sport would {n} be best at?', 'بأي رياضة {n} رح يكون شاطر؟', 1],
+  ['What would {n} get arrested for?', 'ليش ممكن ينمسك {n} من الشرطة؟', 1],
+  ['What does {n} say all the time?', 'شو الكلمة اللي دايماً بيقولها {n}؟', 1],
+  ['What is {n} doing at 3 AM?', 'شو بيكون عم يعمل {n} الساعة 3 الفجر؟', 1],
+  ['What\u2019s {n}\u2019s favorite fast food place?', 'شو مطعم الوجبات السريعة المفضل عند {n}؟', 1],
+  ['What would {n}\u2019s wrestling name be?', 'شو رح يكون اسم {n} بالمصارعة؟', 1],
+  ['What celebrity does {n} look like?', '{n} بيشبه أي مشهور؟', 1],
+  ['What would {n} spend their last $10 on?', 'على شو بيصرف {n} آخر 10 دولار معه؟', 1],
+  ['What would {n} name their kid?', 'شو بيسمّي {n} ابنه؟', 1],
+  ['What\u2019s {n}\u2019s worst habit?', 'شو أسوأ عادة عند {n}؟', 1],
+  ['What\u2019s {n}\u2019s favorite movie?', 'شو فيلم {n} المفضل؟', 1],
+  ['What would {n} take to a desert island?', 'شو بياخد {n} معه على جزيرة مهجورة؟', 1],
+  ['What does {n} do on a day off?', 'شو بيعمل {n} بيوم العطلة؟', 1],
+  ['What would {n} be in a zombie apocalypse?', 'شو رح يكون دور {n} بيوم الزومبي؟', 1],
+  ['What\u2019s {n}\u2019s favorite holiday?', 'شو العيد المفضل عند {n}؟', 1],
+  ['What would {n}\u2019s TikTok be about?', 'عن شو رح يكون تيك توك {n}؟', 1],
+  ['What would {n} cook on a date?', 'شو بيطبخ {n} بموعد غرامي؟', 1],
+  ['What\u2019s {n}\u2019s dream job?', 'شو شغلة أحلام {n}؟', 1],
+  ['What is {n} always late for?', 'على شو {n} دايماً متأخر؟', 1],
+  ['What would {n} complain about at a restaurant?', 'على شو بيشتكي {n} بالمطعم؟', 1],
+  ['What would {n} buy at Walmart at midnight?', 'شو بيشتري {n} من وولمارت نص الليل؟', 1],
+  ['What\u2019s {n}\u2019s favorite snack?', 'شو التسالي المفضلة عند {n}؟', 1],
+  ['What would {n}\u2019s autobiography be called?', 'شو رح يكون اسم كتاب سيرة {n}؟', 1],
+  ['What\u2019s the first thing {n} does in the morning?', 'شو أول شي بيعمله {n} الصبح؟', 1],
+  ['What role would {n} play in a movie?', 'شو رح يكون دور {n} بفيلم؟', 1],
+  ['What would {n}\u2019s last meal be?', 'شو آخر وجبة بيطلبها {n}؟', 1],
+  ['What\u2019s the first thing {n} would do as president?', 'شو أول شي بيعمله {n} لو صار رئيس؟', 1],
+  ['What would make {n} cry?', 'شو الشي اللي بيبكّي {n}؟', 1],
+  ['What food would {n} never eat?', 'شو الأكلة اللي {n} ما بياكلها أبداً؟', 1],
+  ['What is {n} secretly good at?', 'بشو {n} شاطر بالسر؟', 1],
+  ['What would {n} dress up as for Halloween?', 'شو رح يكون كوستيوم {n} بالهالوين؟', 1],
+  ['What tattoo would {n} get?', 'شو التاتو اللي بيدقّه {n}؟', 1],
+  ['What\u2019s {n}\u2019s guilty pleasure?', 'شو الشي اللي بيحبه {n} وبيستحي يعترف فيه؟', 1],
+  ['What would {n} name their band?', 'شو بيسمّي {n} فرقته الموسيقية؟', 1],
+  ['What would {n} do if they were invisible?', 'شو بيعمل {n} لو صار مخفي؟', 1],
+  ['What would {n} scream on a roller coaster?', 'شو بيصرّخ {n} عالرولر كوستر؟', 1],
+  ['What\u2019s {n}\u2019s favorite TV show?', 'شو مسلسل {n} المفضل؟', 1],
+  ['What does {n} do on a road trip?', 'شو بيعمل {n} برحلة بالسيارة؟', 1],
+  ['What is {n} the king of?', '{n} ملك شو؟', 1],
+  ['What\u2019s {n}\u2019s toxic trait?', 'شو الصفة التوكسيك عند {n}؟', 1],
+  ['What\u2019s {n}\u2019s biggest red flag?', 'شو أكبر ريد فلاغ عند {n}؟', 1],
+  ['What is {n} doing on a Friday night?', 'شو بيكون عم يعمل {n} ليلة الجمعة؟', 1],
+  ['What does {n} sing in the shower?', 'شو بيغنّي {n} بالدوش؟', 1],
+  ['What would {n} do with a time machine?', 'شو بيعمل {n} بآلة الزمن؟', 1],
+  ['What is {n} the worst at?', 'بشو {n} فاشل أكتر شي؟', 1],
+  ['What would {n} trade their phone for?', 'مقابل شو بيبدّل {n} تلفونه؟', 1],
+  ['Where would {n} hide a body?', 'وين بيخبّي {n} جثة؟', 0],
+  ['What is {n} like when they\u2019re drunk?', 'كيف بيكون {n} لما يسكر؟', 0],
+  ['What\u2019s {n}\u2019s type?', 'شو نوع الناس اللي بيعجبوا {n}؟', 0],
+  ['What would {n}\u2019s dating profile say?', 'شو رح يكتب {n} بصفحته عتطبيق المواعدة؟', 0],
+  ['What\u2019s the dumbest thing {n} has done for a crush?', 'شو أهبل شي عمله {n} كرمال حدا معجب فيه؟', 0],
+  ['What does {n} order at a bar?', 'شو بيطلب {n} بالبار؟', 0],
+  ['Who is {n}\u2019s celebrity crush?', 'مين المشهور اللي {n} معجب فيه؟', 0],
+  ['What\u2019s {n}\u2019s go-to pickup line?', 'شو جملة الغزل اللي بيستعملها {n}؟', 0],
+  ['What would {n}\u2019s OnlyFans be about?', 'عن شو رح يكون أونلي فانز {n}؟', 0],
+  ['What\u2019s {n}\u2019s hangover cure?', 'شو علاج {n} للخمرة؟', 0],
+  ['What\u2019s {n}\u2019s favorite curse word?', 'شو المسبّة المفضلة عند {n}؟', 0]
+];
+// add them to the decks, skipping any question that's already there; the clean ones go in the Clean deck too
+(function () {
+  const key = t => String(t).toLowerCase().replace(/[^a-z0-9{}]/g, '');
+  const add = (list, into) => { const have = new Set(into.map(q => key(q[0]))); list.forEach(q => { if (!have.has(key(q[0]))) { into.push([q[0], q[1]]); have.add(key(q[0])); } }); };
+  add(HERD_MORE_G, HERD_QG); add(HERD_MORE_G.filter(q => q[2]), HERD_QC);
+  add(HERD_MORE_P, HERD_QP); add(HERD_MORE_P.filter(q => q[2]), HERD_QPC);
+})();
+
+/* ======================= UDDERLY STUPID: 300 "Who here is most likely to…" ======================= */
+/* [the English ending, the Arabic ending, clean]  English: "Who here is most likely to ___?"  Arabic: "مين هون أقرب واحد ___؟" */
+const HERD_MLT = [
+  ['become a meme', 'يصير ميم', 1], ['get lost on a hike', 'يضيع وهو عم يمشي بالجبل', 1], ['win a reality show', 'يربح ببرنامج واقع', 1],
+  ['eat something expired', 'ياكل شي منتهي الصلاحية', 1], ['cry at a wedding', 'يبكي بالعرس', 1], ['talk their way out of a ticket', 'يطلّع حاله من مخالفة بالحكي', 1],
+  ['get a speeding ticket', 'ياخد مخالفة سرعة', 1], ['laugh at a funeral', 'يضحك بالعزا', 1], ['forget their best friend\u2019s birthday', 'ينسى عيد ميلاد أعز رفيق إله', 1],
+  ['move to another country', 'يسافر يعيش ببلد تاني', 1], ['adopt a weird pet', 'يربّي حيوان غريب', 1], ['get a tattoo they regret', 'يدقّ تاتو ويندم عليه', 1],
+  ['dye their hair a crazy color', 'يصبغ شعره لون مجنون', 1], ['lock themselves out of the house', 'يعلق برّا البيت بلا مفتاح', 1], ['fall asleep in class', 'ينام بالصف', 1],
+  ['show up to the wrong place', 'يروح عالمكان الغلط', 1], ['text the wrong person', 'يبعت رسالة للشخص الغلط', 1], ['become a TikTok star', 'يصير نجم تيك توك', 1],
+  ['get famous for something dumb', 'يشتهر على شي أهبل', 1], ['win an argument with a teacher', 'يربح نقاش مع الأستاذ', 1], ['start drama in the group chat', 'يعمل مشكلة بالجروب', 1],
+  ['leave the group chat', 'يطلع من الجروب', 1], ['leave someone on read', 'يترك حدا على "شوهد"', 1], ['reply \u201ck\u201d to a long text', 'يرد "k" على رسالة طويلة', 1],
+  ['send a voice note that\u2019s way too long', 'يبعت فويس طويل كتير', 1], ['forget their password', 'ينسى الباسوورد تبعه', 1], ['crack their phone screen', 'يكسّر شاشة تلفونه', 1],
+  ['drop their phone in the toilet', 'يوقّع تلفونه بالتواليت', 1], ['spend all their money in one day', 'يصرف كل مصاريه بيوم واحد', 1], ['buy something they don\u2019t need', 'يشتري شي مش بحاجته', 1],
+  ['get scammed online', 'ينضحك عليه عالنت', 1], ['eat the last slice without asking', 'ياكل آخر شقفة بلا ما يسأل', 1], ['steal fries off your plate', 'يسرق بطاطا من صحنك', 1],
+  ['order the most expensive thing on the menu', 'يطلب أغلى شي بالمنيو', 1], ['send food back at a restaurant', 'يرجّع الأكل بالمطعم', 1], ['get kicked out of a restaurant', 'ينطرد من مطعم', 1],
+  ['set off the smoke alarm cooking', 'يشغّل جرس الدخان وهو عم يطبخ', 1], ['burn water', 'يحرق المي', 1], ['eat cereal for dinner', 'ياكل سيريال عالعشا', 1],
+  ['eat a whole pizza alone', 'ياكل بيتزا كاملة لحاله', 1], ['scream at a jump scare', 'يصرّخ من مشهد مخيف', 1], ['sleep with the lights on', 'ينام والضو شاعل', 1],
+  ['believe in ghosts', 'يصدّق بالأشباح', 1], ['get abducted by aliens', 'يخطفوه الفضائيين', 1], ['believe a conspiracy theory', 'يصدّق نظرية مؤامرة', 1],
+  ['win at chess', 'يربح بالشطرنج', 1], ['rage quit a game', 'يترك اللعبة وهو معصّب', 1], ['break a controller', 'يكسّر يد التحكم', 1],
+  ['stay up all night gaming', 'يسهر طول الليل عم يلعب', 1], ['go pro in gaming', 'يصير لاعب محترف', 1], ['buy a game and never play it', 'يشتري لعبة وما يلعبها أبداً', 1],
+  ['cheat at Monopoly', 'يغش بالمونوبولي', 1], ['flip the table during a board game', 'يقلب الطاولة وهم عم يلعبوا', 1], ['win a dance battle', 'يربح تحدي رقص', 1],
+  ['dance on a table', 'يرقص على الطاولة', 1], ['sing karaoke all night', 'يغني كاريوكي طول الليل', 1], ['start a band', 'يفتح فرقة موسيقية', 1],
+  ['become a rapper', 'يصير مغني راب', 1], ['write a book', 'يكتب كتاب', 1], ['become a teacher', 'يصير أستاذ', 1],
+  ['become a doctor', 'يصير دكتور', 1], ['become a lawyer', 'يصير محامي', 1], ['become a cop', 'يصير شرطي', 1],
+  ['go to space', 'يطلع عالفضاء', 1], ['run a marathon', 'يركض ماراثون', 1], ['quit the gym after one week', 'يترك الجيم بعد أسبوع', 1],
+  ['try a weird diet', 'يجرّب رجيم غريب', 1], ['get hurt doing something dumb', 'ينصاب وهو عم يعمل شي أهبل', 1], ['break a bone', 'يكسر عضمة', 1],
+  ['faint at the sight of blood', 'يغمى عليه إذا شاف دم', 1], ['cry over a video game', 'يبكي على لعبة فيديو', 1], ['cry at a TV show finale', 'يبكي بآخر حلقة من مسلسل', 1],
+  ['binge a whole series in one day', 'يخلّص مسلسل كامل بيوم واحد', 1], ['fall asleep during a movie', 'ينام وهو عم يحضر فيلم', 1], ['talk during a movie', 'يحكي خلال الفيلم', 1],
+  ['spoil a movie for everyone', 'يحرق الفيلم عالكل', 1], ['laugh at the worst moment', 'يضحك بأسوأ وقت', 1], ['get the hiccups at a bad time', 'تجيه حازوقة بوقت غلط', 1],
+  ['trip in public', 'يتعتّر قدّام الناس', 1], ['walk into a glass door', 'يخبط بباب قزاز', 1], ['wave back at someone who wasn\u2019t waving at them', 'يلوّح لحدا ما كان عم يلوّحله', 1],
+  ['call their teacher \u201cmom\u201d', 'ينادي الأستاذة "ماما"', 1], ['forget someone\u2019s name right after meeting them', 'ينسى اسم حدا فور ما يتعرّف عليه', 1], ['say \u201cyou too\u201d when the waiter says enjoy your meal', 'يقول "وإنت كمان" لما الجرسون يقله صحتين', 1],
+  ['talk to themselves', 'يحكي مع حاله', 1], ['talk to animals', 'يحكي مع الحيوانات', 1], ['have a secret Instagram account', 'يكون عنده حساب إنستا سري', 1],
+  ['post something and delete it right away', 'ينشر شي ويمسحه فوراً', 1], ['post a cringe video', 'ينشر فيديو بيخجّل', 1], ['go live and forget to end it', 'يفتح لايف وينسى يسكّره', 1],
+  ['have 50,000 unread emails', 'يكون عنده 50 ألف إيميل مش مقروء', 1], ['have 100 tabs open', 'يكون فاتح 100 تاب', 1], ['forget to charge their phone', 'ينسى يشحن تلفونه', 1],
+  ['always be on 1% battery', 'يكون تلفونه دايماً على 1%', 1], ['lose their keys', 'يضيّع مفاتيحه', 1], ['lose their wallet', 'يضيّع جزدانه', 1],
+  ['leave the stove on', 'ينسى الغاز شاعل', 1], ['forget why they walked into a room', 'ينسى ليش فات عالغرفة', 1], ['show up two hours early', 'يوصل قبل بساعتين', 1],
+  ['cancel plans last minute', 'يلغي المشوار بآخر لحظة', 1], ['fake being sick to skip work', 'يعمل حاله مريض كرمال ما يروح عالشغل', 1], ['get fired on their first day', 'ينطرد من الشغل بأول يوم', 1],
+  ['become a billionaire', 'يصير ملياردير', 1], ['lose a fortune', 'يضيّع ثروة', 1], ['win the lottery', 'يربح اللوتو', 1],
+  ['invest in something dumb', 'يحط مصاري بشي أهبل', 1], ['sell everything and move to an island', 'يبيع كل شي ويروح يعيش على جزيرة', 1], ['live in a van', 'يعيش بفان', 1],
+  ['become a farmer', 'يصير مزارع', 1], ['own a zoo', 'يكون عنده حديقة حيوانات', 1], ['get chased by a goose', 'تلحقه وزّة', 1],
+  ['get bitten by a dog', 'يعضّه كلب', 1], ['be scared of a tiny bug', 'يخاف من حشرة صغيرة', 1], ['scream at a spider', 'يصرّخ لما يشوف عنكبوت', 1],
+  ['eat a bug on a dare', 'ياكل حشرة على تحدي', 1], ['accept any dare', 'يقبل بأي تحدي', 1], ['do something crazy for $100', 'يعمل شي مجنون مقابل 100 دولار', 1],
+  ['go skydiving', 'ينط من طيارة (سكاي دايفينغ)', 1], ['go bungee jumping', 'يعمل بنجي جمبينغ', 1], ['ride the scariest roller coaster', 'يركب أخوف رولر كوستر', 1],
+  ['throw up on a ride', 'يستفرغ عاللعبة بالملاهي', 1], ['get seasick', 'يدوخ بالبحر', 1], ['get sunburned', 'تحرقه الشمس', 1],
+  ['sleep through their alarm', 'ما يسمع المنبه وهو نايم', 1], ['hit snooze ten times', 'يأجّل المنبه عشر مرات', 1], ['wake up at 5 AM for fun', 'يفيق الساعة 5 الصبح على كيفه', 1],
+  ['take a nap at a party', 'ياخد قيلولة بالحفلة', 1], ['fall asleep anywhere', 'ينام بأي مكان', 1], ['sleepwalk', 'يمشي وهو نايم', 1],
+  ['talk in their sleep', 'يحكي وهو نايم', 1], ['snore the loudest', 'يشخّر أعلى شي', 1], ['steal the blanket', 'يسرق الحرام', 1],
+  ['take the best photos', 'ياخد أحلى صور', 1], ['ruin the group photo', 'يخرّب صورة الجروب', 1], ['blink in every photo', 'يغمّض عيونه بكل صورة', 1],
+  ['over-edit their photos', 'يعدّل صوره زيادة عن اللزوم', 1], ['become an influencer', 'يصير إنفلونسر', 1], ['get verified on Instagram', 'ياخد العلامة الزرقا عالإنستا', 1],
+  ['go viral for a fail', 'يصير ترند بسبب فشلة', 1], ['end up in a fail compilation', 'يطلع بفيديو فشلات', 1], ['get roasted online', 'ينبهدل عالنت', 1],
+  ['start a podcast', 'يفتح بودكاست', 1], ['start a YouTube channel', 'يفتح قناة يوتيوب', 1], ['stream for 24 hours straight', 'يعمل ستريم 24 ساعة ورا بعض', 1],
+  ['get banned from a game', 'ينحظر من لعبة', 1], ['get banned from a Discord server', 'ينحظر من سيرفر ديسكورد', 1], ['get a noise complaint', 'تجيه شكوى من الجيران عالصوت', 1],
+  ['fight with a neighbor', 'يتخانق مع الجار', 1], ['adopt a stray animal', 'يتبنّى حيوان من الشارع', 1], ['cry when they see a puppy', 'يبكي لما يشوف جرو صغير', 1],
+  ['name their car', 'يعطي سيارته اسم', 1], ['talk to their plants', 'يحكي مع نباتاته', 1], ['kill a cactus', 'يموّت صبّارة', 1],
+  ['have the cleanest room', 'تكون غرفته أنضف شي', 1], ['have the messiest car', 'تكون سيارته فوضى أكتر شي', 1], ['live off takeout', 'يعيش عالديليفري', 1],
+  ['eat breakfast at midnight', 'ياكل فطور نص الليل', 1], ['put ketchup on everything', 'يحط كاتشب على كل شي', 1], ['eat something spicy and cry', 'ياكل شي حار ويبكي', 1],
+  ['win a hot wings challenge', 'يربح تحدي الجوانح الحارة', 1], ['try every flavor at the ice cream shop', 'يجرّب كل نكهة بمحل البوظة', 1], ['become a chef', 'يصير شيف', 1],
+  ['open a restaurant', 'يفتح مطعم', 1], ['open a food truck', 'يفتح فود ترك', 1], ['get food poisoning', 'يتسمّم من الأكل', 1],
+  ['drink milk straight from the carton', 'يشرب الحليب من الكرتونة مباشرة', 1], ['double dip', 'يغمّس مرتين بنفس الصحن', 1], ['lick the plate', 'يلحس الصحن', 1],
+  ['finish everyone\u2019s leftovers', 'يخلّص بقايا أكل الكل', 1], ['talk with their mouth full', 'يحكي وتمّه مليان', 1], ['go vegetarian', 'يصير نباتي', 1],
+  ['last a week without junk food', 'يصمد أسبوع بلا أكل جانك', 1], ['last a week without the internet', 'يصمد أسبوع بلا إنترنت', 1], ['last a whole day without talking', 'يصمد يوم كامل بلا حكي', 1],
+  ['keep a straight face during a prank', 'يحافظ على وجه جدي خلال مقلب', 1], ['pull the best prank', 'يعمل أحسن مقلب', 1], ['fall for every prank', 'ينطلي عليه كل مقلب', 1],
+  ['prank call someone', 'يعمل مقلب تلفون لحدا', 1], ['get revenge', 'ينتقم', 1], ['hold a grudge forever', 'يضل حاقد طول العمر', 1],
+  ['forgive someone right away', 'يسامح بسرعة', 1], ['say sorry first', 'يعتذر أول واحد', 1], ['never admit they\u2019re wrong', 'ما يعترف أبداً إنه غلطان', 1],
+  ['argue with a stranger online', 'يتجادل مع حدا غريب عالنت', 1], ['write an angry review', 'يكتب ريفيو معصّب', 1], ['ask to speak to the manager', 'يطلب يحكي مع المدير', 1],
+  ['return a gift', 'يرجّع هدية', 1], ['regift a present', 'يعطي هدية جاته لحدا تاني', 1], ['forget to buy a gift', 'ينسى يشتري هدية', 1],
+  ['throw a surprise party', 'يعمل حفلة مفاجأة', 1], ['ruin a surprise party', 'يخرّب حفلة المفاجأة', 1], ['cry on their own birthday', 'يبكي بعيد ميلاده', 1],
+  ['plan the best trip', 'يخطط لأحسن رحلة', 1], ['miss their flight', 'تفوته الطيارة', 1], ['pack the night before a trip', 'يحضّر شنطته ليلة السفر', 1],
+  ['overpack for a weekend', 'ياخد أغراض كتير لويكند واحد', 1], ['lose their luggage', 'تضيع شنطته بالمطار', 1], ['get stopped at airport security', 'يوقفوه بتفتيش المطار', 1],
+  ['fall asleep on a stranger on a plane', 'ينام على كتف حدا غريب بالطيارة', 1], ['make friends with a stranger on a flight', 'يصاحب حدا غريب بالطيارة', 1], ['move back in with their parents', 'يرجع يسكن عند أهله', 1],
+  ['call their mom every day', 'يتصل بإمه كل يوم', 1], ['be their mom\u2019s favorite', 'يكون المدلّل عند إمه', 1], ['get grounded as an adult', 'يعاقبوه أهله وهو كبير', 1],
+  ['still have a curfew', 'يكون لسا إله وقت لازم يرجع فيه عالبيت', 1], ['become a grandparent first', 'يصير جد أو جدة أول واحد', 1], ['have ten kids', 'يجيب عشر ولاد', 1],
+  ['name their kid after a video game character', 'يسمّي ابنه على اسم شخصية من لعبة', 1], ['forget their kid at the store', 'ينسى ابنه بالمحل', 1], ['be the cool parent', 'يكون الأب أو الأم الكول', 1],
+  ['be the strict parent', 'يكون الأب أو الأم الصارم', 1], ['be the teacher\u2019s pet', 'يكون المدلّل عند الأستاذ', 1], ['get detention', 'ياخد عقوبة بالمدرسة', 1],
+  ['cheat on a test', 'يغش بالامتحان', 1], ['fail a test they studied for', 'يرسب بامتحان درس إله', 1], ['pass a test without studying', 'ينجح بامتحان بلا ما يدرس', 1],
+  ['finish first in their class', 'يطلع الأول على صفه', 1], ['drop out to chase a dream', 'يترك الجامعة كرمال يلحق حلمه', 1], ['go back to school at 50', 'يرجع عالجامعة وعمره 50', 1],
+  ['learn five languages', 'يتعلم خمس لغات', 1], ['talk in a fake accent', 'يحكي بلهجة مصطنعة', 1], ['do the best impressions', 'يقلّد الناس أحسن شي', 1],
+  ['become an actor', 'يصير ممثل', 1], ['win an Oscar', 'يربح أوسكار', 1], ['play a movie villain', 'يلعب دور الشرير بفيلم', 1],
+  ['be in a superhero movie', 'يطلع بفيلم أبطال خارقين', 1], ['meet a celebrity', 'يلتقي بمشهور', 1], ['get a selfie with a celebrity', 'ياخد سيلفي مع مشهور', 1],
+  ['freak out meeting a celebrity', 'يفقد عقله لما يشوف مشهور', 1], ['become best friends with their boss', 'يصير أعز رفيق لمديره', 1], ['accidentally insult their boss', 'يهين مديره بالغلط', 1],
+  ['hit reply-all by mistake', 'يعمل "رد على الكل" بالغلط', 1], ['fall asleep in a meeting', 'ينام بالاجتماع', 1], ['forget to mute on a call', 'ينسى يسكّر المايك بالمكالمة', 1],
+  ['leave their camera on by accident', 'ينسى الكاميرا شاعلة بالغلط', 1], ['join a call from bed', 'يفوت عالمكالمة من التخت', 1], ['pretend their internet is lagging', 'يعمل حاله النت عنده عم يعلّق', 1],
+  ['hang up on someone by accident', 'يسكّر بوجه حدا بالغلط', 1], ['send a screenshot to the person in it', 'يبعت سكرين شوت للشخص اللي بالسكرين شوت نفسه', 1], ['like an old photo while scrolling someone\u2019s profile', 'يعمل لايك لصورة قديمة وهو عم يتفرّج على بروفايل حدا', 1],
+  ['have a secret crush', 'يكون معجب بحدا بالسر', 1], ['fall in love on vacation', 'يحب وهو بالإجازة', 1], ['propose in public', 'يطلب إيد حبيبته قدّام الناس', 1],
+  ['cry at a proposal', 'يبكي بطلبة الإيد', 1], ['forget their anniversary', 'ينسى ذكرى العلاقة', 1], ['plan the best date', 'يخطط لأحلى موعد', 1],
+  ['get stood up', 'ما حدا يجي على موعده', 1], ['ghost someone', 'يختفي فجأة عن حدا (غوستينغ)', 1], ['get back with their ex', 'يرجع لإكسه', 1],
+  ['meet their partner online', 'يتعرّف على حبيبه عالنت', 1], ['get catfished', 'ينضحك عليه بحساب وهمي', 1], ['write a love song', 'يكتب أغنية حب', 1],
+  ['stay single forever', 'يضل سنغل طول العمر', 1], ['get married in Vegas', 'يتجوّز بفيغاس', 1], ['have the biggest wedding', 'يعمل أكبر عرس', 1],
+  ['run off and elope', 'يهرب مع حبيبه ويتجوزوا', 1], ['give the worst wedding speech', 'يلقي أسوأ كلمة بالعرس', 1], ['catch the bouquet', 'يمسك باقة الورد بالعرس', 1],
+  ['get rich from a meme', 'يصير غني من ميم', 1], ['win at Uno', 'يربح بالأونو', 1], ['cheat at Uno', 'يغش بالأونو', 1],
+  ['be the last one awake at a sleepover', 'يكون آخر واحد سهران لما ينامو عند بعض', 1], ['fall asleep first at a sleepover', 'ينام أول واحد لما ينامو عند بعض', 1], ['eat all the snacks', 'ياكل كل التسالي', 1],
+  ['hog the TV remote', 'يحتكر الريموت', 1], ['pick the worst movie', 'يختار أسوأ فيلم', 1], ['play the worst music on aux', 'يمسك الأوكس ويشغّل أسوأ أغاني', 1],
+  ['sing every song with the wrong words', 'يغني كل أغنية بالكلمات الغلط', 1], ['know every lyric', 'يعرف كلمات كل أغنية', 1], ['get a song stuck in everyone\u2019s head', 'يعلّق أغنية براس الكل', 1],
+  ['drive like a grandma', 'يسوق متل الختيارة', 1], ['get road rage', 'يعصّب وهو عم يسوق', 1], ['get lost even with GPS', 'يضيع حتى مع الجي بي إس', 1],
+  ['run out of gas', 'يخلص البنزين من سيارته', 1], ['fail their driving test', 'يرسب بفحص السواقة', 1], ['parallel park on the first try', 'يصفّ السيارة صح من أول مرة', 1],
+  ['get a parking ticket', 'ياخد مخالفة وقوف', 1], ['lock their keys in the car', 'يقفل المفاتيح جوّا السيارة', 1], ['sing at the top of their lungs in the car', 'يغني بأعلى صوته بالسيارة', 1],
+  ['fall for fake news', 'يصدّق خبر كاذب', 1], ['ask a dumb question in class', 'يسأل سؤال أهبل بالصف', 1], ['become a professor', 'يصير بروفيسور', 1],
+  ['win a spelling bee', 'يربح مسابقة التهجئة', 1], ['be a secret genius', 'يكون عبقري بالسر', 1], ['invent something', 'يخترع شي', 1],
+  ['become a scientist', 'يصير عالِم', 1], ['build a robot', 'يعمل روبوت', 1], ['hack a friend\u2019s account as a joke', 'يهكّر حساب رفيقه مزح', 1],
+  ['become an astronaut', 'يصير رائد فضاء', 1], ['live to 100', 'يعيش لعمر الـ100', 1], ['become a monk', 'يصير راهب', 1],
+  ['join a cult by accident', 'ينضم لطائفة غريبة بالغلط', 1], ['become a pro wrestler', 'يصير مصارع محترف', 1], ['fight a kangaroo and win', 'يتضارب مع كنغر ويربح', 1],
+  ['befriend a raccoon', 'يصاحب راكون', 1], ['get attacked by a seagull', 'يهجم عليه نورس', 1], ['get caught sneaking out', 'ينمسك وهو عم يهرب من البيت بالليل', 1],
+  ['lie about their age', 'يكذب بعمره', 1], ['sleep through their own party', 'ينام بحفلته', 1], ['become a famous chef on TV', 'يصير شيف مشهور عالتلفزيون', 1],
+  ['win a game of rock paper scissors', 'يربح بحجرة ورقة مقص', 1], ['cut their own hair', 'يقص شعره بإيده', 1], ['wear socks with sandals', 'يلبس كلسات مع صندل', 1],
+  ['wear pajamas to the store', 'يروح عالمحل بالبيجاما', 1], ['wear sunglasses inside', 'يلبس نضارات شمس جوّا البيت', 1], ['own 100 pairs of shoes', 'يكون عنده 100 صباط', 1],
+  ['wear the same hoodie every day', 'يلبس نفس الهودي كل يوم', 1], ['spend an hour getting ready', 'يقعد ساعة ليجهز', 1], ['get ready in five minutes', 'يجهز بخمس دقايق', 1],
+  ['ignore a call and text back \u201cwhat\u2019s up\u201d', 'ما يرد عالتلفون ويبعت "شو في؟"', 1], ['answer the phone on the first ring', 'يرد عالتلفون من أول رنة', 1], ['never answer the phone', 'ما يرد عالتلفون أبداً', 1],
+  ['get lost in a mall', 'يضيع بالمول', 1], ['win a free trip', 'يربح رحلة ببلاش', 1], ['win a car on a game show', 'يربح سيارة ببرنامج مسابقات', 1],
+  ['go viral dancing at a wedding', 'يصير ترند وهو عم يرقص بعرس', 1], ['get on the Jumbotron at a game', 'يطلع عالشاشة الكبيرة بالملعب', 1], ['catch a ball at a game', 'يمسك الطابة بالملعب', 1],
+  ['get drunk at a family event', 'يسكر بمناسبة عائلية', 0], ['throw up at a party', 'يستفرغ بالحفلة', 0], ['black out at a party', 'يفصل بالحفلة من كتر الشرب', 0],
+  ['end up in jail', 'يخلص بالسجن', 0], ['date two people at once', 'يطلع مع شخصين بنفس الوقت', 0], ['hook up at a wedding', 'يطلع مع حدا تعرّف عليه بالعرس', 0],
+  ['drunk text their boss', 'يبعت رسالة لمديره وهو سكران', 0], ['use a fake ID', 'يستعمل هوية مزوّرة', 0], ['start a bar fight', 'يبلّش مضاربة بالبار', 0],
+  ['get kicked out of a club', 'ينطرد من الكلوب', 0], ['kiss a stranger at midnight on New Year\u2019s', 'يبوس حدا غريب نص ليل راس السنة', 0], ['cry when they\u2019re drunk', 'يبكي لما يسكر', 0],
+  ['drunk call their ex', 'يتصل بإكسه وهو سكران', 0], ['date someone way older', 'يطلع مع حدا أكبر منه بكتير', 0], ['date a celebrity', 'يطلع مع مشهور', 0],
+  ['flirt with the waiter', 'يغازل الجرسون', 0], ['still have feelings for their ex', 'يكون لسا عنده مشاعر لإكسه', 0], ['stalk their ex online', 'يلاحق إكسه عالسوشال ميديا', 0]
+];
+// add them to the questions about the players, skipping repeats; the clean ones go in the Clean deck too
+(function () {
+  const key = t => String(t).toLowerCase().replace(/[^a-z0-9{}]/g, '');
+  const qs = HERD_MLT.map(m => ['Who here is most likely to ' + m[0] + '?', 'مين هون أقرب واحد ' + m[1] + '؟', m[2]]);
+  const add = (list, into) => { const have = new Set(into.map(q => key(q[0]))); list.forEach(q => { if (!have.has(key(q[0]))) { into.push([q[0], q[1]]); have.add(key(q[0])); } }); };
+  add(qs, HERD_QP); add(qs.filter(q => q[2]), HERD_QPC);
+})();
+
+/* ======================= UDDERLY STUPID: no repeats ======================= */
+// near-twins that would feel like the same question twice: drop the second one, but only from a deck that has the first
+const HERD_TWINS = [
+  ['Name a sport with balls.', 'Name a sport played with a ball.'],
+  ['Who here gets married first?', 'Who here will get married first?'],
+  ['What\u2019s {n} doing at 3 AM?', 'What is {n} doing at 3 AM?'],
+  ['Who here is most likely to become a chef?', 'Who here is most likely to become a famous chef on TV?'],
+  ['Who here would win a game show?', 'Who here is most likely to win a car on a game show?']
+];
+// the old way of marking a played question used its number in the list, so keep that list as it was before the twins come out
+const HERD_OLD = {};
+(function () {
+  const key = t => String(t).toLowerCase().replace(/[^a-z0-9{}]/g, '');
+  HERD_OLD.hg = HERD_QG.map(q => q[0]); HERD_OLD.hp = HERD_QP.map(q => q[0]); HERD_OLD.hgc = HERD_QC.map(q => q[0]); HERD_OLD.hpc = HERD_QPC.map(q => q[0]);
+  [HERD_QG, HERD_QC, HERD_QP, HERD_QPC].forEach(deck => {
+    HERD_TWINS.forEach(([keep, drop]) => {
+      if (!deck.some(q => key(q[0]) === key(keep))) return;
+      for (let i = deck.length - 1; i >= 0; i--) if (key(deck[i][0]) === key(drop)) deck.splice(i, 1);
+    });
+  });
+})();
+// every question gets a short id from its words (not its spot in the list), so adding questions in an update,
+// or switching Clean on and off, never makes one you already played come back early
+function herdQKey(t) {
+  const n = String(t).toLowerCase().replace(/[^a-z0-9{}]/g, '');
+  let h = 5381;
+  for (let i = 0; i < n.length; i++) h = (Math.imul(h, 33) ^ n.charCodeAt(i)) >>> 0;
+  return 'hq' + h.toString(36);
+}
+// questions marked the old way (by their number in the list) still count as played
+function herdMigrateUsed(s) {
+  if (s.used.hqv) return;
+  Object.keys(s.used).forEach(k => {
+    const m = /^(hg|hp)(c?)(\d+)$/.exec(k);
+    if (!m) return;
+    const t = HERD_OLD[m[1] + m[2]][Number(m[3])];
+    if (t) s.used[herdQKey(t)] = 1;
+    delete s.used[k];
+  });
+  s.used.hqv = 1;
+}
+
 /* ======================= UDDERLY STUPID: Arabic answers ======================= */
 /* Arabic answers herd with English ones. Three ways to get the English, in order:
    1. a built-in dictionary of common answers (works offline),
@@ -8664,6 +9266,63 @@ A.toggleArSub = () => {
   try { setStatus(a[t] ? 'Arabic subtitles on for this game. They need the internet the first time.' : 'Arabic subtitles off for this game.'); } catch (e) { /* no status bar */ }
 };
 
+/* ======================= CLEAN: no sexual stuff, a switch for every game ======================= */
+// the built-in decks were read through by hand: these are the sexual ones that Clean leaves out
+const CLEAN_FIB_BANK = [11, 19, 20, 26, 27, 31, 50];
+const CLEAN_FIB_ME = [4, 9, 21];
+const CLEAN_MIND_GEN = [3, 16];
+const CLEAN_MIND_CHAIN = [5, 6];
+const CLEAN_FEUD_BANK = [0, 2, 4, 6, 10];
+const CLEAN_HEAD = ['Cream pie', 'Vibrator', 'Handcuffs', 'Thong', 'Condom', 'Waterbed', 'Butt plug', 'Edible underwear', 'Lube', 'Blow-up doll', 'Push-up bra', 'Nipple tassels', 'Pregnancy test', 'Massage oil', 'Glory hole',
+  'Strip club', 'Hooters', 'Hot tub', 'Nude beach', 'Back seat of a car', 'Sex dungeon', 'Motel 6', 'Hugh Hefner', 'Magic Mike', 'Cupid', 'Walk of shame', 'Booty call', 'Skinny dipping', 'Twerking', 'Faking it', 'Lap dance',
+  'Netflix and chill', 'Sexting', 'Strip poker', 'One night stand', 'Friends with benefits', 'Quickie', 'Stripper', 'OnlyFans model', 'Proctologist', 'Sugar daddy', 'Porn star', 'Sex therapist', 'Gynecologist', 'Body pillow'];
+// for things you typed yourself (your P3 board, your own surveys) and the made-up answers in The Lying Sluts
+const CLEAN_RX = /\b(sex\w*|horny|naked|nudes?|nudity|nipples?|boobs?|boobies|tits|titties|penis\w*|dicks?|cock|vagina|pussy|condoms?|viagra|masturbat\w*|orgasm\w*|erotic\w*|threesome|thongs?|lube|vibrators?|dildos?|butt ?plugs?|strippers?|strip club|strip poker|porn\w*|onlyfans|only ?fans|hook(ing)? ?up|booty ?call|one night stand|friends with benefits|quickie|lap ?dances?|netflix and chill|walk of shame|skinny dipping|glory ?hole|blow-?up doll|edible underwear|lingerie|panties|make love|making love|whoopee(?!\s*cushion)|weinerhosen|birth control|gonorrh\w*|stds?|creampie|cream pie|hall pass|body count|kinky|kinks?|fetish\w*|spank\w*|twerk\w*|hickeys?|sugar daddy|hooters|in the mood|bedroom|romance|bdsm|handcuffs|blindfold)\b/i;
+const cleanDirty = t => CLEAN_RX.test(String(t || ''));
+// more clean cards for Time for Head, so the deck stays big
+const HEAD_CLEAN_EXTRA = [['Animal', 'Penguin'], ['Animal', 'Narwhal'], ['Animal', 'Capybara'], ['Animal', 'Axolotl'], ['Animal', 'Moose'], ['Food', 'Cotton candy'], ['Food', 'Burrito'], ['Food', 'Pop-Tart', ['pop tart', 'poptart']], ['Food', 'Mac and cheese', ['mac n cheese', 'mac & cheese']],
+  ['Thing', 'Rubber duck', ['rubber ducky']], ['Thing', 'Bubble wrap'], ['Thing', 'Glow stick'], ['Thing', 'Air fryer'], ['Thing', 'Roomba'], ['Thing', 'Slinky'], ['Thing', 'Hoverboard'], ['Thing', 'Karaoke machine', ['karaoke']], ['Thing', 'Snow globe'],
+  ['Place', 'Costco'], ['Place', 'Disney World', ['disneyworld', 'disney']], ['Place', 'Area 51'], ['Place', 'Bowling alley'], ['Place', 'The zoo', ['zoo']], ['Place', 'Dentist’s office', ['dentist office', 'dentist']], ['Place', 'Trampoline park'],
+  ['Famous', 'Mr. Beast', ['mrbeast', 'mr beast']], ['Famous', 'Big Bird'], ['Famous', 'The Tooth Fairy', ['tooth fairy']], ['Famous', 'Frosty the Snowman', ['frosty']],
+  ['Bad decision', 'Replying all', ['reply all']], ['Bad decision', 'Cutting your own bangs', ['cutting your bangs']], ['Bad decision', 'Gas station sushi run'], ['Bad decision', 'Pulling an all-nighter', ['all nighter', 'all-nighter']], ['Bad decision', 'Eating the whole pizza'],
+  ['Job', 'Astronaut'], ['Job', 'Clown'], ['Job', 'Dentist'], ['Job', 'Mall Santa'], ['Job', 'Zookeeper'], ['Job', 'Crossing guard'], ['Job', 'YouTuber']];
+HEAD_CLEAN_EXTRA.forEach(c => HEAD_BANK.push(c));
+// Uhhhhh.. What? gets its own clean words
+const LOOP_CATS_CLEAN = [
+  ['Things in your junk drawer', ['Batteries', 'Rubber bands', 'Takeout menu', 'Tape', 'Spare keys', 'Birthday candles', 'Dead pen', 'Phone charger', 'Coupons', 'Super glue', 'Flashlight', 'Mystery screws']],
+  ['Foods', ['Taco', 'Pizza', 'Sushi', 'Hot dog', 'Spaghetti', 'Pancakes', 'Burrito', 'Ramen', 'Corn dog', 'Twinkie', 'Meatball', 'Pickle']],
+  ['Bad decisions', ['Drunk text', 'Texting your ex', 'Face tattoo', 'Ghosting', 'Cutting your own bangs', 'Replying all', 'Pulling an all-nighter', 'Gas station sushi', 'Skipping leg day', 'Online shopping at 3 AM', 'Buying crypto', 'Ordering spicy wings']],
+  ['Date spots', ['Waffle House', 'Olive Garden', 'Applebee’s', 'Movie theater', 'Bowling alley', 'Drive-in', 'IKEA', 'Chuck E. Cheese', 'Walmart parking lot', 'Mini golf', 'Arcade', 'The zoo']],
+  ['Famous people', ['Shrek', 'The Rock', 'Snoop Dogg', 'Gordon Ramsay', 'Kim Kardashian', 'John Cena', 'Santa Claus', 'SpongeBob', 'Hulk Hogan', 'Taylor Swift', 'Mario', 'Darth Vader']],
+  ['Party stuff', ['Beer pong', 'Twister', 'Karaoke', 'Truth or dare', 'Flip cup', 'Never have I ever', 'Uno', 'Charades', 'Piñata', 'Glow sticks', 'Pizza boxes', 'Mario Kart']],
+  ['Jobs', ['Plumber', 'Lifeguard', 'Uber driver', 'Twitch streamer', 'Mall cop', 'Bartender', 'Pizza delivery guy', 'Astronaut', 'Clown', 'Dentist', 'Mall Santa', 'Zookeeper']],
+  ['Things you hide from your mom', ['Fake ID', 'Vape', 'Report card', 'Tattoo', 'Search history', 'Credit card bill', 'Speeding ticket', 'Dented car', 'Broken vase', 'Candy stash', 'Skipped class', 'Your new piercing']],
+  ['Animals', ['Raccoon', 'Goat', 'Pigeon', 'Possum', 'Sloth', 'Skunk', 'Llama', 'Flamingo', 'Seagull', 'Chihuahua', 'Octopus', 'Rooster']],
+  ['Video games', ['GTA', 'Fortnite', 'Minecraft', 'Call of Duty', 'Mario Kart', 'WWE 2K', 'Roblox', 'Among Us', 'The Sims', 'Pokémon', 'Rocket League', 'Fall Guys']],
+  ['Things in a gas station bathroom', ['Mystery puddle', 'Broken lock', 'Graffiti', 'Hand dryer', 'Cockroach', 'Phone number on the wall', 'Air freshener', 'Clogged toilet', 'Paper towels', 'Flickering light', 'Out-of-order sign', 'Sticky floor']],
+  ['Things you do at 3 AM', ['Doomscrolling', 'Taco Bell run', 'Online shopping', 'Stalking your ex', 'Gaming', 'Overthinking', 'Making a sandwich', 'Watching conspiracy videos', 'Snack raid', 'Sleepwalking', 'Texting the group chat', 'Rearranging your room']]
+];
+const LOOP_QG_CLEAN = LOOP_QG.filter((_, i) => ![19, 22].includes(i)).concat(['Would a little kid love this?', 'Is this a good birthday gift?']);
+const LOOP_QP_CLEAN = LOOP_QP.filter((_, i) => ![4, 8, 17].includes(i)).concat(['What’s their dream job?', 'What would their last meal be?', 'What emoji do they use the most?']);
+/* --- the switch: each game remembers its own --- */
+function cleanOn(t) {
+  if (!S) return false;
+  t = t || S.settings.gameType || 'trivia';
+  if (XG_TYPES.includes(t)) return !!(S[t] && S[t].clean);
+  return !!(S.settings.cln && S.settings.cln[t]);
+}
+A.toggleClean = () => {
+  const t = S.settings.gameType || 'trivia', on = !cleanOn(t);
+  if (XG_TYPES.includes(t)) S[t].clean = on;
+  else S.settings.cln = Object.assign({}, S.settings.cln || {}, { [t]: on });
+  save(); render();
+  try { setStatus(on ? 'Clean: no sexual stuff in this game.' : 'Extra spicy: everything is back in.'); } catch (e) { /* no status bar */ }
+};
+// P3 Trivia: your own clues that look sexual are skipped (they show as already played)
+function cleanClueHidden(k, c) { return !!(k && cleanOn('trivia') && (cleanDirty(k.q) || cleanDirty(k.a) || cleanDirty(c && c.name))); }
+// Vibe and Feud: your own surveys that look sexual are skipped too
+function cleanFeudOk(q) { return !cleanOn('feud') || !(cleanDirty(q.q) || (q.ans || []).some(x => cleanDirty(x.a))); }
+
 /* --- the two new logos --- */
 const LIPS_SVG = '<svg viewBox="0 0 120 72" aria-hidden="true">' +
   '<path fill="#e8064a" stroke="#3a0016" stroke-width="3" stroke-linejoin="round" d="M4 36 C18 12 38 6 60 22 C82 6 102 12 116 36 C96 33 80 37 60 37 C40 37 24 33 4 36 Z"/>' +
@@ -8848,15 +9507,15 @@ const XG_FULL = { fib: 'The Lying Sluts', mind: 'The Great Mega Mind Matching Ex
 const XG_SUB = { fib: 'Lie to your friends. Find the truth.', mind: 'Think alike. Win together.', head: 'Your phone is your headband. Who are you?', loop: 'Everybody knows the secret word\u2026 except one of you.', herd: 'Think like the herd. Don\u2019t be the Pig.' };
 // seconds for each step: Normal, or Long for a Discord call
 const XT = {
-  normal: { about: 90, pick: 15, write: 50, vote: 30, mwrite: 45, jinx: 7, like: 20, meld: 25, intro: 6, tally: 7, wheel: 7, step: 3.1, mreveal: 9, mshow: 4, hwrite: 90, hready: 12, htalk: 60, hdbl: 90, hhot: 90, hshow: 6, ldeal: 15, lans: 45, lshow: 25, lvote: 30, lhot: 25, lvote2: 20, lrev: 8, llast: 25, lres: 9, hans: 40, hherd: 15, hintro: 18 },
-  long: { about: 150, pick: 25, write: 80, vote: 45, mwrite: 70, jinx: 10, like: 30, meld: 40, intro: 7, tally: 8, wheel: 8, step: 3.3, mreveal: 11, mshow: 4.5, hwrite: 120, hready: 15, htalk: 75, hdbl: 110, hhot: 120, hshow: 7, ldeal: 20, lans: 60, lshow: 35, lvote: 45, lhot: 30, lvote2: 25, lrev: 9, llast: 35, lres: 10, hans: 60, hherd: 20, hintro: 25 }
+  normal: { about: 90, pick: 15, write: 50, vote: 30, mwrite: 45, jinx: 7, like: 20, meld: 25, intro: 6, tally: 7, wheel: 7, step: 3.1, mreveal: 9, mshow: 4, hwrite: 90, hready: 12, htalk: 60, hdbl: 90, hhot: 90, hlight: 60, hshow: 6, ldeal: 15, lans: 45, lshow: 25, lvote: 30, lhot: 25, lvote2: 20, lrev: 8, llast: 25, lres: 9, hans: 40, hherd: 15, hintro: 18 },
+  long: { about: 150, pick: 25, write: 80, vote: 45, mwrite: 70, jinx: 10, like: 30, meld: 40, intro: 7, tally: 8, wheel: 8, step: 3.3, mreveal: 11, mshow: 4.5, hwrite: 120, hready: 15, htalk: 75, hdbl: 110, hhot: 120, hlight: 60, hshow: 7, ldeal: 20, lans: 60, lshow: 35, lvote: 45, lhot: 30, lvote2: 25, lrev: 9, llast: 35, lres: 10, hans: 60, hherd: 20, hintro: 25 }
 };
 function xDefaults(t) {
-  return t === 'fib' ? { src: 'mix', timer: 'long', defib: true, shame: true }
-    : t === 'head' ? { src: 'mix', timer: 'long', dbl: true, hot: true, irl: true }
-    : t === 'loop' ? { src: 'mix', timer: 'long', dbl2: true, nobody: true, hotseat: true, life: true, irl: true }
+  return t === 'fib' ? { src: 'mix', timer: 'long', defib: true, shame: true, clean: false }
+    : t === 'head' ? { src: 'mix', timer: 'long', dbl: true, hot: true, irl: true, clean: false }
+    : t === 'loop' ? { src: 'mix', timer: 'long', dbl2: true, nobody: true, hotseat: true, life: true, irl: true, clean: false }
     : t === 'herd' ? { src: 'mix', timer: 'long', cash: true, clean: false, rev: false }
-    : { src: 'mix', timer: 'long', showdown: true, bestie: true, bomb: true, jinx: true, wheel: true };
+    : { src: 'mix', timer: 'long', showdown: true, bestie: true, bomb: true, jinx: true, wheel: true, clean: false };
 }
 function xFresh() { return { phase: 'idle', sk: 0, gid: uid(), score: {}, round: 0, mult: 1, dl: 0, dur: 0, paused: 0, tk: '' }; }
 function normX(t, d) {
@@ -9178,7 +9837,7 @@ function xSetupHtml() {
     : t === 'loop'
     ? tog('dbl2', 'Double Trouble.', 'One round has 2 people out of the loop, and they don\u2019t know about each other.') + tog('nobody', 'Nobody\u2019s Out.', 'One round, secretly, nobody is out. Vote Nobody to score.') + tog('hotseat', 'Hot Seat.', 'Whoever gets the most votes defends themselves, then everyone votes again.') + tog('life', 'Lifeline.', 'If you\u2019re out, spend 300 for a secret hint.')
     : t === 'head'
-    ? tog('dbl', 'Double Header.', 'Lap 3: everyone wears 2 cards at once. Double points.') + tog('hot', 'Hot Heads finale.', 'Everyone gets a new card and guesses at the same time. First right: +3,000.')
+    ? tog('dbl', 'Double Header.', 'Lap 3: everyone wears 2 cards at once. Double points.') + tog('hot', 'Lightning round finale.', 'One at a time, 60 seconds each: guess as many cards as you can. +1,000 a card, free skips, most cards +2,000.')
     : t === 'fib'
     ? tog('defib', 'The Defibrillator.', 'Once per game, 400 points: your phone wipes out every choice except one lie and the truth.') + tog('shame', 'Wheel of Shame.', 'After rounds 1 and 2, last place spins.')
     : tog('showdown', 'Mind Meld Showdown.', 'The final: the two who matched most try to type the same word.') + tog('bestie', 'Bestie Bet.', 'Secretly pick who you\u2019ll match most. Right = double, both pick each other = Soulmates.') + tog('bomb', 'Bomb Word.', 'Every prompt hides a word that costs 300. Only the host phone sees it.') + tog('jinx', 'Jinx.', 'Two people match a word: first to tap JINX takes the points.') + tog('wheel', 'Brain Wheel.', 'After rounds 1 and 2, last place spins.');
@@ -9186,6 +9845,7 @@ function xSetupHtml() {
     '<p class="help" style="margin:0 0 6px">' + (t === 'head' ? 'Cards' : t === 'loop' ? 'Words' : t === 'herd' ? 'Questions about the players' : 'Questions') + '</p><div class="xsegs">' + (t === 'herd' ? seg('src', 'general', 'None') + seg('src', 'mix', 'Some') + seg('src', 'personal', 'All') : seg('src', 'general', 'General') + seg('src', 'personal', 'Personal') + seg('src', 'mix', 'Mix')) + '</div>' +
     '<p class="help" style="margin:4px 0 12px">' + (t === 'herd' ? 'None: only regular questions. Some: about 1 in 3 is about you all, like \u201cWho here is always late?\u201d All: every question is about you all.' : t === 'loop' ? 'General: extra spicy words (nightstand stuff, bad decisions, date spots\u2026). Personal: the secret word is one of you.' : t === 'head' ? 'General: extra spicy cards (animals, food, famous people, bad decisions\u2026). Personal: everyone first writes 3 cards for the next player: people you know, things they did, inside jokes.' : t === 'fib' ? 'General: weird facts that are really true. Personal: everyone confesses something about themselves first, then the others lie about it.' : 'General: spicy prompts. Personal: prompts about the players, like \u201cWords that describe Donny\u2019s rizz.\u201d') + ' Mix does both.</p>' +
     ((t === 'head' || t === 'loop') ? '<p class="help" style="margin:0 0 6px">Playing</p><div class="xsegs">' + ['1', '0'].map(v => '<button class="xseg' + (!!s.irl === (v === '1') ? ' on' : '') + '" data-act="xSet" data-k="irl" data-v="' + v + '" aria-pressed="' + (!!s.irl === (v === '1')) + '">' + (v === '1' ? 'In person' : 'Online') + '</button>').join('') + '</div><p class="help" style="margin:4px 0 12px">' + (t === 'loop' ? 'In person: answers are said out loud, no typing.' : 'In person: ask and guess out loud. The others tap Got it! on their phones.') + ' Online: type them, so everyone on the call can read them.</p>' : '') +
+    (t !== 'herd' ? '<p class="help" style="margin:0 0 6px">Spice</p><div class="xsegs">' + ['0', '1'].map(v => '<button class="xseg' + (!!s.clean === (v === '1') ? ' on' : '') + '" data-act="xSet" data-k="clean" data-v="' + v + '" aria-pressed="' + (!!s.clean === (v === '1')) + '">' + (v === '1' ? 'Clean' : 'Extra spicy') + '</button>').join('') + '</div><p class="help" style="margin:4px 0 12px">Clean: no sexual questions, ' + (t === 'head' ? 'cards' : t === 'loop' ? 'words or questions' : 'prompts') + '. Things players type are up to them.</p>' : '') +
     (t === 'herd' ? '<p class="help" style="margin:0 0 6px">Spice</p><div class="xsegs">' + ['0', '1'].map(v => '<button class="xseg' + (!!s.clean === (v === '1') ? ' on' : '') + '" data-act="xSet" data-k="clean" data-v="' + v + '" aria-pressed="' + (!!s.clean === (v === '1')) + '">' + (v === '1' ? 'Clean' : 'Extra spicy') + '</button>').join('') + '</div><p class="help" style="margin:4px 0 12px">Clean: no sex, drinking or swearing. Good with family. Both decks are in English and Arabic.</p><p class="help" style="margin:0 0 6px">Mode</p><div class="xsegs">' + ['0', '1'].map(v => '<button class="xseg' + (!!s.rev === (v === '1') ? ' on' : '') + '" data-act="xSet" data-k="rev" data-v="' + v + '" aria-pressed="' + (!!s.rev === (v === '1')) + '">' + (v === '1' ? '\ud83d\udd04 Reverse' : 'Normal') + '</button>').join('') + '</div><p class="help" style="margin:4px 0 12px">Reverse: be different. Nobody else said it? A cow. Matched anyone? No cow, and someone in the biggest herd gets the Pig.</p>' : '') +
     '<p class="help" style="margin:0 0 6px">Timers</p><div class="xsegs">' + seg('timer', 'normal', 'Normal') + seg('timer', 'long', 'Long for Discord') + '</div>' +
     '<p class="help" style="margin:4px 0 12px">Every step ends early as soon as everyone is in.</p>' +
@@ -9252,8 +9912,8 @@ function fibBegin() {
     const need = g.plan.filter(x => x === 'm').length;
     if (need && pids.length > 1) {
       const per = Math.max(2, Math.min(3, Math.ceil(need / pids.length) + 1));
-      const pool = shuffle(FIB_ME.map((_, i) => i).filter(i => !s.used['m' + i]));
-      const all = pool.length >= per * pids.length ? pool : shuffle(FIB_ME.map((_, i) => i));
+      const pool = shuffle(FIB_ME.map((_, i) => i).filter(i => !s.used['m' + i] && !(s.clean && CLEAN_FIB_ME.includes(i))));
+      const all = pool.length >= per * pids.length ? pool : shuffle(FIB_ME.map((_, i) => i).filter(i => !(s.clean && CLEAN_FIB_ME.includes(i))));
       g.about = { asks: {}, ans: {}, locked: {} };
       pids.forEach((id, n) => { g.about.asks[id] = all.slice(n * per, n * per + per); });
       xStep('about'); xTimer('about');
@@ -9283,13 +9943,13 @@ function fibNextQuestion() {
   const kind = g.plan[g.qn - 1] || 'g';
   if (kind === 'm' && g.mePool && g.mePool.length) {
     const x = g.mePool.shift(), m = FIB_ME[x.mi];
-    g.cur = { qn: g.qn, kind: 'm', mi: x.mi, subj: x.pid, text: m[1].replace('{n}', xName(x.pid)), truth: x.truth, alts: [], house: m[2].slice(), cat: 'All about ' + xName(x.pid) };
+    g.cur = { qn: g.qn, kind: 'm', mi: x.mi, subj: x.pid, text: m[1].replace('{n}', xName(x.pid)), truth: x.truth, alts: [], house: m[2].filter(h => !(xS().clean && cleanDirty(h))), cat: 'All about ' + xName(x.pid) };
     fibWrite();
     return;
   }
   // a general question: someone picks one of 4 categories
-  let left = FIB_BANK.map((_, i) => i).filter(i => !s.used['g' + i] && !(g.played || []).includes(i));
-  if (left.length < 4) { Object.keys(s.used).forEach(k => { if (k[0] === 'g') delete s.used[k]; }); left = FIB_BANK.map((_, i) => i).filter(i => !(g.played || []).includes(i)); }
+  let left = FIB_BANK.map((_, i) => i).filter(i => !s.used['g' + i] && !(g.played || []).includes(i) && !(s.clean && CLEAN_FIB_BANK.includes(i)));
+  if (left.length < 4) { Object.keys(s.used).forEach(k => { if (k[0] === 'g') delete s.used[k]; }); left = FIB_BANK.map((_, i) => i).filter(i => !(g.played || []).includes(i) && !(s.clean && CLEAN_FIB_BANK.includes(i))); }
   const byCat = {};
   shuffle(left).forEach(i => { const c = FIB_BANK[i][0]; if (!(c in byCat)) byCat[c] = i; });
   let opts = shuffle(Object.values(byCat)).slice(0, 4);
@@ -9307,7 +9967,7 @@ function fibChoose(i) {
   act(() => {
     const f = FIB_BANK[bi];
     s.used['g' + bi] = 1; g.played = (g.played || []).concat(bi);
-    g.cur = { qn: g.qn, kind: 'g', bi, cat: FIB_CATS[f[0]], text: f[1], truth: f[2], alts: f[3].slice(), house: f[4].slice() };
+    g.cur = { qn: g.qn, kind: 'g', bi, cat: FIB_CATS[f[0]], text: f[1], truth: f[2], alts: f[3].slice(), house: f[4].filter(h => !(xS().clean && cleanDirty(h))) };
     fibWrite();
   });
   SFX.reveal();
@@ -9648,8 +10308,9 @@ function mindBegin() {
 function mindIntro(r) { const g = xG(); g.round = r; g.mult = r >= 3 ? 2 : 1; xStep('intro'); xTimer('intro'); }
 function mindFromBank(list, tag) {
   const s = xS();
-  let left = list.map((_, i) => i).filter(i => !s.used[tag + i]);
-  if (!left.length) { Object.keys(s.used).forEach(k => { if (k.startsWith(tag) && /^\d+$/.test(k.slice(tag.length))) delete s.used[k]; }); left = list.map((_, i) => i); }
+  const bad = i => s.clean && ((list === MIND_GEN && CLEAN_MIND_GEN.includes(i)) || (list === MIND_CHAIN && CLEAN_MIND_CHAIN.includes(i)));
+  let left = list.map((_, i) => i).filter(i => !s.used[tag + i] && !bad(i));
+  if (!left.length) { Object.keys(s.used).forEach(k => { if (k.startsWith(tag) && /^\d+$/.test(k.slice(tag.length))) delete s.used[k]; }); left = list.map((_, i) => i).filter(i => !bad(i)); }
   const i = left[Math.floor(Math.random() * left.length)];
   s.used[tag + i] = 1;
   return list[i];
@@ -10030,9 +10691,12 @@ function mindRulesHtml() {
 /* ======================= TIME FOR HEAD ======================= */
 /* Hedbanz for a Discord call. Your phone is your headband: it shows everyone else's card, never yours.
    On your turn you ask yes-or-no questions out loud, everyone taps YES / NO / KINDA, and you type your guess.
-   Lap 1, Lap 2, then Lap 3 (Double Header: two cards at once, double points), then the Hot Heads finale. */
+   Lap 1, Lap 2, then Lap 3 (Double Header: two cards at once, double points), then the Lightning round finale:
+   one player at a time, 60 seconds, as many cards as they can, free skips. */
 const HEAD_PTS = 1000, HEAD_SEC = 20, HEAD_PASS = 300, HEAD_WRITER = 300, HEAD_MAXL = 12;
 const HOT_PTS = [3000, 2000, 1000, 500];
+const LT_PTS = 1000, LT_BONUS = 2000;
+const headLt = () => (xG().round || 0) >= 4;
 const HEAD_ANS = { y: 'YES', n: 'NO', k: 'KINDA' };
 const HEAD_ICON = { y: '\u2705', n: '\u274c', k: '\ud83e\udd37', '': '\u2026' };
 const headTurn = () => xG().turn || null;
@@ -10054,8 +10718,9 @@ function headBegin() {
 function headIntro(r) { const g = xG(), s = xS(); g.round = r; g.mult = r === 3 ? 2 : 1; g.dh = r === 3 && !!s.dbl; g.ti = -1; xStep('intro'); xTimer('intro'); }
 function headFromBank() {
   const s = xS();
-  let left = HEAD_BANK.map((_, i) => i).filter(i => !s.used['h' + i]);
-  if (!left.length) { Object.keys(s.used).forEach(k => { if (/^h\d+$/.test(k)) delete s.used[k]; }); left = HEAD_BANK.map((_, i) => i); }
+  const bad = i => s.clean && CLEAN_HEAD.includes(HEAD_BANK[i][1]);
+  let left = HEAD_BANK.map((_, i) => i).filter(i => !s.used['h' + i] && !bad(i));
+  if (!left.length) { Object.keys(s.used).forEach(k => { if (/^h\d+$/.test(k)) delete s.used[k]; }); left = HEAD_BANK.map((_, i) => i).filter(i => !bad(i)); }
   const i = left[Math.floor(Math.random() * left.length)];
   s.used['h' + i] = 1;
   return HEAD_BANK[i];
@@ -10082,14 +10747,16 @@ function headNextTurn() {
   const g = xG(), s = xS();
   if (g.ti + 1 >= g.ord.length) {
     if (g.round < 3) { act(() => headIntro(g.round + 1)); SFX.reveal(); return; }
+    if (g.round >= 4) { headLtEnd(); return; }
     act(() => headUnmask(s.hot && g.ord.length > 1 ? 'hot' : 'over')); SFX.drumroll(1.2); return;
   }
   act(() => {
     g.ti++;
     const pid = g.ord[g.ti], hp = headHp(pid), need = g.dh ? 2 : 1;
+    if (g.round >= 4) hp.cards = [headDraw(pid)];
     while (hp.cards.length < need) hp.cards.push(headDraw(pid));
     if (hp.cards.length > need) hp.cards = hp.cards.slice(0, need);
-    g.turn = { id: uid(), pid, sel: 0, q: null, qn: 0, gn: 0, pn: 0, ce: null, gs: [], ev: null, got: 0 };
+    g.turn = { id: uid(), pid, sel: 0, q: null, qn: 0, gn: 0, pn: 0, ce: null, gs: [], ev: null, got: 0, sk: 0, gl: [] };
     xStep('ready'); xTimer('hready');
   });
   SFX.whoosh();
@@ -10097,7 +10764,7 @@ function headNextTurn() {
 function headStartTurn() {
   const g = xG(), t = g.turn;
   if (g.phase !== 'ready' || !t) return;
-  act(() => { const now = Date.now(); headHp(t.pid).cards.forEach(c => { if (!c.l.length) c.at = now; }); xStep('turn'); xTimer(g.dh ? 'hdbl' : 'htalk'); });
+  act(() => { const now = Date.now(); headHp(t.pid).cards.forEach(c => { if (!c.l.length) c.at = now; }); xStep('turn'); xTimer(g.round >= 4 ? 'hlight' : g.dh ? 'hdbl' : 'htalk'); });
   SFX.drumroll(0.6); flash('gold');
 }
 // the answer most people gave (YES and NO tied: KINDA)
@@ -10139,6 +10806,7 @@ function headAccept(pid, ci, how) {
   if (!c) return 0;
   let pts;
   if (hot) { const h = g.hot; h.rank.push(pid); pts = HOT_PTS[h.rank.length - 1] || HOT_PTS[HOT_PTS.length - 1]; h.done[pid] = h.rank.length; h.gt = h.gt || {}; h.gt[pid] = c.t; }
+  else if (headLt()) pts = LT_PTS;
   else pts = (HEAD_PTS + HEAD_SEC * headLeft()) * m;
   xAdd(pid, pts); hp.got++;
   const secs = Math.max(1, Math.round((Date.now() - (c.at || Date.now())) / 1000));
@@ -10149,6 +10817,7 @@ function headAccept(pid, ci, how) {
   if (hot) { g.hot.ev = ev; g.hot.q[pid] = null; }
   else {
     const t = g.turn; t.ev = ev; t.got++; t.ce = null;
+    if (headLt()) (t.gl = t.gl || []).push(c.t);
     if (t.q && t.q.ci === ci) t.q = null;
     hp.cards[ci] = headDraw(pid);
   }
@@ -10157,6 +10826,7 @@ function headAccept(pid, ci, how) {
 function headPass(pid, ci) {
   const g = xG(), hp = headHp(pid), c = hp.cards[ci], m = g.mult || 1, hot = g.phase === 'hot';
   if (!c) return;
+  if (!hot && headLt()) { const t = g.turn; t.sk = (t.sk || 0) + 1; hp.cards[ci] = headDraw(pid); t.ev = { k: 'skip', t: c.t, pid, pts: 0, n: uid(), at: Date.now() }; t.ce = null; t.gs = []; if (t.q && t.q.ci === ci) t.q = null; return; }
   xAdd(pid, -HEAD_PASS * m); hp.passes++;
   const ev = { k: 'pass', t: c.t, pid, pts: -HEAD_PASS * m, n: uid(), at: Date.now() };
   hp.cards[ci] = headDraw(pid);
@@ -10206,7 +10876,7 @@ function headTurnPhones(ph) {
     if (okBy) { const ci = hp.cards.findIndex(c => c.id === ph[okBy].x.ok.cid); if (ci >= 0) { headAccept(t.pid, ci, 'guess'); fx = 'got'; ch = true; } }
     noBy.forEach(pid => { t.non[pid] = Number(ph[pid].x.no.n); if (!fx) fx = 'miss'; ch = true; });
     if (newQ) { headCommitQ(t.pid, t.q); t.qn = Number(me.q.n); const ci = Number.isInteger(me.q.ci) && hp.cards[me.q.ci] ? me.q.ci : t.sel; t.q = { n: t.qn, t: headClip(me.q.t, 90), ci, cid: hp.cards[ci].id, ans: {} }; hp.qs++; fx = 'ask'; ch = true; }
-    if (newP) { t.pn = Number(me.pass); const ci = Number.isInteger(me.pci) && hp.cards[me.pci] ? me.pci : t.sel; headPass(t.pid, ci); fx = 'pass'; ch = true; }
+    if (newP) { t.pn = Number(me.pass); const ci = Number.isInteger(me.pci) && hp.cards[me.pci] ? me.pci : t.sel; headPass(t.pid, ci); fx = headLt() ? 'skip' : 'pass'; ch = true; }
     if (newG) {
       t.gn = Number(me.gs.n);
       const text = headClip(me.gs.t, 40), sel = Number.isInteger(me.gs.ci) && hp.cards[me.gs.ci] ? me.gs.ci : t.sel;
@@ -10236,6 +10906,7 @@ function headTurnPhones(ph) {
 function headFx(fx) {
   if (fx === 'got') { SFX.yay(); cannons(60); flash('gold'); setTimeout(() => { if (isHead()) render(); }, 4200); }
   else if (fx === 'miss') { SFX.wrong(); }
+  else if (fx === 'skip') { SFX.whoosh(); setTimeout(() => { if (isHead()) render(); }, 4200); }
   else if (fx === 'pass') { SFX.sad(); setTimeout(() => { if (isHead()) render(); }, 4200); }
   else if (fx === 'ask') SFX.pick();
   else if (fx === 'ans') SFX.click();
@@ -10243,7 +10914,7 @@ function headFx(fx) {
 function headTurnEnd() {
   const g = xG(), t = g.turn;
   if (g.phase !== 'turn' || !t) return;
-  act(() => { headCommitQ(t.pid, t.q); t.q = null; t.ce = null; xStep('tend'); xTimer('hshow'); });
+  act(() => { headCommitQ(t.pid, t.q); t.q = null; t.ce = null; if (g.round >= 4) { g.lc = g.lc || {}; g.lc[t.pid] = { n: t.got, sk: t.sk || 0, gl: (t.gl || []).slice() }; } xStep('tend'); xTimer('hshow'); });
   SFX.horn ? SFX.horn() : SFX.sad();
 }
 /* --- the end of Lap 3: everyone finds out what was on their head --- */
@@ -10253,7 +10924,21 @@ function headUnmask(next) {
   g.ord.forEach(id => { g.um.cards[id] = headHp(id).cards.map(c => ({ t: c.t, cat: c.cat, q: c.l.length })); });
   xStep('unmask'); xNoTimer();
 }
-/* --- Hot Heads: everybody guesses at the same time --- */
+/* --- the Lightning round is over: most cards gets the bonus --- */
+function headLtEnd() {
+  const g = xG();
+  act(() => {
+    g.lc = g.lc || {};
+    const n = id => (g.lc[id] ? g.lc[id].n : 0), mx = Math.max(0, ...g.ord.map(n));
+    const champ = mx > 0 ? g.ord.filter(id => n(id) === mx) : [];
+    champ.forEach(id => xAdd(id, LT_BONUS));
+    headUnmask('over');
+    g.um.lt = 1; g.um.champ = champ; g.um.lc = {};
+    g.ord.forEach(id => { g.um.lc[id] = g.lc[id] || { n: 0, sk: 0, gl: [] }; });
+  });
+  SFX.fanfare(); cannons(110);
+}
+/* --- Hot Heads (the old finale, no longer used): everybody guesses at the same time --- */
 function headHotStart() {
   act(() => {
     const g = xG();
@@ -10315,7 +11000,7 @@ function headNext() {
   const g = xG();
   switch (g.phase) {
     case 'write': headAfterWrite(); return;
-    case 'intro': if (g.round >= 4) headHotStart(); else headNextTurn(); return;
+    case 'intro': headNextTurn(); return;
     case 'ready': headStartTurn(); return;
     case 'turn': headTurnEnd(); return;
     case 'tend': headNextTurn(); return;
@@ -10346,8 +11031,8 @@ function headTag() {
   const g = xG();
   if (g.phase === 'idle' || g.phase === 'over') return '';
   if (g.phase === 'write') return 'Write the cards';
-  if (g.phase === 'unmask') return g.um && g.um.hot ? 'Hot Heads results' : 'Who you were';
-  if (g.round >= 4) return 'Hot Heads Finale';
+  if (g.phase === 'unmask') return g.um && g.um.lt ? 'Lightning round results' : 'Who you were';
+  if (g.round >= 4) return '\u26a1 Lightning Round' + (g.phase === 'intro' ? '' : ' \u00b7 Turn ' + (g.ti + 1) + ' of ' + g.ord.length);
   const lap = g.dh ? 'Lap 3 \u00b7 Double Header' : 'Lap ' + (g.round || 1);
   if (g.phase === 'intro') return lap;
   return lap + ' \u00b7 Turn ' + (g.ti + 1) + ' of ' + g.ord.length + ' \u00b7 ' + xMultName(g.mult || 1);
@@ -10374,6 +11059,7 @@ function headEvHtml(ev) {
   const p = player(ev.pid);
   if (ev.k === 'got') return '<div class="hd-toast got xin"><p>' + (ev.how === 'close' ? 'Close enough! ' : '') + 'GOT IT!</p><b>' + esc(ev.t) + arSub(ev.t, 'ar-card') + '</b><i>' + esc(p ? p.name : '') + ' ' + signed(ev.pts) + (ev.wr ? ' \u00b7 ' + esc(xName(ev.by)) + ' wrote it ' + signed(ev.wr) : '') + '</i></div>';
   if (ev.k === 'pass') return '<div class="hd-toast pass xin"><p>Gave up!</p><b>' + esc(ev.t) + arSub(ev.t, 'ar-card') + '</b><i>' + esc(p ? p.name : '') + ' ' + signed(ev.pts) + '</i></div>';
+  if (ev.k === 'skip') return '<div class="hd-toast pass xin"><p>Skip!</p><b>' + esc(ev.t) + arSub(ev.t, 'ar-card') + '</b><i>No penalty. New card, keep going!</i></div>';
   if (ev.k === 'toss') return '<div class="hd-toast pass xin"><p>New card</p><b>' + esc(ev.t) + '</b><i>Tossed by the host. No penalty.</i></div>';
   return '';
 }
@@ -10390,15 +11076,16 @@ function headView() {
       const lines = r === 1 ? ['Your <b>phone is your headband</b>: it shows everyone else\u2019s card, never yours.', 'On your turn, ask <b>yes-or-no questions</b> out loud. ' + (xS().irl ? 'Everyone answers <b>out loud</b>.' : 'Everyone taps <b>YES / NO / KINDA</b>.'), (xS().irl ? 'Say your guess <b>out loud</b>. Everyone else taps <b>Got it!</b> on their phone.' : 'Type your guess.') + ' Right = <b>+' + fmt(HEAD_PTS) + '</b> plus <b>' + HEAD_SEC + ' a second</b> left on the clock, then you get a new card. Keep going until time\u2019s up.', 'Give up = <b>\u2212' + HEAD_PASS + '</b> and a new card. Time runs out? You keep the card for next turn.']
         : r === 2 ? ['Same thing again. Anyone still wearing a card from Lap 1 keeps it, and what they learned.', 'Typos and plurals count. Close but not quite? Everyone else can vote <b>Close enough</b>.']
         : r === 3 ? (g.dh ? ['\ud83e\udd2f <b>Double Header:</b> everyone wears <b>2 cards</b> at once.', 'Pick which card you\u2019re asking about on your phone. Guess either one.', 'Everything counts <b>double</b>. You get 90 seconds.'] : ['The last lap. Everything counts <b>double</b>.'])
-        : ['\ud83d\udd25 <b>Hot Heads:</b> everyone gets a new card and <b>everyone guesses at the same time</b>.', xS().irl ? 'Everyone asks and guesses <b>out loud</b>. Tap <b>Got it!</b> under someone\u2019s card when they nail it. Pure chaos.' : 'Ask out loud, answer everyone else\u2019s questions on your phone. Pure chaos.', 'First right: <b>+3,000</b>. Second: <b>+2,000</b>. Third: <b>+1,000</b>. Everyone after: <b>+500</b>.'];
-      return { html: xIntroHtml(r >= 4 ? 'Hot Heads Finale' : r === 3 && g.dh ? 'Lap 3: Double Header' : 'Lap ' + r, r === 3 ? 'Double points' : r >= 4 ? 'The finale' : 'Single points', lines) };
+        : ['\u26a1 <b>Lightning round:</b> one at a time, <b>' + xDur('hlight') + ' seconds</b> each, a brand new card. Get through as many as you can.', xS().irl ? 'Ask and guess <b>out loud</b>. Everyone else taps <b>Got it!</b> the second you nail it.' : 'Ask out loud, everyone taps <b>YES / NO / KINDA</b>, type your guess. Go fast!', 'Every card: <b>+' + fmt(LT_PTS) + '</b>. Stuck? <b>Skip</b> for free and get a new card.', 'Most cards when everyone\u2019s gone: <b>+' + fmt(LT_BONUS) + '</b> bonus.'];
+      return { html: xIntroHtml(r >= 4 ? 'Lightning Round' : r === 3 && g.dh ? 'Lap 3: Double Header' : 'Lap ' + r, r === 3 ? 'Double points' : r >= 4 ? 'The finale' : 'Single points', lines) };
     }
     case 'ready': case 'turn': case 'tend': return headTurnView();
     case 'unmask': {
       const um = g.um || { cards: {} }, hot = um.hot;
+      if (um.lt) return headLtResHtml(um);
       const order = hot ? g.ord.slice().sort((a, b) => (g.hot.done[a] || 99) - (g.hot.done[b] || 99)) : g.ord;
       const tiles = order.map(id => { const p = player(id), cs = um.cards[id] || []; return p ? '<div class="hd-um xin" style="--pc:' + safeColor(p.color) + '">' + headFace(p, cs.length ? cs : [null], { up: true }) + '<b class="hd-nm">' + esc(p.name) + '</b>' + (hot ? (g.hot.done[id] ? '<i class="hd-rank">#' + g.hot.done[id] + '</i>' : '<i class="hd-rank no">Never got it</i>') : '<i>' + cs.map(c => esc(c.cat)).join(' + ') + '</i>') + '</div>' : ''; }).join('');
-      return { html: '<section class="hd-unmask"><p class="xg-kicker">' + (hot ? 'Hot Heads' : 'The whole time\u2026') + '</p><h2 class="xg-h">' + (hot ? 'Here\u2019s who you were' : 'This is what was on your heads') + '</h2><div class="hd-ums">' + tiles + '</div><div class="row center"><button class="btn primary big" data-act="xNext">' + (um.next === 'hot' ? 'On to Hot Heads' : 'See who won') + '</button></div></section>', key: 'um' };
+      return { html: '<section class="hd-unmask"><p class="xg-kicker">' + (hot ? 'Hot Heads' : 'The whole time\u2026') + '</p><h2 class="xg-h">' + (hot ? 'Here\u2019s who you were' : 'This is what was on your heads') + '</h2><div class="hd-ums">' + tiles + '</div><div class="row center"><button class="btn primary big" data-act="xNext">' + (um.next === 'hot' ? 'On to the Lightning round' : 'See who won') + '</button></div></section>', key: 'um' };
     }
     case 'hot': return headHotView();
     case 'over': return { html: xOverHtml(headAwardsHtml()) };
@@ -10410,24 +11097,29 @@ function headTurnView() {
   if (!t || !p) return { html: '' };
   const hp = headHp(t.pid), cards = hp.cards, sel = Math.min(t.sel, cards.length - 1);
   const cats = cards.map((c, i) => '<span class="hd-cat' + (cards.length > 1 && i === sel ? ' sel' : '') + '">' + (cards.length > 1 ? 'Card ' + (i + 1) + ': ' : '') + esc(c.cat) + '</span>').join('');
+  const lt = headLt(), nxt = lt ? g.ord.slice(g.ti + 1).map(xName) : [];
+  const nextHtml = lt ? '<p class="hd-ltnext">' + (nxt.length ? 'Next: ' + nxt.map(esc).join(' \u2192 ') : 'Last one up!') + '</p>' : '';
   if (g.phase === 'ready') {
-    return { html: '<section class="hd-ready xin">' + headFace(p, cards, { size: 'xl' }) + '<h2 class="xg-big">' + esc(p.name) + ', you\u2019re up!</h2><div class="hd-cats">' + cats + '</div><p class="xg-lead">Everyone else: ' + esc(p.name) + '\u2019s card' + (cards.length > 1 ? 's are' : ' is') + ' on your phone. <b>Don\u2019t say it!</b></p><div class="row center"><button class="btn primary big" data-act="xNext">Start the clock</button></div></section>', key: 'ready' + t.id, rm: xRmBtn('headToss', 'Swap ' + p.name + '\u2019s card (no penalty)') };
+    return { html: '<section class="hd-ready xin">' + (lt ? '<p class="xg-kicker">\u26a1 Lightning round \u00b7 ' + xDur('hlight') + ' seconds</p>' : '') + headFace(p, cards, { size: 'xl' }) + '<h2 class="xg-big">' + esc(p.name) + ', you\u2019re up!</h2><div class="hd-cats">' + cats + '</div><p class="xg-lead">Everyone else: ' + esc(p.name) + '\u2019s card' + (cards.length > 1 ? 's are' : ' is') + ' on your phone. <b>Don\u2019t say it!</b>' + (lt ? ' Get through as many as you can. Skips are free.' : '') + '</p>' + nextHtml + '<div class="row center"><button class="btn primary big" data-act="xNext">Start the clock</button></div></section>', key: 'ready' + t.id, rm: xRmBtn('headToss', 'Swap ' + p.name + '\u2019s card (no penalty)') };
+  }
+  if (g.phase === 'tend' && lt) {
+    return { html: '<section class="hd-ready xin"><p class="xg-kicker">\u26a1 Lightning round</p>' + headFace(p, cards, { size: 'xl', up: true }) + '<h2 class="xg-big">Time\u2019s up! ' + t.got + ' card' + (t.got === 1 ? '' : 's') + '</h2><p class="xg-lead">' + esc(p.name) + ' was stuck on <b>' + esc(cards[0] ? cards[0].t : '') + '</b>' + (t.sk ? ' and skipped ' + t.sk : '') + '.</p>' + nextHtml + '<div class="row center"><button class="btn primary big" data-act="xNext">' + (nxt.length ? 'Next: ' + esc(nxt[0]) : 'See the results') + '</button></div></section>', key: 'tend' + t.id };
   }
   if (g.phase === 'tend') {
     return { html: '<section class="hd-ready xin">' + headFace(p, cards, { size: 'xl' }) + '<h2 class="xg-big">Time\u2019s up!</h2><p class="xg-lead">' + (t.got ? esc(p.name) + ' got <b>' + t.got + '</b> this turn. ' : '') + esc(p.name) + ' keeps ' + (cards.length > 1 ? 'these cards' : 'this card') + ' for next time, and everything they learned.</p>' + headEvHtml(t.ev) + '<div class="row center"><button class="btn primary big" data-act="xNext">Next player</button></div></section>', key: 'tend' + t.id };
   }
   const q = t.q, maj = q ? headMaj(q.ans) : '';
   const qbox = q ? '<div class="hd-qbox' + (cards.length > 1 ? ' c' + q.ci : '') + '"><p class="hd-qn">Question ' + q.n + (cards.length > 1 ? ' \u00b7 about card ' + (q.ci + 1) : '') + '</p><h2 class="hd-qt xin">' + (q.t ? '\u201c' + esc(q.t) + '\u201d' : 'Asking out loud\u2026') + '</h2>' + (maj ? '<div class="hd-stamp s-' + maj + ' xin">' + HEAD_ANS[maj] + '</div>' : '<p class="hd-wait">Everyone: tap YES, NO or KINDA</p>') + headTallyHtml(q.ans, true) + '</div>'
-    : '<div class="hd-qbox empty"><p class="hd-qn">' + (t.got ? 'New card!' : 'Go!') + '</p><h2 class="hd-qt xin">Ask a yes-or-no question</h2><p class="hd-wait">Like \u201cAm I an animal?\u201d or \u201cWould I be in your nightstand?\u201d' + (xS().irl ? '<br>Think you know? <b>Say it out loud.</b> The others tap <b>Got it!</b>' : '') + '</p></div>';
+    : '<div class="hd-qbox empty"><p class="hd-qn">' + (t.got || t.sk ? 'New card!' : 'Go!') + '</p><h2 class="hd-qt xin">' + (headLt() ? 'Go go go! Ask fast.' : 'Ask a yes-or-no question') + '</h2><p class="hd-wait">Like \u201cAm I an animal?\u201d or \u201cWould I be in your nightstand?\u201d' + (xS().irl ? '<br>Think you know? <b>Say it out loud.</b> The others tap <b>Got it!</b>' : '') + '</p></div>';
   const ce = t.ce ? '<div class="hd-ce xin">' + esc(p.name) + ' guessed <b>\u201c' + esc(t.ce.t) + '\u201d</b>. Close enough? <span>' + Object.keys(t.ce.v).length + ' vote' + (Object.keys(t.ce.v).length === 1 ? '' : 's') + '</span></div>' : '';
   const gs = t.gs.length ? '<p class="hd-gs">Guesses: ' + t.gs.map(x => '<span>' + esc(x.t) + ' \u274c</span>').join('') + '</p>' : '';
   const learn = cards.length > 1 ? '<div class="hd-learns">' + cards.map((c, i) => headLearnHtml(c, 'Card ' + (i + 1) + ': ' + c.cat)).join('') + '</div>' : headLearnHtml(cards[0], 'What ' + p.name + ' knows');
   const done = q ? Object.keys(q.ans) : [];
   const rm = xRmBtn('headCount', '\u2714 Count it: ' + p.name + ' got it') + xRmBtn('headToss', 'New card (no penalty)');
   return {
-    html: '<section class="hd-turn"><div class="hd-who">' + headFace(p, cards, { size: 'lg', sel }) + '<b class="hd-nm">' + esc(p.name) + '</b><div class="hd-cats">' + cats + '</div>' + (t.got ? '<p class="hd-got">' + t.got + ' got this turn</p>' : '') + '</div>' +
+    html: '<section class="hd-turn"><div class="hd-who">' + headFace(p, cards, { size: 'lg', sel }) + '<b class="hd-nm">' + esc(p.name) + '</b><div class="hd-cats">' + cats + '</div>' + (lt ? '<p class="hd-lt"><b>\u26a1 ' + t.got + '</b> card' + (t.got === 1 ? '' : 's') + (t.sk ? ' \u00b7 ' + t.sk + ' skipped' : '') + '</p>' + nextHtml : t.got ? '<p class="hd-got">' + t.got + ' got this turn</p>' : '') + '</div>' +
       '<div class="hd-mid">' + qbox + ce + gs + '</div><aside class="hd-side">' + learn + '</aside>' + headEvHtml(t.ev) + '</section>',
-    done: q ? done : null, skip: [t.pid], key: 'turn' + t.id + ':' + t.qn + maj + ':' + (t.ev ? t.ev.n : '') + ':' + t.sel + ':' + t.gs.length + (t.ce ? 'c' : ''), rm
+    done: q ? done : null, skip: [t.pid], key: 'turn' + t.id + ':' + t.qn + maj + ':' + (t.ev ? t.ev.n : '') + ':' + t.sel + ':' + t.gs.length + (t.ce ? 'c' : '') + ':' + (t.sk || 0), rm
   };
 }
 function headHotView() {
@@ -10443,6 +11135,18 @@ function headHotView() {
   const rm = g.ord.filter(id => !h.done[id]).map(id => xRmBtn('headCount', '\u2714 ' + xName(id) + ' got it', { pid: id }) + xRmBtn('headToss', 'New card for ' + xName(id), { pid: id })).join('');
   return { html: '<section class="hd-hots"><p class="xg-lead">Everyone at once! Ask out loud, answer the others on your phone, type your guess.</p><div class="hd-hotgrid n' + g.ord.length + '">' + tiles + '</div>' + headEvHtml(h.ev) + '</section>', done: g.ord.filter(id => h.done[id]), key: 'hot' + h.id + ':' + (h.ev ? h.ev.n : '') + ':' + g.ord.map(id => (h.q[id] ? h.q[id].n + headMaj(h.q[id].ans) : '') + (h.done[id] || '')).join(','), rm };
 }
+function headLtResHtml(um) {
+  const g = xG(), lc = um.lc || {}, n = id => (lc[id] ? lc[id].n : 0), champ = um.champ || [];
+  const order = g.ord.slice().sort((a, b) => n(b) - n(a));
+  const tiles = order.map(id => {
+    const p = player(id), r = lc[id] || { n: 0, sk: 0, gl: [] }, cs = um.cards[id] || [];
+    if (!p) return '';
+    return '<div class="hd-um hd-ltr xin' + (champ.includes(id) ? ' champ' : '') + '" style="--pc:' + safeColor(p.color) + '">' + (champ.includes(id) ? '<span class="hd-crown">\ud83d\udc51</span>' : '') + headFace(p, cs.length ? cs : [null], { up: true }) +
+      '<b class="hd-nm">' + esc(p.name) + '</b><i class="hd-rank' + (r.n ? '' : ' no') + '">' + r.n + ' card' + (r.n === 1 ? '' : 's') + (champ.includes(id) ? ' \u00b7 +' + fmt(LT_BONUS) : '') + '</i>' +
+      (r.gl && r.gl.length ? '<p class="hd-ltgot">' + r.gl.map(t => '<span>' + esc(t) + '</span>').join('') + '</p>' : '') + (r.sk ? '<i class="hd-ltsk">' + r.sk + ' skipped</i>' : '') + '</div>';
+  }).join('');
+  return { html: '<section class="hd-unmask"><p class="xg-kicker">\u26a1 Lightning round</p><h2 class="xg-h">' + (champ.length ? esc(champ.map(xName).join(' & ')) + ' ' + (champ.length > 1 ? 'were' : 'was') + ' the fastest!' : 'Nobody got one!') + '</h2><div class="hd-ums">' + tiles + '</div><p class="xg-lead">The card on each head is the one they got stuck on.</p><div class="row center"><button class="btn primary big" data-act="xNext">See who won</button></div></section>', key: 'umlt' };
+}
 function headAwardsHtml() {
   const g = xG(), ids = (g.ord || []).filter(player), hp = id => headHp(id);
   if (!ids.length) return '';
@@ -10457,7 +11161,7 @@ function headPresence() {
   if (g.phase === 'write') { o.wr = g.wr; o.done = Object.keys(g.wd || {}); }
   if (['ready', 'turn', 'tend'].includes(g.phase) && g.turn) {
     const t = g.turn, hp = headHp(t.pid);
-    o.hd = { tid: t.id, pid: t.pid, sel: t.sel, dh: g.dh ? 1 : 0, qn: t.qn, gn: t.gn, pn: t.pn, got: t.got,
+    o.hd = { tid: t.id, pid: t.pid, sel: t.sel, dh: g.dh ? 1 : 0, lt: headLt() ? 1 : 0, sk: t.sk || 0, qn: t.qn, gn: t.gn, pn: t.pn, got: t.got,
       c: hp.cards.map(c => ({ id: c.id, t: c.t, cat: c.cat, l: c.l.slice(-HEAD_MAXL) })),
       q: t.q ? { n: t.q.n, t: t.q.t, ci: t.q.ci, ans: t.q.ans } : null,
       gs: t.gs.slice(-4).map(x => x.t), ce: t.ce ? { n: t.ce.n, t: t.ce.t, ci: t.ce.ci, v: Object.keys(t.ce.v) } : null,
@@ -10470,7 +11174,7 @@ function headPresence() {
     if (h.ev && Date.now() - h.ev.at < 6000) o.hev = { k: h.ev.k, t: h.ev.t, pid: h.ev.pid, pts: h.ev.pts, n: h.ev.n };
   }
   o.irl = xS().irl ? 1 : 0;
-  if (g.phase === 'unmask' && g.um) { o.um = g.um.cards; if (g.um.hot && g.hot) o.rk = g.hot.done; }
+  if (g.phase === 'unmask' && g.um) { o.um = g.um.cards; if (g.um.hot && g.hot) o.rk = g.hot.done; if (g.um.lt) { o.lc = {}; Object.keys(g.um.lc || {}).forEach(id => { o.lc[id] = g.um.lc[id].n; }); o.lch = g.um.champ || []; } }
   return o;
 }
 /* --- the host phone --- */
@@ -10494,9 +11198,9 @@ function headSay() {
     case 'write': return 'Everyone writes 3 cards for the next player. Tap Start when they\u2019re done.';
     case 'intro': return 'Read the card out loud, then tap Let\u2019s go.';
     case 'ready': return xName(t.pid) + ' is up. Their card is on your phone. Tap Start the clock.';
-    case 'turn': return xName(t.pid) + ' asks yes-or-no questions. If they say the right answer out loud, tap Count it.';
+    case 'turn': return headLt() ? '\u26a1 Lightning round: ' + xName(t.pid) + ' has ' + xDur('hlight') + ' seconds. Tap Count it every time they say it right.' : xName(t.pid) + ' asks yes-or-no questions. If they say the right answer out loud, tap Count it.';
     case 'tend': return 'Time\u2019s up. Tap Next player.';
-    case 'unmask': return 'Show everyone what was on their heads.';
+    case 'unmask': return g.um && g.um.lt ? 'Lightning round results! Tap See who won.' : 'Show everyone what was on their heads.';
     case 'hot': return 'Hot Heads! Everyone guesses at once. Tap Count it for anyone who says theirs out loud.';
     case 'over': return 'That\u2019s the game! Crown the Big Head.';
   }
@@ -10505,7 +11209,7 @@ function headSay() {
 function headRulesHtml() {
   return '<section><h3>Your phone is your headband</h3><ul><li>Everyone gets a secret card. Your phone shows <b>everyone else\u2019s</b> card, never yours. The TV never shows a card either.</li><li>On your turn, ask <b>yes-or-no questions</b> out loud (\u201cAm I an animal?\u201d). You can type them too, so they show on the TV.</li><li>Everyone answers by tapping <b>YES / NO / KINDA</b>. The TV stamps the answer and keeps a list of what you know.</li><li>Type your guess on your phone. Typos and plurals count. Close but not quite? The others can vote <b>Close enough</b>, or the host taps Count it.</li></ul></section>' +
     '<section><h3>Points</h3><ul><li>Right: <b>+' + fmt(HEAD_PTS) + '</b> plus <b>' + HEAD_SEC + ' for every second</b> left. Then you get a new card and keep going.</li><li>Give up: <b>\u2212' + HEAD_PASS + '</b> and a new card.</li><li>Time runs out: you keep your card, and what you learned, for your next turn.</li><li><b>Personal</b> cards: everyone writes 3 cards for the next player first. When someone guesses yours, you get <b>+' + HEAD_WRITER + '</b>.</li></ul></section>' +
-    '<section><h3>The laps</h3><ul><li><b>Lap 1</b> and <b>Lap 2:</b> everyone gets one turn each.</li><li>\ud83e\udd2f <b>Lap 3, Double Header:</b> everyone wears 2 cards at once. Pick which one you\u2019re asking about. Double points.</li><li>Then everyone sees what was on their heads.</li><li>\ud83d\udd25 <b>Hot Heads finale:</b> new cards, everyone guesses at the same time. First right +3,000, second +2,000, third +1,000, everyone else +500.</li></ul></section>';
+    '<section><h3>The laps</h3><ul><li><b>Lap 1</b> and <b>Lap 2:</b> everyone gets one turn each.</li><li>\ud83e\udd2f <b>Lap 3, Double Header:</b> everyone wears 2 cards at once. Pick which one you\u2019re asking about. Double points.</li><li>Then everyone sees what was on their heads.</li><li>\u26a1 <b>Lightning round finale:</b> one at a time, ' + xDur('hlight') + ' seconds each with a new card. Get as many as you can: <b>+' + fmt(LT_PTS) + '</b> a card, skips are free. Most cards: <b>+' + fmt(LT_BONUS) + '</b>.</li></ul></section>';
 }
 
 /* ======================= UHHHHH.. WHAT? ======================= */
@@ -10551,12 +11255,12 @@ function loopDeal() {
     cat = 'One of us'; word = w.name; wpid = w.id; opts = shuffle(ps.map(p => p.name)).slice(0, LOOP_OPTS);
     if (!opts.includes(word)) opts[0] = word;
   } else {
-    const c = loopPick(LOOP_CATS, 'c', 1)[0]; cat = c[0];
+    const c = xS().clean ? loopPick(LOOP_CATS_CLEAN, 'cc', 1)[0] : loopPick(LOOP_CATS, 'c', 1)[0]; cat = c[0];
     const ws = shuffle(c[1].slice()); word = ws[0]; opts = shuffle(ws.slice(0, LOOP_OPTS));
   }
   // one person asks, the next one answers, then they ask the next person, round the circle
   const seat = loopSeat(ids, g), pairs = seat.length > 1 ? seat.slice(0, LOOP_MAXT).map((id, i) => [id, seat[(i + 1) % seat.length]]) : [[ids[0], ids[0]]];
-  const qs = loopPick(pl.src === 'p' ? LOOP_QP : LOOP_QG, pl.src === 'p' ? 'qp' : 'qg', pairs.length);
+  const cl = !!xS().clean, qs = loopPick(pl.src === 'p' ? (cl ? LOOP_QP_CLEAN : LOOP_QP) : (cl ? LOOP_QG_CLEAN : LOOP_QG), (pl.src === 'p' ? 'qp' : 'qg') + (cl ? 'c' : ''), pairs.length);
   outs.forEach(id => { g.st[id].outs++; });
   g.cur = { r, kind: pl.k, src: pl.src, cat, word, wpid, opts, outs, qs, pairs, qi: 0, ans: pairs.map(() => ({})), seen: {}, done: {}, votes: {}, v1: null, hot: [], life: {}, hint: {}, last: {}, res: null };
   xStep('deal'); xTimer('ldeal');
@@ -10873,11 +11577,21 @@ function herdBegin() {
   SFX.fanfare(); cannons(70);
 }
 function herdPickQ(src) {
-  const s = xS(), cl = !!s.clean, list = src === 'p' ? (cl ? HERD_QPC : HERD_QP) : (cl ? HERD_QC : HERD_QG), tag = (src === 'p' ? 'hp' : 'hg') + (cl ? 'c' : '');
-  let left = list.map((_, i) => i).filter(i => !s.used[tag + i]);
-  if (!left.length) { Object.keys(s.used).forEach(k => { if (k.startsWith(tag) && /^\d+$/.test(k.slice(tag.length))) delete s.used[k]; }); left = list.map((_, i) => i); }
+  const s = xS(), cl = !!s.clean, list = src === 'p' ? (cl ? HERD_QPC : HERD_QP) : (cl ? HERD_QC : HERD_QG);
+  herdMigrateUsed(s);
+  const keys = list.map(q => herdQKey(q[0]));
+  let left = list.map((_, i) => i).filter(i => !s.used[keys[i]]);
+  if (!left.length) {
+    // every question in this deck has been played: shuffle them all back in,
+    // except the last few you just saw, so a reshuffle never hands you one from a minute ago
+    const recent = new Set((Array.isArray(s.used.hqr) ? s.used.hqr : []).slice(-Math.floor(list.length / 3)));
+    keys.forEach(k => { if (!recent.has(k)) delete s.used[k]; });
+    left = list.map((_, i) => i).filter(i => !s.used[keys[i]]);
+    if (!left.length) { keys.forEach(k => { delete s.used[k]; }); left = list.map((_, i) => i); }
+  }
   const i = left[Math.floor(Math.random() * left.length)];
-  s.used[tag + i] = 1;
+  s.used[keys[i]] = 1;
+  s.used.hqr = (Array.isArray(s.used.hqr) ? s.used.hqr : []).concat(keys[i]).slice(-30);
   let t = list[i][0], ar = list[i][1] || '';
   if (t.includes('{n}')) { const p = S.players[Math.floor(Math.random() * S.players.length)], nm = p ? p.name : 'Whylo'; t = t.replace(/\{n\}/g, nm); ar = ar.replace(/\{n\}/g, nm); }
   return [t, ar];
@@ -11226,7 +11940,7 @@ A.xpTg = d => { if (XP.tg) return; XP.tg = d.id; xpSend({ tg: d.id }); SFX.pick(
 function xpCommon(v, x) {
   const me = v.me.id;
   if (x.ph === 'idle') return { key: XP.k + ':idle', html: xpMsg('You\u2019re in!', 'Wait for the host to start the game.') };
-  if (x.ph === 'intro') return { key: XP.k + ':intro', html: xpMsg(x.t === 'fib' ? (x.r >= 3 ? 'The Final Lie' : 'Round ' + x.r) : x.t === 'head' ? (x.r >= 4 ? 'Hot Heads!' : x.r === 3 ? 'Lap 3' : 'Lap ' + x.r) : x.t === 'herd' ? 'Think like the herd' : 'Round ' + x.r, esc(x.t === 'head' && x.r >= 4 ? 'Everyone guesses at once' : xMultName(x.m)) + '. Watch the TV!') };
+  if (x.ph === 'intro') return { key: XP.k + ':intro', html: xpMsg(x.t === 'fib' ? (x.r >= 3 ? 'The Final Lie' : 'Round ' + x.r) : x.t === 'head' ? (x.r >= 4 ? '\u26a1 Lightning round' : x.r === 3 ? 'Lap 3' : 'Lap ' + x.r) : x.t === 'herd' ? 'Think like the herd' : 'Round ' + x.r, esc(x.t === 'head' && x.r >= 4 ? 'One at a time, as many cards as you can' : xMultName(x.m)) + '. Watch the TV!') };
   if (x.ph === 'wheel') return xpWheel(x, me);
   if (x.ph === 'over') {
     const ranked = (x.sc || []).slice().sort((a, b) => b[1] - a[1]), i = ranked.findIndex(r => r[0] === me);
@@ -11723,6 +12437,10 @@ function headPhone(v, x) {
   if (x.ph === 'write') return xhWrite(x, me);
   if (x.hd && ['ready', 'turn', 'tend'].includes(x.ph)) { xhSync(x.hd.tid, x.hd); return x.hd.pid === me ? xhMine(x, me) : xhTheirs(x, me); }
   if (x.ph === 'hot' && x.hh) { xhSync(x.htid, x.hh[me]); return xhHot(x, me); }
+  if (x.ph === 'unmask' && x.lc) {
+    const cs = (x.um && x.um[me]) || [], n = x.lc[me] || 0, ch = Array.isArray(x.lch) && x.lch.includes(me);
+    return { key: XP.k + ':umlt', html: xpMsg(ch ? '\ud83d\udc51 Fastest head!' : '\u26a1 ' + n + ' card' + (n === 1 ? '' : 's'), ch ? 'You got ' + n + ' card' + (n === 1 ? '' : 's') + ' and the +' + fmt(LT_BONUS) + ' bonus! You got stuck on:' : 'The Lightning round is over. You got stuck on:', '<div class="xh-reveal">' + cs.map(c => '<span><b>' + esc(c.t) + '</b><i>' + esc(c.cat) + '</i></span>').join('') + '</div>') };
+  }
   if (x.ph === 'unmask') {
     const cs = (x.um && x.um[me]) || [], rk = x.rk && x.rk[me];
     return { key: XP.k + ':um', html: xpMsg(rk ? 'You got it! #' + rk : 'You were\u2026', rk ? 'Hot Heads is over.' : 'This was on your head the whole time:', '<div class="xh-reveal">' + cs.map(c => '<span><b>' + esc(c.t) + '</b><i>' + esc(c.cat) + '</i></span>').join('') + '</div>') };
@@ -11751,23 +12469,24 @@ A.xhWrite = () => {
 /* --- it's my turn: big question marks, never my card --- */
 function xhMine(x, me) {
   const hd = x.hd, n = (hd.c || []).length;
-  if (x.ph === 'ready') return { key: XP.k + ':rm' + (XH.out.go ? 1 : 0), html: '<div class="xh-heads">' + (hd.c || []).map((c, i) => '<span class="xh-head"><b>?</b><i>' + (n > 1 ? 'Card ' + (i + 1) + ': ' : '') + esc(c.cat) + '</i></span>').join('') + '</div>' + xpMsg('You\u2019re up!', 'Your phone is your headband. It never shows your card. Ask yes-or-no questions out loud.', '<button class="btn primary big xp-big" data-act="xhGo"' + (XH.out.go ? ' disabled' : '') + '>' + (XH.out.go ? 'Starting\u2026' : 'Start my turn') + '</button>') };
+  if (x.ph === 'ready') return { key: XP.k + ':rm' + (XH.out.go ? 1 : 0), html: '<div class="xh-heads">' + (hd.c || []).map((c, i) => '<span class="xh-head"><b>?</b><i>' + (n > 1 ? 'Card ' + (i + 1) + ': ' : '') + esc(c.cat) + '</i></span>').join('') + '</div>' + xpMsg(hd.lt ? '\u26a1 Lightning round!' : 'You\u2019re up!', hd.lt ? 'You get ' + xDur('hlight') + ' seconds. Get through as many cards as you can. Skips are free.' : 'Your phone is your headband. It never shows your card. Ask yes-or-no questions out loud.', '<button class="btn primary big xp-big" data-act="xhGo"' + (XH.out.go ? ' disabled' : '') + '>' + (XH.out.go ? 'Starting\u2026' : 'Start my turn') + '</button>') };
+  if (x.ph === 'tend' && hd.lt) return { key: XP.k + ':telt', html: xpMsg('Time\u2019s up! ' + (hd.got || 0) + ' card' + (hd.got === 1 ? '' : 's'), 'You were stuck on:', '<div class="xh-reveal">' + (hd.c || []).map(c => '<span><b>' + esc(c.t) + '</b><i>' + esc(c.cat) + '</i></span>').join('') + '</div>') };
   if (x.ph === 'tend') return { key: XP.k + ':te', html: xpMsg('Time\u2019s up!', (hd.got ? 'You got ' + hd.got + ' this turn. ' : '') + 'You keep ' + (n > 1 ? 'these cards' : 'your card') + ' and what you learned for next turn.') };
   if (x.irl) return {
-    key: XP.k + ':mine-irl:' + n,
-    html: '<div class="xp-card xh-mine"><h2 class="xp-h">Your turn! ' + xpClockHtml() + '</h2><div class="xh-heads" id="xhHeads"></div>' +
+    key: XP.k + ':mine-irl:' + n + (x.hd.lt ? ':' + (x.hd.got || 0) : ''),
+    html: '<div class="xp-card xh-mine"><h2 class="xp-h">' + (x.hd.lt ? '\u26a1 ' + (x.hd.got || 0) + ' card' + (x.hd.got === 1 ? '' : 's') + ' ' : 'Your turn! ') + xpClockHtml() + '</h2><div class="xh-heads" id="xhHeads"></div>' +
       '<p class="xp-lead">Ask yes-or-no questions <b>out loud</b>. Think you know? <b>Say it out loud.</b> The others tap <b>Got it!</b></p>' +
-      '<p class="xh-res" id="xhRes" aria-live="polite"></p><button class="btn ghost xh-pass" data-act="xhPass">Give up (\u2212' + HEAD_PASS * (x.m || 1) + ')</button></div>',
+      '<p class="xh-res" id="xhRes" aria-live="polite"></p><button class="btn ghost xh-pass" data-act="xhPass">' + (x.hd.lt ? 'Skip \u23ed (free)' : 'Give up (\u2212' + HEAD_PASS * (x.m || 1) + ')') + '</button></div>',
     after: el => xhMineDraw(el, x),
     update: el => xhMineDraw(el, x)
   };
   return {
-    key: XP.k + ':mine:' + n,
-    html: '<div class="xp-card xh-mine"><h2 class="xp-h">Your turn! ' + xpClockHtml() + '</h2><div class="xh-heads" id="xhHeads"></div><div class="xh-q" id="xhQ"></div>' +
+    key: XP.k + ':mine:' + n + (x.hd.lt ? ':' + (x.hd.got || 0) : ''),
+    html: '<div class="xp-card xh-mine"><h2 class="xp-h">' + (x.hd.lt ? '\u26a1 ' + (x.hd.got || 0) + ' card' + (x.hd.got === 1 ? '' : 's') + ' ' : 'Your turn! ') + xpClockHtml() + '</h2><div class="xh-heads" id="xhHeads"></div><div class="xh-q" id="xhQ"></div>' +
       '<div class="xp-add"><input class="input xp-in" id="xhAsk" maxlength="90" autocomplete="off" enterkeyhint="send" placeholder="Type your question (optional)"><button class="btn" data-act="xhAsk">Ask</button></div>' +
       '<p class="xp-help">Or just ask out loud and tap Ask so they can answer.</p>' +
       '<div class="xp-add"><input class="input xp-in" id="xhGuess" maxlength="40" autocomplete="off" enterkeyhint="go" placeholder="I think I\u2019m\u2026"><button class="btn primary" data-act="xhGuess">Guess</button></div>' +
-      '<p class="xh-res" id="xhRes" aria-live="polite"></p><div id="xhL"></div><button class="btn ghost xh-pass" data-act="xhPass">Give up (\u2212' + HEAD_PASS * (x.m || 1) + ')</button></div>',
+      '<p class="xh-res" id="xhRes" aria-live="polite"></p><div id="xhL"></div><button class="btn ghost xh-pass" data-act="xhPass">' + (x.hd.lt ? 'Skip \u23ed (free)' : 'Give up (\u2212' + HEAD_PASS * (x.m || 1) + ')') + '</button></div>',
     after: el => { xhBind(el); xhMineDraw(el, x); },
     update: el => xhMineDraw(el, x)
   };
@@ -11790,6 +12509,7 @@ function xhMineDraw(el, x) {
     if (ev && ev.k === 'got') t = '<b class="pos">GOT IT!</b> It was <b>\u201c' + esc(ev.t) + '\u201d</b> ' + signed(ev.pts) + '. New card on your head!';
     else if (ev && ev.k === 'pass') t = 'It was <b>\u201c' + esc(ev.t) + '\u201d</b>. New card on your head.';
     else if (ev && ev.k === 'toss') t = 'The host swapped your card. No penalty.';
+    else if (ev && ev.k === 'skip') t = 'Skipped <b>\u201c' + esc(ev.t) + '\u201d</b>. New card, go!';
     else if (gs.length && XH.lastMiss && gs[gs.length - 1] === XH.lastMiss) t = '<b class="neg">Nope!</b> Not \u201c' + esc(XH.lastMiss) + '\u201d.' + (hd.ce ? ' They can vote it close enough.' : '');
     xhSet(r, t);
   }
@@ -11824,7 +12544,7 @@ A.xhPass = () => {
   if (!base) return;
   XH.pn = Math.max(XH.pn || 0, base.pn || 0) + 1;
   XH.out.pass = XH.pn; XH.out.pci = x.ph === 'hot' ? 0 : (XH.out.sel != null ? XH.out.sel : base.sel || 0);
-  xhSend(); SFX.sad();
+  xhSend(); if (x.hd && x.hd.lt) SFX.whoosh(); else SFX.sad();
 };
 /* --- someone else's turn: I can see their card and answer --- */
 function xhTheirs(x, me) {
@@ -12288,7 +13008,8 @@ function titleHtml(still) {
     (canBuzz && rmOk() ? b('', 'openRemote', 'Host Phone' + (room && remotePeers().length ? ' <small>connected</small>' : '')) : '') +
     b('', 'toggleSound', 'Sound: ' + (soundOn ? 'On' : 'Off')) +
     b('', 'toggleMusic', 'Music: ' + (musicOn ? 'On' : 'Off')) +
-    b('', 'toggleArSub', 'Arabic: ' + (arsOn() ? 'On' : 'Off'));
+    b('', 'toggleArSub', 'Arabic: ' + (arsOn() ? 'On' : 'Off')) +
+    b('', 'toggleClean', 'Spice: ' + (cleanOn() ? 'Clean' : 'Extra spicy'));
   const fe = isFeud(), xt = isX() ? S.settings.gameType : '', sub = xt ? XG_SUB[xt] : fe ? (S.feud.mode === 'teams' ? fSides().map(s => s.name).join(' vs ') : 'Free for all') : String(S.board.title || '').replace(/^\s*p3\s*trivia\s*/i, '').trim();
   return '<div class="ts-inner' + (still ? ' still' : '') + '">' +
     '<p class="ts-presents">Whylo P Presents\u2026</p>' +
